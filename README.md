@@ -23,7 +23,7 @@ These come apart in production, and that gap is the whole reason this project ex
 - A run can reach the **right answer through a broken path** — it looped twice, called the wrong tool, burned 5× the tokens, and got there anyway. Outcome eval passes it. It is a time bomb.
 - A run can take a **sound path to a wrong answer** — a tool returned bad data. Outcome eval fails it and you waste a day blaming the agent logic.
 
-Scoring the *trajectory* catches both. Scoring only the outcome hides both.
+Evaluating the trajectory alongside the outcome helps distinguish execution failures from upstream data failures. Outcome-only scoring cannot explain that distinction.
 
 ---
 
@@ -42,6 +42,38 @@ flowchart LR
 ```
 
 Teams ship agents they cannot measure, and the first person to notice a regression is a customer. The cost lands in two places at once: customers get wrong answers, and the LLM bill quietly multiplies.
+
+---
+
+## Why TrajectoryEval when LangSmith already exists?
+
+LangSmith already provides tracing, custom evaluators, trajectory evaluation and regression testing. TrajectoryEval is not a replacement for LangSmith, nor is it a fork or wrapper around its SDK.
+
+The goal is to **productize custom agent evaluation into a reusable, configurable, vendor-independent behavioural testing and release-gating framework**. Rather than implementing bespoke evaluators for each agent, teams can define version-controlled execution policies and evaluate normalized traces against them.
+
+| Concern | Approach in TrajectoryEval |
+|---|---|
+| Observed behaviour | Capture traces directly or import them from LangSmith / Langfuse |
+| Intended behaviour | Declarative golden trajectories: required tools, dependency constraints, arguments and state assertions |
+| Performance | Parameterized token, cost and latency budgets |
+| Release decisions | Deterministic policy checks and regression comparisons integrated into CI |
+| Semantic evaluation | Calibrated LLM judge for open-ended checks only |
+
+Golden trajectories express mandatory dependencies rather than blindly enforcing one exact sequence; independent operations may run in either order or concurrently. Passing a performance baseline does not override a mandatory policy violation.
+
+```mermaid
+flowchart LR
+    A[Agent execution] --> B[Direct capture or trace import]
+    B --> C[Canonical trace]
+    C --> D[TrajectoryEval scoring engine]
+    E[Versioned execution policies] --> D
+    D --> F[Evaluation report]
+    F --> G[CI release gate]
+```
+
+The scoring engine is designed to run without LangSmith or any other observability platform. LangSmith can be a trace source, not a mandatory dependency. These are planned architectural properties, not claims of capabilities unavailable in existing platforms.
+
+**Build vs buy:** For teams whose needs are already covered by existing evaluation platforms, using those platforms may be preferable. This project explores the engineering of portable policy enforcement, deterministic scoring and release gates as a standalone library. Evaluation initially happens after execution; it is not a substitute for runtime guardrails.
 
 ---
 
