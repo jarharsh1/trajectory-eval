@@ -1,125 +1,176 @@
 # TrajectoryEval
 
-An evaluation harness for multi-step agents. It scores whole agent runs, not single prompts.
+> An evaluation harness for **multi-step agents**. It scores the whole agent run — the *path*, not just the final answer — and gates releases on it.
 
-## The problem
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-results%20API-009688?logo=fastapi&logoColor=white)
+![Postgres](https://img.shields.io/badge/Postgres-result%20store-4169E1?logo=postgresql&logoColor=white)
+![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-tracing-425CC7?logo=opentelemetry&logoColor=white)
+![OpenAI](https://img.shields.io/badge/OpenAI-default%20judge-412991?logo=openai&logoColor=white)
+![Provider agnostic](https://img.shields.io/badge/providers-OpenAI%20%7C%20Gemini%20%7C%20NIM%20%7C%20local-555)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Status](https://img.shields.io/badge/status-building%20milestone%201-orange)
 
-Most LLM evaluation scores one turn of chat. What actually breaks in production is the multi-step trajectory: the wrong tool, the wrong order, silent state drift, a run that quietly costs ten times what it should. Teams ship agents they cannot measure, and the first person to notice a regression is a customer.
+---
 
-### Diagram 1 — The problem today
+## The one idea
 
-```mermaid
-flowchart TD
-    classDef problem fill:#fdecea,stroke:#c62828,stroke-width:2px,color:#7f0000
-    classDef pain fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#4e342e
-    P1["New agent version<br/>ready to release"]:::problem
-    P2["No whole-run tests<br/>Only single prompts checked"]:::pain
-    P3["Bad run ships<br/>Wrong tool, wrong order,<br/>silent state drift"]:::pain
-    P4["Customer hits the failure<br/>First person to notice"]:::pain
-    P5["Team debugs blind<br/>No trace, no failure category,<br/>cost unknown"]:::pain
-    P6["Rollback and lost trust<br/>Nobody knows what broke<br/>or what it cost"]:::problem
-    P1 --> P2 --> P3 --> P4 --> P5 --> P6
-```
+**Outcome evaluation** asks *"was the final answer right?"*
+**Trajectory evaluation** asks *"was the path right?"* — the right tools, in the right order, with valid arguments, sane recovery after a failed call, inside the state and cost budget.
 
-## What it solves
+These come apart in production, and that gap is the whole reason this project exists:
 
-- **"Did the agent do the right thing?"** — not "did it sound right", but did it call the right tools, in the right order, with valid arguments, and reach the right end state.
-- **"Is it getting worse?"** — every run is scored against golden trajectories and compared with the previous release, so regressions are visible before they ship.
-- **"Where exactly did it go wrong?"** — failures are categorised (wrong tool, wrong order, bad arguments, no recovery, state drift, cost blow-up) instead of a single pass/fail.
-- **"What did it cost?"** — tokens and cost per step, per tool, per run, so a prompt change that triples spend is visible the same day.
+- A run can reach the **right answer through a broken path** — it looped twice, called the wrong tool, burned 5× the tokens, and got there anyway. Outcome eval passes it. It is a time bomb.
+- A run can take a **sound path to a wrong answer** — a tool returned bad data. Outcome eval fails it and you waste a day blaming the agent logic.
 
-## How it is solved
+Scoring the *trajectory* catches both. Scoring only the outcome hides both.
 
-### Diagram 2 — How TrajectoryEval works
+---
 
-```mermaid
-flowchart TD
-    classDef problem fill:#fdecea,stroke:#c62828,stroke-width:2px,color:#7f0000
-    classDef stage fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1
-    classDef decide fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px,color:#4a148c
-    classDef outcome fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
-    A["THE PROBLEM<br/>Agent releases ship untested.<br/>Bad runs reach customers first."]:::problem
-    B["Task set<br/>Scripted tasks in YAML"]:::stage
-    C["Run agent<br/>LangGraph or plain<br/>function-calling agent"]:::stage
-    D["Capture trace<br/>Tools, order, arguments,<br/>state, cost, latency"]:::stage
-    E{"Score vs<br/>golden trajectory"}:::decide
-    F["PASS<br/>Recorded with cost"]:::outcome
-    G["FAIL + failure category<br/>Wrong tool, order, args<br/>No recovery, state drift"]:::problem
-    H["Dashboard<br/>Pass rates, failure mix,<br/>cost per task over time"]:::stage
-    I["Regression compare<br/>This commit vs last commit<br/>CI gate blocks merges<br/>on eval regression"]:::stage
-    J["BUSINESS OUTCOME<br/>Bad agent deploys get caught<br/>by a test, not a customer."]:::outcome
-    A --> B --> C --> D --> E
-    E -->|"Match"| F
-    E -->|"Mismatch"| G
-    F --> H
-    G --> H
-    H --> I --> J
-```
-
-### Diagram 3 — Solution architecture
-
-```mermaid
-flowchart TD
-    classDef stage fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1
-    classDef obs fill:#fff8e1,stroke:#f9a825,stroke-width:2px,color:#4e342e
-    classDef grd fill:#fce4ec,stroke:#c62828,stroke-width:2px,color:#880e4f
-    classDef orc fill:#e0f2f1,stroke:#00695c,stroke-width:2px,color:#004d40
-    C1["Task set (YAML)"]:::stage --> C2["Run agent"]:::stage --> C3["Capture trace"]:::stage --> C4["Score vs golden trajectory"]:::stage --> C5["Dashboard + regression"]:::stage
-    O1["Observability<br/>OpenTelemetry traces, per-step cost<br/>and latency, failure taxonomy"]:::obs
-    G1["Guardrails<br/>Golden-trajectory schemas, PII redaction,<br/>deterministic scoring before any judge call"]:::grd
-    R1["Orchestration<br/>Retries, checkpoints, flaky-task<br/>quarantine, CI gate"]:::orc
-    C3 -.-> O1
-    C4 -.-> G1
-    C2 -.-> R1
-```
-
-## Challenges and how we fix them
-
-| Challenge | Fix — using what |
-|---|---|
-| Golden trajectories go stale when tools change | Version trajectories with the tool schema; a CI check fails the build when a tool signature changes without a trajectory update |
-| An LLM judge drifts from human judgement | Calibrate the judge against a human-labelled set and report agreement (Cohen's kappa) on every run |
-| Flaky evals block the team | Quarantine flaky tasks automatically after repeated inconsistent results, and report them separately instead of failing the suite |
-| Right answer reached by the wrong path | Score the trajectory, not just the end state — a correct answer via the wrong tools still fails |
-| Evals get expensive | Sample costly judge calls, cache identical tool-call sequences, and run the full suite only on release branches |
-| One harness, many agent frameworks | Framework adapters (LangGraph first, plain function-calling second) behind a single runner interface |
-| Task sets grow unversioned | Every task set is versioned YAML, reviewed like code, with a changelog per task |
-
-## Tech stack
-
-- **Python** — library + CLI
-- **FastAPI** — results API
-- **Postgres** — result store (SQLite for local dev)
-- **YAML** — task and golden-trajectory format
-- **LLM-as-judge** — rubric scoring for open-ended steps, calibrated against human labels
-- **LangSmith / Langfuse** — trace import
-- **GitHub Actions** — CI running the suite on every commit
-
-## Features
-
-- **Core:** YAML task format, golden trajectories, trajectory scorer (tool correctness, order, arguments, state consistency), failure taxonomy, regression comparison across runs.
-- **Observability:** OpenTelemetry trace capture, per-step cost and latency, dashboard of pass rates and failure categories over time, trace import from LangSmith/Langfuse.
-- **Guardrails:** deterministic scoring before any judge call, PII redaction in stored traces, schema validation on tasks and trajectories.
-- **Orchestration:** task runner with retries and checkpoints, CI gate that blocks merges on eval regression, flaky-task quarantine.
-- **Developer experience:** CLI to run one task or the whole suite, A/B comparison of two agent versions, worked failure analysis in the docs.
-
-## What next
-
-1. **Core harness** — task format, runner, trace capture, golden-trajectory scorer.
-2. **Failure taxonomy + cost capture** — categorised failures, cost and latency per step.
-3. **Regression comparison** — this commit vs last, with the CI gate.
-4. **Dashboard** — pass rates, failure mix, cost per task over time.
-5. **Docs + 20 golden tasks** — across 2–3 agent types, with a worked failure analysis of a real agent.
-
-### Diagram 4 — Roadmap: what we will do next
+## Why this exists — the business problem
 
 ```mermaid
 flowchart LR
-    classDef stage fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1
-    classDef next fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
-    M1["1. Core harness<br/>Runner + scorer"]:::stage --> M2["2. Failure taxonomy<br/>+ cost capture"]:::stage --> M3["3. Regression compare<br/>+ CI gate"]:::next --> M4["4. Dashboard"]:::stage --> M5["5. Docs + 20 tasks"]:::stage
+    classDef pain fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#4e342e
+    classDef bad  fill:#fdecea,stroke:#c62828,stroke-width:2px,color:#7f0000
+    P1["🚀 agent update<br/>ships Friday"]:::bad
+    P2["🔧 by Monday:<br/>wrong tool, wrong order,<br/>loops on bad calls"]:::pain
+    P3["💸 5× token bill +<br/>wrong answers<br/>reaching customers"]:::pain
+    P4["🕵️ team debugs blind<br/>no trace, no category,<br/>cost unknown"]:::pain
+    P5["↩️ rollback +<br/>lost trust"]:::bad
+    P1 --> P2 --> P3 --> P4 --> P5
 ```
+
+Teams ship agents they cannot measure, and the first person to notice a regression is a customer. The cost lands in two places at once: customers get wrong answers, and the LLM bill quietly multiplies.
+
+---
+
+## What it answers
+
+| Question | How |
+|---|---|
+| *Did the agent do the right thing?* | Not "did it sound right" — did it call the right tools, in the right order, with valid arguments, to the right end state. |
+| *Is it getting worse?* | Every run is scored against golden trajectories and compared with the last release. Regressions are visible **before** they ship. |
+| *Where exactly did it break?* | Failures are categorised — wrong tool, wrong order, bad arguments, no recovery, state drift, cost blow-up — not a single pass/fail. |
+| *What did it cost?* | Tokens, cost **and latency** per step, per tool, per run. A prompt change that triples spend is visible the same day. |
+
+---
+
+## Architecture
+
+```mermaid
+flowchart TB
+    classDef task  fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1
+    classDef run   fill:#ede7f6,stroke:#4527a0,stroke-width:2px,color:#311b92
+    classDef trace fill:#e0f7fa,stroke:#00838f,stroke-width:2px,color:#004d40
+    classDef score fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px,color:#4a148c
+    classDef rep   fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
+
+    subgraph L1["① Task layer"]
+        T1["Task set — versioned YAML<br/>task · expected tool sequence · end state"]:::task
+        T2["Golden trajectories<br/>the correct tool-call path per task"]:::task
+    end
+    subgraph L2["② Run layer"]
+        R1["Runner<br/>retries · checkpoints · concurrency cap"]:::run
+        R2["Framework adapters<br/>LangGraph · plain function-calling"]:::run
+        R3["Provider adapters<br/>OpenAI (default) · Gemini · NIM · local"]:::run
+    end
+    subgraph L3["③ Trace layer"]
+        D1["Per-step trace<br/>tool · args · state · tokens · cost · latency"]:::trace
+        D2["OpenTelemetry spans<br/>PII redacted before store"]:::trace
+    end
+    subgraph L4["④ Score layer"]
+        S1["Deterministic scorers — run first<br/>tool correctness · order · args · state · recovery"]:::score
+        S2["LLM judge — open-ended steps only<br/>calibrated vs human labels · Cohen's κ"]:::score
+        S3["Failure taxonomy<br/>wrong tool · order · args · no-recovery · drift · cost"]:::score
+    end
+    subgraph L5["⑤ Report layer"]
+        P1["Trajectory diff<br/>golden vs actual, step by step"]:::rep
+        P2["Dashboard<br/>pass rate · failure mix · cost/task over time"]:::rep
+        P3["Regression compare — this commit vs last"]:::rep
+        P4["CI gate — blocks merge on eval regression"]:::rep
+    end
+
+    L1 --> L2 --> L3 --> L4 --> L5
+```
+
+Three concerns run through **every** layer, from day one — not bolted on later:
+
+- **Observability** — OpenTelemetry trace per step, per-step cost and latency, the failure taxonomy.
+- **Guardrails** — deterministic scoring before any judge call; golden-trajectory schemas as policy; PII redaction before storage.
+- **Orchestration** — retries, checkpoints, flaky-task quarantine, and the CI gate.
+
+---
+
+## What makes this stand out
+
+1. **Trajectory scoring, not outcome scoring** — the spine. A lucky right answer via the wrong path still fails.
+2. **Provider-agnostic by design** — OpenAI is the default judge and call path, behind a thin adapter so Gemini / NIM / local swap in without touching the harness.
+3. **Trajectory diff view** — the golden path vs the actual path, step by step, bad step highlighted. A failure is legible in ten seconds.
+4. **Cost *and* latency as first-class signals** — every run is also a spend and a latency measurement, so the cost ledger folds in later as a view, not a rewrite.
+5. **Deterministic-first + calibrated judge** — code scores what code can; the LLM judge is used only for open-ended steps and is itself measured against human labels every run.
+6. **Adversarial trajectories (milestone 2.5)** — prompt-injection-via-tool-result, argument poisoning and scope-escape attempts are scored as just another task type. Security is sequenced in deliberately, once the core proves out.
+
+---
+
+## Challenges & how each is fixed
+
+| Challenge | Fix — and the mechanism |
+|---|---|
+| Golden trajectories go stale when tools change | Version trajectories with the tool schema; a CI check fails the build when a tool signature changes without a matching trajectory update. |
+| An LLM judge drifts from human judgement | Calibrate against a fixed human-labelled set every run; report Cohen's κ; quarantine the judge's scores if agreement drops below threshold. |
+| Right answer reached by the wrong path | Score tool order, argument validity and state consistency independently of the final answer. |
+| Evals are flaky | A failing run is re-run before it counts; flake rate is tracked as its own metric; a task over 10% flake is flagged, not trusted. |
+| Eval cost explodes as the suite grows | Sample tasks per commit, run the full set nightly, cache deterministic steps, and budget the suite itself. |
+| One harness, many frameworks | Thin adapter interface (run task → return trace); one adapter per framework. The scorer only ever reads the trace. |
+| Task sets drift silently | Versioned task sets; every result is tagged with task-set + agent version; the compare view refuses cross-version comparison without a warning. |
+
+---
+
+## Tech stack
+
+**Python** (library + CLI) · **FastAPI** (results API) · **Postgres** (result store; SQLite for local dev) · **YAML** (task + golden-trajectory format) · **OpenTelemetry** (per-step traces) · **OpenAI** (default judge, provider-agnostic via adapters) · **LangSmith / Langfuse** (trace import) · **GitHub Actions** (CI suite on every commit) · **Docker Compose** (one-command local run)
+
+---
+
+## Feature map
+
+- **Core** — YAML task format, golden trajectories, trajectory scorer (tool correctness, order, arguments, state, recovery), failure taxonomy, regression comparison.
+- **Observability** — OpenTelemetry capture, per-step cost + latency, dashboard over time, trace import from LangSmith/Langfuse.
+- **Guardrails** — deterministic scoring before any judge call, judge calibration (κ), PII redaction, schema validation on tasks and trajectories.
+- **Orchestration** — runner with retries + checkpoints, flaky-task quarantine, CI gate on regression, concurrency cap.
+- **Security (m2.5)** — adversarial task type, scored like any other trajectory.
+- **Developer experience** — CLI (one task / one suite / full regression), A/B compare of two agent versions, trajectory diff, worked failure analysis in the docs.
+
+---
+
+## Build roadmap
+
+```mermaid
+flowchart LR
+    classDef s fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1
+    classDef sec fill:#ede7f6,stroke:#4527a0,stroke-width:2px,color:#311b92
+    classDef done fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
+    M1["1 · Core harness<br/>trace schema → runner → scorer"]:::s
+    M2["2 · Scorers + cost/latency<br/>+ failure taxonomy"]:::s
+    M25["2.5 · Adversarial<br/>trajectories"]:::sec
+    M3["3 · Regression compare<br/>+ CI gate"]:::s
+    M4["4 · Dashboard<br/>+ trajectory diff"]:::s
+    M5["5 · 20 golden tasks<br/>+ worked failure docs"]:::done
+    M1 --> M2 --> M25 --> M3 --> M4 --> M5
+```
+
+1. **Core harness** — the trace schema (the contract every scorer reads), the runner, and the golden-trajectory scorer.
+2. **Scorers + cost/latency capture** — categorised failures, tokens/cost/latency per step.
+3. **Adversarial trajectories** — injection, argument-poisoning and scope-escape tasks scored by the same engine.
+4. **Regression comparison** — this commit vs last, with the CI gate that blocks merges.
+5. **Dashboard + trajectory diff** — pass rate, failure mix, cost per task over time; golden-vs-actual diff.
+6. **Docs + 20 golden tasks** — across 2–3 agent types, with a worked failure analysis of a real agent.
+
+---
 
 ## Status
 
-Scaffold — README only. Build starts from milestone 1.
+Scaffold in progress. Building from **milestone 1** — the trace schema first, because every scorer and the diff view read from it.
+
+See [`docs/trajectory-eval-overview.excalidraw`](docs/trajectory-eval-overview.excalidraw) for the one-canvas picture: the business problem, what we're building, and what we'll do.
