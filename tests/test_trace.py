@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+
 import pytest
 
 from pydantic import ValidationError
@@ -21,6 +23,8 @@ raw_trace = {
     "input_tokens": 200,
     "output_tokens": 50,
     "total_tokens": 250,
+    "started_at": datetime(2026, 12, 9, 10, 0, 0, tzinfo=timezone.utc),
+    "ended_at": datetime(2026, 12, 9, 10, 0, 0, 120500, tzinfo=timezone.utc),
 }
 
 
@@ -182,3 +186,43 @@ def test_zero_tokens():
     assert trace.input_tokens == 0
     assert trace.output_tokens == 0
     assert trace.total_tokens == 0
+
+
+def test_invalid_started_at():
+    test_trace = raw_trace.copy()
+    test_trace["started_at"] = "2026-12-09"
+    with pytest.raises(ValidationError):
+        TraceStep(**test_trace)
+
+
+def test_invalid_ended_at():
+    test_trace = raw_trace.copy()
+    test_trace["ended_at"] = 12345
+    with pytest.raises(ValidationError):
+        TraceStep(**test_trace)
+
+
+def test_missing_timestamps():
+    test_trace = raw_trace.copy()
+    del test_trace["started_at"]
+    del test_trace["ended_at"]
+    trace = TraceStep(**test_trace)
+    assert trace.started_at is None
+    assert trace.ended_at is None
+
+
+def test_null_timestamps():
+    test_trace = raw_trace.copy()
+    test_trace["started_at"], test_trace["ended_at"] = None, None
+    trace = TraceStep(**test_trace)
+    assert trace.started_at is None
+    assert trace.ended_at is None
+
+
+def test_valid_timestamps():
+    test_trace = raw_trace.copy()
+    test_trace["started_at"] = datetime(2026, 12, 9, 10, 0, 0, tzinfo=timezone.utc)
+    test_trace["ended_at"] = datetime(2026, 12, 9, 10, 0, 0, 120500, tzinfo=timezone.utc)
+    trace = TraceStep(**test_trace)
+    assert trace.started_at == datetime(2026, 12, 9, 10, 0, 0, tzinfo=timezone.utc)
+    assert trace.ended_at == datetime(2026, 12, 9, 10, 0, 0, 120500, tzinfo=timezone.utc)
