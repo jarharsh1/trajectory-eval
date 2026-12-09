@@ -1,0 +1,57 @@
+import pytest
+
+from pydantic import ValidationError
+from trajectory_eval.schemas.trace import StepStatus, TraceStep
+
+raw_trace = {
+    "step_id": "s1",
+    "step_index": 0,
+    "tool_name": "get_schema",
+    "status": StepStatus.SUCCESS,
+    "attempt": 1,
+    "retry_of": None,
+    "error": None,
+    "depends_on": [],
+    "latency_ms": 120.5,
+    "cost_usd": None,
+}
+
+
+def test_valid_trace():
+    trace = TraceStep(**raw_trace)
+    assert trace.model_dump() == raw_trace
+
+
+def test_negative_step_index():
+    test_trace = raw_trace.copy()
+    test_trace["step_index"] = -1
+    with pytest.raises(ValidationError):
+        TraceStep(**test_trace)
+
+
+def test_invalid_attempt():
+    test_trace = raw_trace.copy()
+    test_trace["attempt"] = "1"
+    with pytest.raises(ValidationError):
+        TraceStep(**test_trace)
+
+
+def test_invalid_status():
+    test_trace = raw_trace.copy()
+    test_trace["status"] = "success"
+    with pytest.raises(ValidationError):
+        TraceStep(**test_trace)
+
+
+def test_negative_cost():
+    test_trace = raw_trace.copy()
+    test_trace["cost_usd"] = -0.05
+    with pytest.raises(ValidationError):
+        TraceStep(**test_trace)
+
+
+def test_invalid_dependencies():
+    test_trace = raw_trace.copy()
+    test_trace["depends_on"] = "s1"
+    with pytest.raises(ValidationError):
+        TraceStep(**test_trace)
