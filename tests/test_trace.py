@@ -14,6 +14,8 @@ raw_trace = {
     "depends_on": [],
     "latency_ms": 120.5,
     "cost_usd": None,
+    "tool_input": {"table": "transactions"},
+    "tool_output": ["customer_id", "bookingdate", "revenue"],
 }
 
 
@@ -55,3 +57,31 @@ def test_invalid_dependencies():
     test_trace["depends_on"] = "s1"
     with pytest.raises(ValidationError):
         TraceStep(**test_trace)
+
+
+def test_invalid_tool_input():
+    test_trace = raw_trace.copy()
+    test_trace["tool_input"] = "transactions"
+    with pytest.raises(ValidationError):
+        TraceStep(**test_trace)
+
+
+def test_missing_tool_input():
+    test_trace = raw_trace.copy()
+    del test_trace["tool_input"]
+    with pytest.raises(ValidationError):
+        TraceStep(**test_trace)
+
+
+def test_missing_tool_output():
+    test_trace = raw_trace.copy()
+    del test_trace["tool_output"]
+    with pytest.raises(ValidationError):
+        TraceStep(**test_trace)
+
+
+def test_null_tool_output():
+    test_trace = raw_trace.copy()
+    test_trace["tool_output"] = None
+    trace = TraceStep(**test_trace)
+    assert trace.tool_output is None
