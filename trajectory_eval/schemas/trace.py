@@ -26,3 +26,5 @@ class TraceStep(BaseModel):
     cost_usd: float | None = Field(ge=0)
     tool_input: dict[str, Any] = Field(description="The input to the tool, a dictionary with string keys and anything as values")
     tool_output: Any = Field(description="The output of the tool, can be anything")
+    state_before: dict[str, Any] | None = Field(default=None, description="The state of the system before the step was executed, a dictionary with string keys and anything as values, the field is optional and can be None")
+    state_after: dict[str, Any] | None = Field(default=None, description="The state of the system after the step was executed, a dictionary with string keys and anything as values, the field is optional and can be None")
