@@ -18,6 +18,9 @@ raw_trace = {
     "tool_output": ["customer_id", "bookingdate", "revenue"],
     "state_before": {"schema": None},
     "state_after": {"schema": ["customer_id", "bookingdate", "revenue"]},
+    "input_tokens": 200,
+    "output_tokens": 50,
+    "total_tokens": 250,
 }
 
 
@@ -129,3 +132,53 @@ def test_invalid_state_after():
     test_trace["state_after"] = ["customer_id"]
     with pytest.raises(ValidationError):
         TraceStep(**test_trace)
+
+
+def test_negative_input_tokens():
+    test_trace = raw_trace.copy()
+    test_trace["input_tokens"] = -10
+    with pytest.raises(ValidationError):
+        TraceStep(**test_trace)
+
+
+def test_negative_output_tokens():
+    test_trace = raw_trace.copy()
+    test_trace["output_tokens"] = -10
+    with pytest.raises(ValidationError):
+        TraceStep(**test_trace)
+
+
+def test_negative_total_tokens():
+    test_trace = raw_trace.copy()
+    test_trace["total_tokens"] = -10
+    with pytest.raises(ValidationError):
+        TraceStep(**test_trace)
+
+
+def test_invalid_input_tokens_type():
+    test_trace = raw_trace.copy()
+    test_trace["input_tokens"] = "100"
+    with pytest.raises(ValidationError):
+        TraceStep(**test_trace)
+
+
+def test_missing_tokens():
+    test_trace = raw_trace.copy()
+    del test_trace["input_tokens"]
+    del test_trace["output_tokens"]
+    del test_trace["total_tokens"]
+    trace = TraceStep(**test_trace)
+    assert trace.input_tokens is None
+    assert trace.output_tokens is None
+    assert trace.total_tokens is None
+
+
+def test_zero_tokens():
+    test_trace = raw_trace.copy()
+    test_trace["input_tokens"] = 0
+    test_trace["output_tokens"] = 0
+    test_trace["total_tokens"] = 0
+    trace = TraceStep(**test_trace)
+    assert trace.input_tokens == 0
+    assert trace.output_tokens == 0
+    assert trace.total_tokens == 0
