@@ -203,9 +203,9 @@ flowchart LR
 
 ## Status
 
-**Current milestone: 1 — Core harness | Step 7: Cross-field validation (next).**
+**Current milestone: 1 — Core harness | Step 7.5.2: Error consistency testing.**
 
-The per-step trace schema is implemented with 19 fields and strict Pydantic validation. It rejects unexpected fields and validates individual field types and constraints. The test suite covers 27 scenarios; all 27 passed in the developer's local Python 3.12.7 / pytest 7.4.4 environment on December 9, 2026. CI execution of these commits has not yet been verified.
+The per-step trace schema is implemented with 19 fields and strict Pydantic validation. It rejects unexpected fields and validates individual field types and constraints. Four model-level validators are implemented: token consistency, timestamp ordering, retry consistency and error consistency. The developer reported 46 passing tests through retry consistency in the local Python 3.12.7 / pytest 7.4.4 environment on December 9, 2026. The committed test suite reconstructs those 46 scenarios; its independent execution and CI status have not yet been verified. The 11 error consistency tests remain the active learning exercise.
 
 ### Implementation progress
 
@@ -217,12 +217,17 @@ The per-step trace schema is implemented with 19 fields and strict Pydantic vali
 | 4 | Optional state snapshots | Passed locally | 16 |
 | 5 | Optional token consumption fields | Passed locally | 22 |
 | 6 | Optional execution timestamps | Passed locally | 27 |
-| 7 | Cross-field validation | Next | — |
+| 7.1 | Token consistency | Passed locally | 33 |
+| 7.2 | Timestamp ordering | Passed locally | 39 |
+| 7.3 | Timezone awareness | Deferred | — |
+| 7.4 | Retry consistency | Passed locally | 46 |
+| 7.5 | Error consistency | Validator implemented; tests pending | 57 target |
 | 8 | Run-level AgentTrace schema | Planned | — |
-| 9 | Trace persistence and framework adapters | Planned | — |
-| 10 | Runner, golden trajectories and scoring engine | Planned | — |
+| 9 | Minimal trace recorder | Planned | — |
+| 10 | First live LLM-powered tool-calling agent | Planned | — |
+| Later | Persistence, adapters, runner and scoring | Planned | — |
 
-Implemented source: [trace.py](trajectory_eval/schemas/trace.py) · Tests: [test_trace.py](tests/test_trace.py).
+Implemented source: [trace.py](trajectory_eval/schemas/trace.py) · Tests: [test_trace.py](tests/test_trace.py) · Interactive revision notebook: [Test.ipynb](Test.ipynb).
 
 Run the tests from the repository root in a Python environment with Pydantic v2 and pytest installed:
 
@@ -232,10 +237,10 @@ python -m pytest tests/test_trace.py -v
 
 ### Next engineering tasks
 
-- Validate token totals when all three token counts are known.
-- Enforce timezone-aware timestamps and chronological ordering.
-- Define and validate retry and error consistency; validate referenced attempts at the run level.
-- Build the run-level trace contract, then implement capture/import and scoring.
+- Finish the 11 error consistency tests (target: 57 passing tests).
+- Revisit deferred timezone awareness: mixed naive/aware timestamps can currently raise TypeError. Whitespace-only references and error messages also remain unchecked.
+- Build AgentTrace, including run-level retry/dependency references, then a minimal recorder and the first live LLM agent.
+- Implement trace persistence, adapters and scoring after the initial live integration.
 
 The current implementation defines and validates trace data; it does not yet capture live agent execution, persist traces, score trajectories or gate releases. Arbitrary tool/state values are accepted for now; serialization and redaction policies remain to be implemented.
 
