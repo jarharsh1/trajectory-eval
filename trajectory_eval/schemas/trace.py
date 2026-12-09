@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Any
 from enum import Enum
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class StepStatus(str, Enum):
@@ -34,3 +34,36 @@ class TraceStep(BaseModel):
     total_tokens: int | None = Field(ge=0, default=None, description="Optional non-negative integer representing total tokens")
     started_at: datetime | None = Field(default=None, description="Timestamp at which the step started, if available")
     ended_at: datetime | None = Field(default=None, description="Timestamp at which the step ended, if available")
+
+
+    @model_validator(mode="after")
+    def validate_token_consistency(self):
+        if self.input_tokens is not None and self.output_tokens is not None and self.total_tokens is not None:
+            if self.input_tokens + self.output_tokens != self.total_tokens:
+                raise ValueError("total_tokens must equal input_tokens + output_tokens")
+        return self
+
+    @model_validator(mode="after")
+    def validate_timestamp_order(self):
+        if self.started_at is not None and self.ended_at is not None:
+            if self.started_at > self.ended_at:
+                raise ValueError("started_at should always be less than or equal to ended_at")
+        return self
+
+    @model_validator(mode="after")
+    def validate_retry_consistency(self):
+        if self.attempt == 1 and self.retry_of is not None:
+            raise ValueError("If attempt is 1 then retry_of should be None")
+        elif self.attempt > 1 and (self.retry_of is None or self.retry_of == ""):
+            raise ValueError("Retry attempts must have a non-empty retry_of reference")
+        elif self.retry_of == self.step_id:
+            raise ValueError("retry_of should never be equal to step_id")
+        return self
+
+    @model_validator(mode="after")
+    def validate_error_consistency(self):
+        if self.status == StepStatus.SUCCESS and self.error is not None:
+            raise ValueError("If the status is SUCCESS, the error field must be None")
+        elif (self.status == StepStatus.FAILED or self.status == StepStatus.TIMEOUT) and (self.error is None or self.error == ""):
+            raise ValueError("FAILED or TIMEOUT status requires a non-empty error message")
+        return self
