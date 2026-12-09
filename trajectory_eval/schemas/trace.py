@@ -28,3 +28,6 @@ class TraceStep(BaseModel):
     tool_output: Any = Field(description="The output of the tool, can be anything")
     state_before: dict[str, Any] | None = Field(default=None, description="The state of the system before the step was executed, a dictionary with string keys and anything as values, the field is optional and can be None")
     state_after: dict[str, Any] | None = Field(default=None, description="The state of the system after the step was executed, a dictionary with string keys and anything as values, the field is optional and can be None")
+    input_tokens: int | None = Field(ge=0, default=None, description="Optional non-negative integer representing input tokens")
+    output_tokens: int | None = Field(ge=0, default=None, description="Optional non-negative integer representing output tokens")
+    total_tokens: int | None = Field(ge=0, default=None, description="Optional non-negative integer representing total tokens")
