@@ -203,9 +203,9 @@ flowchart LR
 
 ## Status
 
-**Current milestone: 1 — Core harness | Step 7.5.2: Error consistency testing.**
+**Current milestone: 1 — Core harness | Step 8: Run-level AgentTrace schema (next).**
 
-The per-step trace schema is implemented with 19 fields and strict Pydantic validation. It rejects unexpected fields and validates individual field types and constraints. Four model-level validators are implemented: token consistency, timestamp ordering, retry consistency and error consistency. The developer reported 46 passing tests through retry consistency in the local Python 3.12.7 / pytest 7.4.4 environment on December 9, 2026. The committed test suite reconstructs those 46 scenarios; its independent execution and CI status have not yet been verified. The 11 error consistency tests remain the active learning exercise.
+The per-step trace schema is implemented with 19 fields and strict Pydantic validation. It rejects unexpected fields and validates individual field types and constraints. Four model-level validators are implemented: token consistency, timestamp ordering, retry consistency and error consistency. The developer reported **57 passing tests in 0.09 seconds** in the local Python 3.12.7 / pytest 7.4.4 environment on December 9, 2026, including all 11 error consistency scenarios. The committed suite reconstructs the 57 scenarios, with additional assertions on accepted status/error combinations. Independent execution of the committed revision and CI status have not yet been verified. The TraceStep learning checkpoint is complete, subject to the deferred limitations below.
 
 ### Implementation progress
 
@@ -221,8 +221,8 @@ The per-step trace schema is implemented with 19 fields and strict Pydantic vali
 | 7.2 | Timestamp ordering | Passed locally | 39 |
 | 7.3 | Timezone awareness | Deferred | — |
 | 7.4 | Retry consistency | Passed locally | 46 |
-| 7.5 | Error consistency | Validator implemented; tests pending | 57 target |
-| 8 | Run-level AgentTrace schema | Planned | — |
+| 7.5 | Error consistency | Passed locally | 57 |
+| 8 | Run-level AgentTrace schema | Next | — |
 | 9 | Minimal trace recorder | Planned | — |
 | 10 | First live LLM-powered tool-calling agent | Planned | — |
 | Later | Persistence, adapters, runner and scoring | Planned | — |
@@ -237,9 +237,9 @@ python -m pytest tests/test_trace.py -v
 
 ### Next engineering tasks
 
-- Finish the 11 error consistency tests (target: 57 passing tests).
 - Revisit deferred timezone awareness: mixed naive/aware timestamps can currently raise TypeError. Whitespace-only references and error messages also remain unchecked.
-- Build AgentTrace, including run-level retry/dependency references, then a minimal recorder and the first live LLM agent.
+- Resume at Step 8.1: define AgentTrace with run_id, agent_name, agent_version, user_query, steps (list of TraceStep), and final_answer; use strict validation and reject extra fields. Then validate run-level retry/dependency references.
+- Step 9: implement a minimal recorder. Step 10: execute a first live LLM-powered tool-calling agent and capture its trajectory.
 - Implement trace persistence, adapters and scoring after the initial live integration.
 
 The current implementation defines and validates trace data; it does not yet capture live agent execution, persist traces, score trajectories or gate releases. Arbitrary tool/state values are accepted for now; serialization and redaction policies remain to be implemented.
