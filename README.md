@@ -203,6 +203,40 @@ flowchart LR
 
 ## Status
 
-Scaffold in progress. Building from **milestone 1** — the trace schema first, because every scorer and the diff view read from it.
+**Current milestone: 1 — Core harness | Step 7: Cross-field validation (next).**
+
+The per-step trace schema is implemented with 19 fields and strict Pydantic validation. It rejects unexpected fields and validates individual field types and constraints. The test suite covers 27 scenarios; all 27 passed in the developer's local Python 3.12.7 / pytest 7.4.4 environment on December 9, 2026. CI execution of these commits has not yet been verified.
+
+### Implementation progress
+
+| Step | Deliverable | Status | Cumulative tests |
+|---|---|---|---:|
+| 1 | Package scaffold and basic TraceStep schema | Implemented | — |
+| 2 | Basic schema tests | Passed locally | 6 |
+| 3 | Tool input and output fields | Passed locally | 10 |
+| 4 | Optional state snapshots | Passed locally | 16 |
+| 5 | Optional token consumption fields | Passed locally | 22 |
+| 6 | Optional execution timestamps | Passed locally | 27 |
+| 7 | Cross-field validation | Next | — |
+| 8 | Run-level AgentTrace schema | Planned | — |
+| 9 | Trace persistence and framework adapters | Planned | — |
+| 10 | Runner, golden trajectories and scoring engine | Planned | — |
+
+Implemented source: [trace.py](trajectory_eval/schemas/trace.py) · Tests: [test_trace.py](tests/test_trace.py).
+
+Run the tests from the repository root in a Python environment with Pydantic v2 and pytest installed:
+
+```bash
+python -m pytest tests/test_trace.py -v
+```
+
+### Next engineering tasks
+
+- Validate token totals when all three token counts are known.
+- Enforce timezone-aware timestamps and chronological ordering.
+- Define and validate retry and error consistency; validate referenced attempts at the run level.
+- Build the run-level trace contract, then implement capture/import and scoring.
+
+The current implementation defines and validates trace data; it does not yet capture live agent execution, persist traces, score trajectories or gate releases. Arbitrary tool/state values are accepted for now; serialization and redaction policies remain to be implemented.
 
 See [`docs/trajectory-eval-overview.excalidraw`](docs/trajectory-eval-overview.excalidraw) for the one-canvas picture: the business problem, what we're building, and what we'll do.
