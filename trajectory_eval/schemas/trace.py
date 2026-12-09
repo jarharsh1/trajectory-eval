@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Any
 from enum import Enum
 from pydantic import BaseModel, ConfigDict, Field
@@ -31,3 +32,5 @@ class TraceStep(BaseModel):
     input_tokens: int | None = Field(ge=0, default=None, description="Optional non-negative integer representing input tokens")
     output_tokens: int | None = Field(ge=0, default=None, description="Optional non-negative integer representing output tokens")
     total_tokens: int | None = Field(ge=0, default=None, description="Optional non-negative integer representing total tokens")
+    started_at: datetime | None = Field(default=None, description="Timestamp at which the step started, if available")
+    ended_at: datetime | None = Field(default=None, description="Timestamp at which the step ended, if available")
