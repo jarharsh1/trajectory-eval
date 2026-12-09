@@ -1,3 +1,4 @@
+from typing import Any
 from enum import Enum
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -23,3 +24,5 @@ class TraceStep(BaseModel):
     depends_on: list[str]
     latency_ms: float = Field(ge=0)
     cost_usd: float | None = Field(ge=0)
+    tool_input: dict[str, Any] = Field(description="The input to the tool, a dictionary with string keys and anything as values")
+    tool_output: Any = Field(description="The output of the tool, can be anything")
