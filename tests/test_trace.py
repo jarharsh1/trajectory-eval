@@ -391,3 +391,97 @@ def test_valid_third_attempt():
     trace = TraceStep(**test_trace)
     assert trace.attempt == 3
     assert trace.retry_of == "s2"
+
+
+def test_success_without_error():
+    test_trace = raw_trace.copy()
+    test_trace["status"] = StepStatus.SUCCESS
+    test_trace["error"] = None
+    trace = TraceStep(**test_trace)
+    assert trace.status == StepStatus.SUCCESS
+    assert trace.error is None
+
+
+def test_success_with_error():
+    test_trace = raw_trace.copy()
+    test_trace["status"] = StepStatus.SUCCESS
+    test_trace["error"] = "Connection failed"
+    with pytest.raises(ValidationError, match="If the status is SUCCESS, the error field must be None"):
+        TraceStep(**test_trace)
+
+
+def test_failed_with_error():
+    test_trace = raw_trace.copy()
+    test_trace["status"] = StepStatus.FAILED
+    test_trace["error"] = "Connection failed"
+    trace = TraceStep(**test_trace)
+    assert trace.status == StepStatus.FAILED
+    assert trace.error == "Connection failed"
+
+
+def test_failed_without_error():
+    test_trace = raw_trace.copy()
+    test_trace["status"] = StepStatus.FAILED
+    test_trace["error"] = None
+    with pytest.raises(ValidationError, match="FAILED or TIMEOUT status requires a non-empty error message"):
+        TraceStep(**test_trace)
+
+
+def test_failed_with_empty_error():
+    test_trace = raw_trace.copy()
+    test_trace["status"] = StepStatus.FAILED
+    test_trace["error"] = ""
+    with pytest.raises(ValidationError, match="FAILED or TIMEOUT status requires a non-empty error message"):
+        TraceStep(**test_trace)
+
+
+def test_timeout_with_error():
+    test_trace = raw_trace.copy()
+    test_trace["status"] = StepStatus.TIMEOUT
+    test_trace["error"] = "Request timed out"
+    trace = TraceStep(**test_trace)
+    assert trace.status == StepStatus.TIMEOUT
+    assert trace.error == "Request timed out"
+
+
+def test_timeout_without_error():
+    test_trace = raw_trace.copy()
+    test_trace["status"] = StepStatus.TIMEOUT
+    test_trace["error"] = None
+    with pytest.raises(ValidationError, match="FAILED or TIMEOUT status requires a non-empty error message"):
+        TraceStep(**test_trace)
+
+
+def test_timeout_with_empty_error():
+    test_trace = raw_trace.copy()
+    test_trace["status"] = StepStatus.TIMEOUT
+    test_trace["error"] = ""
+    with pytest.raises(ValidationError, match="FAILED or TIMEOUT status requires a non-empty error message"):
+        TraceStep(**test_trace)
+
+
+def test_cancelled_with_error():
+    test_trace = raw_trace.copy()
+    test_trace["status"] = StepStatus.CANCELLED
+    test_trace["error"] = "Cancelled by user"
+    trace = TraceStep(**test_trace)
+    assert trace.status == StepStatus.CANCELLED
+    assert trace.error == "Cancelled by user"
+
+
+def test_cancelled_without_error():
+    test_trace = raw_trace.copy()
+    test_trace["status"] = StepStatus.CANCELLED
+    test_trace["error"] = None
+    trace = TraceStep(**test_trace)
+    assert trace.status == StepStatus.CANCELLED
+    assert trace.error is None
+
+
+def test_skipped_without_error():
+    test_trace = raw_trace.copy()
+    test_trace["status"] = StepStatus.SKIPPED
+    test_trace["error"] = None
+    trace = TraceStep(**test_trace)
+    assert trace.status == StepStatus.SKIPPED
+    assert trace.error is None
