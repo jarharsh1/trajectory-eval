@@ -16,6 +16,8 @@ raw_trace = {
     "cost_usd": None,
     "tool_input": {"table": "transactions"},
     "tool_output": ["customer_id", "bookingdate", "revenue"],
+    "state_before": {"schema": None},
+    "state_after": {"schema": ["customer_id", "bookingdate", "revenue"]},
 }
 
 
@@ -85,3 +87,45 @@ def test_null_tool_output():
     test_trace["tool_output"] = None
     trace = TraceStep(**test_trace)
     assert trace.tool_output is None
+
+
+def test_missing_state_before():
+    test_trace = raw_trace.copy()
+    del test_trace["state_before"]
+    trace = TraceStep(**test_trace)
+    assert trace.state_before is None
+
+
+def test_missing_state_after():
+    test_trace = raw_trace.copy()
+    del test_trace["state_after"]
+    trace = TraceStep(**test_trace)
+    assert trace.state_after is None
+
+
+def test_null_state_before():
+    test_trace = raw_trace.copy()
+    test_trace["state_before"] = None
+    trace = TraceStep(**test_trace)
+    assert trace.state_before is None
+
+
+def test_null_state_after():
+    test_trace = raw_trace.copy()
+    test_trace["state_after"] = None
+    trace = TraceStep(**test_trace)
+    assert trace.state_after is None
+
+
+def test_invalid_state_before():
+    test_trace = raw_trace.copy()
+    test_trace["state_before"] = "initial_state"
+    with pytest.raises(ValidationError):
+        TraceStep(**test_trace)
+
+
+def test_invalid_state_after():
+    test_trace = raw_trace.copy()
+    test_trace["state_after"] = ["customer_id"]
+    with pytest.raises(ValidationError):
+        TraceStep(**test_trace)
