@@ -67,3 +67,58 @@ class TraceStep(BaseModel):
         elif (self.status == StepStatus.FAILED or self.status == StepStatus.TIMEOUT) and (self.error is None or self.error == ""):
             raise ValueError("FAILED or TIMEOUT status requires a non-empty error message")
         return self
+
+
+class AgentTrace(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+
+    run_id: str = Field(min_length=1)
+    agent_name: str = Field(min_length=1)
+    agent_version: str = Field(min_length=1)
+    user_query: str = Field(min_length=1)
+    steps: list[TraceStep]
+    final_answer: Any | None
+
+    @model_validator(mode="after")
+    def validate_unique_step_ids(self):
+        step_ids = []
+        for trace in self.steps:
+            step_ids.append(trace.step_id)
+
+        if len(step_ids) != len(set(step_ids)):
+            raise ValueError("Duplicate step_id detected")
+
+        return self
+
+    @model_validator(mode="after")
+    def validate_step_indexes(self):
+        for index, step in enumerate(self.steps):
+            if index != step.step_index:
+                raise ValueError("step_index must be sequential starting from 0")
+
+        return self
+
+    @model_validator(mode="after")
+    def validate_dependencies(self):
+        seen_step_ids = set()
+        for step in self.steps:
+            for dependency in step.depends_on:
+                if dependency not in seen_step_ids:
+                    raise ValueError("Dependency must reference a previous step")
+            seen_step_ids.add(step.step_id)
+
+        return self
+
+    @model_validator(mode="after")
+    def validate_retry_references(self):
+        seen_steps = {}
+        for step in self.steps:
+            if step.retry_of is not None:
+                if step.retry_of not in seen_steps:
+                    raise ValueError("retry_of must be referenced by a previous step")
+
+                # TODO: validate referenced tool name and consecutive attempt number.
+
+            seen_steps[step.step_id] = step
+
+        return self
