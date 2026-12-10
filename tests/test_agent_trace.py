@@ -286,3 +286,74 @@ def test_no_dependencies():
     trace = AgentTrace(**test_raw_agent_trace)
     assert trace.steps[0].depends_on == []
     assert trace.steps[1].depends_on == []
+
+
+def test_valid_retry_reference():
+    test_raw_agent_trace = raw_agent_trace.copy()
+    step1 = test_raw_agent_trace["steps"][0].model_dump()
+    step2 = test_raw_agent_trace["steps"][1].model_dump()
+    step1["tool_name"] = "generate_sql"
+    step2["tool_name"] = "generate_sql"
+    step2["attempt"] = 2
+    step2["retry_of"] = "s1"
+    test_raw_agent_trace["steps"] = [step1, step2]
+    trace = AgentTrace(**test_raw_agent_trace)
+    assert trace.steps[1].retry_of == "s1"
+    assert trace.steps[1].attempt == 2
+    assert trace.steps[1].tool_name == "generate_sql"
+    assert trace.steps[0].tool_name == "generate_sql"
+
+
+def test_nonexistent_retry_reference():
+    test_raw_agent_trace = raw_agent_trace.copy()
+    step1 = test_raw_agent_trace["steps"][0].model_dump()
+    step2 = test_raw_agent_trace["steps"][1].model_dump()
+    step1["tool_name"] = "generate_sql"
+    step2["tool_name"] = "generate_sql"
+    step2["attempt"] = 2
+    step2["retry_of"] = "s9"
+    test_raw_agent_trace["steps"] = [step1, step2]
+    with pytest.raises(ValidationError, match="retry_of must reference a previous step"):
+        AgentTrace(**test_raw_agent_trace)
+
+
+def test_retry_tool_mismatch():
+    test_raw_agent_trace = raw_agent_trace.copy()
+    step1 = test_raw_agent_trace["steps"][0].model_dump()
+    step2 = test_raw_agent_trace["steps"][1].model_dump()
+    step1["tool_name"] = "get_schema"
+    step2["tool_name"] = "generate_sql"
+    step2["attempt"] = 2
+    step2["retry_of"] = "s1"
+    test_raw_agent_trace["steps"] = [step1, step2]
+    with pytest.raises(ValidationError, match="retry_of the current step must have same tool_name of previous step"):
+        AgentTrace(**test_raw_agent_trace)
+
+
+def test_retry_attempt_mismatch():
+    test_raw_agent_trace = raw_agent_trace.copy()
+    step1 = test_raw_agent_trace["steps"][0].model_dump()
+    step2 = test_raw_agent_trace["steps"][1].model_dump()
+    step1["tool_name"] = "generate_sql"
+    step2["tool_name"] = "generate_sql"
+    step2["attempt"] = 3
+    step2["retry_of"] = "s1"
+    test_raw_agent_trace["steps"] = [step1, step2]
+    with pytest.raises(ValidationError, match="retry_of the current step must have attempt 1 more than attempt of the previous step"):
+        AgentTrace(**test_raw_agent_trace)
+
+
+def test_no_retry_reference():
+    test_raw_agent_trace = raw_agent_trace.copy()
+    step1 = test_raw_agent_trace["steps"][0].model_dump()
+    step2 = test_raw_agent_trace["steps"][1].model_dump()
+    step1["tool_name"] = "generate_sql"
+    step2["tool_name"] = "generate_sql"
+    step2["attempt"] = 1
+    step2["retry_of"] = None
+    test_raw_agent_trace["steps"] = [step1, step2]
+    trace = AgentTrace(**test_raw_agent_trace)
+    assert trace.steps[1].retry_of is None
+    assert trace.steps[1].attempt == 1
+    assert trace.steps[1].tool_name == "generate_sql"
+    assert trace.steps[0].tool_name == "generate_sql"
