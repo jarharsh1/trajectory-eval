@@ -115,9 +115,15 @@ class AgentTrace(BaseModel):
         for step in self.steps:
             if step.retry_of is not None:
                 if step.retry_of not in seen_steps:
-                    raise ValueError("retry_of must be referenced by a previous step")
+                    raise ValueError("retry_of must reference a previous step")
 
-                # TODO: validate referenced tool name and consecutive attempt number.
+                previous_step = seen_steps[step.retry_of]
+
+                if previous_step.tool_name != step.tool_name:
+                    raise ValueError("retry_of the current step must have same tool_name of previous step")
+
+                if step.attempt != previous_step.attempt + 1:
+                    raise ValueError("retry_of the current step must have attempt 1 more than attempt of the previous step")
 
             seen_steps[step.step_id] = step
 
