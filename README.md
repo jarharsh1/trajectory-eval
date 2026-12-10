@@ -203,9 +203,9 @@ flowchart LR
 
 ## Status
 
-**Current milestone: 1 — Core harness | Step 8: Run-level AgentTrace schema (next).**
+**Current milestone: 1 — Core harness | Step 9: TraceRecorder (next).**
 
-The per-step trace schema is implemented with 19 fields and strict Pydantic validation. It rejects unexpected fields and validates individual field types and constraints. Four model-level validators are implemented: token consistency, timestamp ordering, retry consistency and error consistency. The developer reported **57 passing tests in 0.09 seconds** in the local Python 3.12.7 / pytest 7.4.4 environment on December 9, 2026, including all 11 error consistency scenarios. The committed suite reconstructs the 57 scenarios, with additional assertions on accepted status/error combinations. Independent execution of the committed revision and CI status have not yet been verified. The TraceStep learning checkpoint is complete, subject to the deferred limitations below.
+TraceStep and AgentTrace are implemented with strict Pydantic validation, 25 fields across the two models, and eight model-level validators. The developer reported **89 passing tests in 0.12 seconds** locally on December 10, 2026 (Python 3.12.7, pytest 7.4.4). The repository contains 57 TraceStep tests and 32 AgentTrace tests reconstructed from the learning session, with consistent exception messages and selected strengthened assertions. Independent execution of the committed revision and CI status have not been verified. The planned initial schema checkpoint is complete, subject to the limitations below.
 
 ### Implementation progress
 
@@ -222,24 +222,45 @@ The per-step trace schema is implemented with 19 fields and strict Pydantic vali
 | 7.3 | Timezone awareness | Deferred | — |
 | 7.4 | Retry consistency | Passed locally | 46 |
 | 7.5 | Error consistency | Passed locally | 57 |
-| 8 | Run-level AgentTrace schema | Next | — |
-| 9 | Minimal trace recorder | Planned | — |
+| 8.1–8.2 | AgentTrace fields and nested models | Passed locally | 70 |
+| 8.3.1 | Unique step IDs | Passed locally | 74 |
+| 8.3.2–8.3.3 | Sequential indexes and dependencies | Passed locally | 84 |
+| 8.3.4 | Retry reference, tool identity and attempt sequence | Passed locally | 89 |
+| 9 | Minimal trace recorder | Next | — |
 | 10 | First live LLM-powered tool-calling agent | Planned | — |
 | Later | Persistence, adapters, runner and scoring | Planned | — |
 
-Implemented source: [trace.py](trajectory_eval/schemas/trace.py) · Tests: [test_trace.py](tests/test_trace.py) · Interactive revision notebook: [Test.ipynb](Test.ipynb).
+Implemented source: [trace.py](trajectory_eval/schemas/trace.py) · Tests: [test_trace.py](tests/test_trace.py) and [test_agent_trace.py](tests/test_agent_trace.py) · Interactive revision notebook: [Test.ipynb](Test.ipynb).
 
 Run the tests from the repository root in a Python environment with Pydantic v2 and pytest installed:
 
 ```bash
-python -m pytest tests/test_trace.py -v
+python -m pytest tests/ -v
 ```
+
+### Visual guide
+
+Each diagram is a compact SVG with a fixed intrinsic width of 440 px. These are teaching illustrations, not screenshots or generated execution traces.
+
+| A complete run | Nested objects |
+|---|---|
+| ![AgentTrace structure](docs/diagrams/agent-trace.svg) | ![Dictionary and model access](docs/diagrams/nested-model-access.svg) |
+| **Duplicate IDs** | **Dependency order** |
+| ![Duplicate ID test](docs/diagrams/duplicate-step-ids.svg) | ![Dependency validation](docs/diagrams/dependency-validation.svg) |
+| **Retry lookup** | **Retry validation** |
+| ![Previous step lookup](docs/diagrams/retry-lookup.svg) | ![Retry validation flow](docs/diagrams/retry-validation.svg) |
+
+**Next: TraceRecorder (planned, not yet implemented).** It will collect execution data, build validated steps, and assemble the run. Token counts are available only when the underlying execution supplies them.
+
+![TraceRecorder planned flow](docs/diagrams/trace-recorder.svg)
+
+The [learning notebook](Test.ipynb) explains these concepts with small examples and expected-error experiments. Study one concept at a time: diagram → simple example → code → test.
 
 ### Next engineering tasks
 
 - Revisit deferred timezone awareness: mixed naive/aware timestamps can currently raise TypeError. Whitespace-only references and error messages also remain unchecked.
-- Resume at Step 8.1: define AgentTrace with run_id, agent_name, agent_version, user_query, steps (list of TraceStep), and final_answer; use strict validation and reject extra fields. Then validate run-level retry/dependency references.
-- Step 9: implement a minimal recorder. Step 10: execute a first live LLM-powered tool-calling agent and capture its trajectory.
+- Step 9: build a minimal recorder that collects steps in memory and constructs an AgentTrace. Then add timing and execution capture incrementally.
+- Step 10: execute a first live LLM-powered tool-calling agent and capture its trajectory.
 - Implement trace persistence, adapters and scoring after the initial live integration.
 
 The current implementation defines and validates trace data; it does not yet capture live agent execution, persist traces, score trajectories or gate releases. Arbitrary tool/state values are accepted for now; serialization and redaction policies remain to be implemented.
