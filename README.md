@@ -203,9 +203,9 @@ flowchart LR
 
 ## Status
 
-**Current milestone: 1 — Core harness | Step 9: TraceRecorder (next).**
+**Current milestone: 1 — Core harness complete | Next: Step 10, synthetic data and live agent integration.**
 
-TraceStep and AgentTrace are implemented with strict Pydantic validation, 25 fields across the two models, and eight model-level validators. The developer reported **89 passing tests in 0.12 seconds** locally on December 10, 2026 (Python 3.12.7, pytest 7.4.4). The repository contains 57 TraceStep tests and 32 AgentTrace tests reconstructed from the learning session, with consistent exception messages and selected strengthened assertions. Independent execution of the committed revision and CI status have not been verified. The planned initial schema checkpoint is complete, subject to the limitations below.
+TraceStep, AgentTrace and the basic in-memory TraceRecorder are implemented. The schemas have 25 fields across two models and eight model-level validators. The developer reported **103 passing tests in 0.20 seconds** locally on December 10, 2026. The committed suite contains 57 TraceStep tests, 32 AgentTrace tests and 14 TraceRecorder tests, reconstructed from the learning session with minor formatting changes and the reviewed assertions. Independent execution of the committed revision and CI status have not been verified. The initial core foundation is complete, subject to the limitations below.
 
 ### Implementation progress
 
@@ -226,11 +226,16 @@ TraceStep and AgentTrace are implemented with strict Pydantic validation, 25 fie
 | 8.3.1 | Unique step IDs | Passed locally | 74 |
 | 8.3.2–8.3.3 | Sequential indexes and dependencies | Passed locally | 84 |
 | 8.3.4 | Retry reference, tool identity and attempt sequence | Passed locally | 89 |
-| 9 | Minimal trace recorder | Next | — |
-| 10 | First live LLM-powered tool-calling agent | Planned | — |
+| 9.1–9.8 | In-memory recorder, step creation and run assembly | Implemented | 89 |
+| 9.9 | Recorder tests | Passed locally | 103 |
+| 10.1 | Generate reproducible synthetic healthcare data | Next | — |
+| 10.2 | PostgreSQL setup | Planned | — |
+| 10.3 | Microsoft Foundry model integration | Planned | — |
+| 10.4 | Live Text2SQL agent and trace capture | Planned | — |
+| 10.5 | RAG with Azure AI Search | Planned | — |
 | Later | Persistence, adapters, runner and scoring | Planned | — |
 
-Implemented source: [trace.py](trajectory_eval/schemas/trace.py) · Tests: [test_trace.py](tests/test_trace.py) and [test_agent_trace.py](tests/test_agent_trace.py) · Interactive revision notebook: [Test.ipynb](Test.ipynb).
+Implemented source: [trace.py](trajectory_eval/schemas/trace.py) and [recorder.py](trajectory_eval/recorder.py) · Tests: [test_trace.py](tests/test_trace.py), [test_agent_trace.py](tests/test_agent_trace.py), and [test_recorder.py](tests/test_recorder.py) · Interactive revision notebook: [Test.ipynb](Test.ipynb).
 
 Run the tests from the repository root in a Python environment with Pydantic v2 and pytest installed:
 
@@ -240,7 +245,7 @@ python -m pytest tests/ -v
 
 ### Visual guide
 
-Each diagram is a compact SVG with a fixed intrinsic width of 440 px. These are teaching illustrations, not screenshots or generated execution traces.
+Each diagram is a compact SVG with an intrinsic width of 400–440 px. These are teaching illustrations, not screenshots or generated execution traces.
 
 | A complete run | Nested objects |
 |---|---|
@@ -250,19 +255,54 @@ Each diagram is a compact SVG with a fixed intrinsic width of 440 px. These are 
 | **Retry lookup** | **Retry validation** |
 | ![Previous step lookup](docs/diagrams/retry-lookup.svg) | ![Retry validation flow](docs/diagrams/retry-validation.svg) |
 
-**Next: TraceRecorder (planned, not yet implemented).** It will collect execution data, build validated steps, and assemble the run. Token counts are available only when the underlying execution supplies them.
+**TraceRecorder: implemented.** The recorder currently accepts execution data from callers, assigns step IDs and indexes, constructs validated TraceStep objects, and assembles AgentTrace objects. Automatic timing, tool execution wrappers and token capture are planned for live integration.
 
-![TraceRecorder planned flow](docs/diagrams/trace-recorder.svg)
+| Independent recorder lists | Step sequence |
+|---|---|
+| ![Independent recorder lists](docs/diagrams/recorder-independent-lists.svg) | ![Next ID and index](docs/diagrams/recorder-step-sequence.svg) |
+| **Record a step** | **Record failure and retry** |
+| ![Record step flow](docs/diagrams/recorder-record-step.svg) | ![Failure and retry](docs/diagrams/recorder-failure-retry.svg) |
+| **Expected exceptions** | **Build a trace** |
+| ![Pytest exception context](docs/diagrams/recorder-pytest-exception.svg) | ![Build trace list independence](docs/diagrams/recorder-build-trace.svg) |
+
+### Recorder quick start
+
+```python
+from trajectory_eval.recorder import TraceRecorder
+from trajectory_eval.schemas.trace import StepStatus
+
+recorder = TraceRecorder()
+step = recorder.record_step(
+    tool_name="get_schema",
+    status=StepStatus.SUCCESS,
+    attempt=1,
+    depends_on=[],
+    latency_ms=120.5,
+    cost_usd=None,
+    tool_input={"table": "bookings"},
+    tool_output=["patient_id", "net_revenue"],
+)
+trace = recorder.build_trace(
+    run_id="r1",
+    agent_name="sql_agent",
+    agent_version="v1",
+    user_query="What is the total revenue?",
+    final_answer=None,
+)
+```
+
+This example uses simulated execution information, not a real SQL or LLM call. One recorder per run; sequential append-only use is assumed.
 
 The [learning notebook](Test.ipynb) explains these concepts with small examples and expected-error experiments. Study one concept at a time: diagram → simple example → code → test.
 
 ### Next engineering tasks
 
 - Revisit deferred timezone awareness: mixed naive/aware timestamps can currently raise TypeError. Whitespace-only references and error messages also remain unchecked.
-- Step 9: build a minimal recorder that collects steps in memory and constructs an AgentTrace. Then add timing and execution capture incrementally.
-- Step 10: execute a first live LLM-powered tool-calling agent and capture its trajectory.
+- Step 10.1: generate reproducible, synthetic healthcare data (proposed patients, branches, bookings tables; no real patient data).
+- Step 10.2–10.4: set up PostgreSQL and Microsoft Foundry, then build a live Text2SQL agent with trace capture. Add automatic timing, token collection when provided by the model, and execution wrappers incrementally.
+- Step 10.5: retrieve schema and business rules with Azure AI Search for a RAG-enabled SQL agent. Keep the core evaluation framework provider-independent.
 - Implement trace persistence, adapters and scoring after the initial live integration.
 
-The current implementation defines and validates trace data; it does not yet capture live agent execution, persist traces, score trajectories or gate releases. Arbitrary tool/state values are accepted for now; serialization and redaction policies remain to be implemented.
+The recorder captures caller-supplied execution data in memory. It does not yet automatically execute or time tools, capture live LLM usage, persist traces, score trajectories or gate releases. The copied steps list is shallow; individual TraceStep objects can still be shared. Direct add_step calls and concurrent use are not hardened, and run-level retry/dependency checks occur when building AgentTrace. Arbitrary tool/state values are accepted for now; serialization and redaction policies remain to be implemented. No cloud resources have been provisioned.
 
 See [`docs/trajectory-eval-overview.excalidraw`](docs/trajectory-eval-overview.excalidraw) for the one-canvas picture: the business problem, what we're building, and what we'll do.
