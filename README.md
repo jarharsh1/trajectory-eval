@@ -77,6 +77,20 @@ The scoring engine is designed to run without LangSmith or any other observabili
 
 ---
 
+## Target design
+
+These infographics show the intended system. Most of it is **not built yet**; see [Status](#status).
+
+![Business analytics questions and the AI approach for each](docs/images/business-problems-and-solutions.png)
+
+![Evaluation dimensions and methods](docs/images/evaluation-framework.png)
+
+![End-to-end architecture of the reference agent and evaluation engine](docs/images/end-to-end-architecture.png)
+
+More views and notes on where they differ from the code: [docs/images](docs/images/README.md).
+
+---
+
 ## What it answers
 
 | Question | How |
@@ -205,7 +219,7 @@ flowchart LR
 
 **Current milestone: 1 — Core harness complete | Next: Step 10, synthetic data and live agent integration.**
 
-TraceStep, AgentTrace and the basic in-memory TraceRecorder are implemented. The schemas have 25 fields across two models and eight model-level validators. The developer reported **103 passing tests in 0.20 seconds** locally on December 10, 2026. The committed suite contains 57 TraceStep tests, 32 AgentTrace tests and 14 TraceRecorder tests, reconstructed from the learning session with minor formatting changes and the reviewed assertions. Independent execution of the committed revision and CI status have not been verified. The initial core foundation is complete, subject to the limitations below.
+TraceStep, AgentTrace and the basic in-memory TraceRecorder are implemented. The schemas have 25 fields across two models and eight model-level validators. The developer reported **103 passing tests in 0.20 seconds** locally on December 10, 2026. The committed suite contains 57 TraceStep tests, 32 AgentTrace tests and 14 TraceRecorder tests, reconstructed from the learning session with minor formatting changes and the reviewed assertions. A local re-run on December 11, 2026 also passed all 103 tests. CI is not set up. The initial core foundation is complete, subject to the limitations below.
 
 ### Implementation progress
 
@@ -237,11 +251,14 @@ TraceStep, AgentTrace and the basic in-memory TraceRecorder are implemented. The
 
 Implemented source: [trace.py](trajectory_eval/schemas/trace.py) and [recorder.py](trajectory_eval/recorder.py) · Tests: [test_trace.py](tests/test_trace.py), [test_agent_trace.py](tests/test_agent_trace.py), and [test_recorder.py](tests/test_recorder.py) · Interactive revision notebook: [Test.ipynb](Test.ipynb).
 
-Run the tests from the repository root in a Python environment with Pydantic v2 and pytest installed:
+Install the dependencies and run the tests from the repository root:
 
 ```bash
+pip install -r requirements.txt
 python -m pytest tests/ -v
 ```
+
+Microsoft Foundry settings are defined in [config.py](trajectory_eval/config.py), with variable names in [.env.example](.env.example). The tests do not need them. `Settings` currently accepts only `AZURE_AUTH_METHOD=api_keys`, not the `entra_id` value in the template. [llm_client.py](trajectory_eval/llm_client.py) is an empty placeholder.
 
 ### Visual guide
 
