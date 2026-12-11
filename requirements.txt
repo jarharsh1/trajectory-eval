@@ -1,0 +1,13 @@
+# Core Dependencies
+pydantic
+pydantic-settings
+
+# Microsoft Foundry integration
+openai
+azure-identity
+
+# Environment configuration
+python-dotenv
+
+# Testing
+pytest
