@@ -40,6 +40,9 @@ class TraceRecorder:
         tool_output: Any,
         error: str | None = None,
         retry_of: str | None = None,
+        input_tokens: int | None = None,
+        output_tokens: int | None = None,
+        total_tokens: int | None = None
     ) -> TraceStep:
         """Build a validated TraceStep, append it and return it.
 
@@ -62,6 +65,9 @@ class TraceRecorder:
             tool_output=tool_output,
             error=error,
             retry_of=retry_of,
+            input_tokens=input_tokens,
+            output_tokens=output_tokens,
+            total_tokens=total_tokens
         )
         self.add_step(step)
         return step
