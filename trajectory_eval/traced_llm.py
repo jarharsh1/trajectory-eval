@@ -1,3 +1,8 @@
+"""Wrapper that records each LLM call as a TraceStep.
+
+Importing this module also imports llm_client, which loads the .env settings.
+"""
+
 from trajectory_eval.llm_client import invoke_llm
 from trajectory_eval.recorder import TraceRecorder
 from trajectory_eval.schemas.trace import StepStatus
@@ -10,7 +15,15 @@ def invoke_llm_with_trace(question:str,
                           attempt:int,
                           retry_of:str|None
                           )->LLMResponse| LLMFailure:
+    """Call the model, record the call as one step, and return the result unchanged.
+
+    tool_name, depends_on, attempt and retry_of describe the step's place in the
+    run and are passed to the recorder as given. The caller checks the returned
+    type to decide whether to continue. An exception other than APIError
+    propagates and no step is recorded.
+    """
     model_response = invoke_llm(question=question)
+    # Success: store the answer with its usage, latency and estimated cost.
     if isinstance(model_response,LLMResponse):
         recorder.record_step(
             tool_name=tool_name,
@@ -27,6 +40,8 @@ def invoke_llm_with_trace(question:str,
             total_tokens=model_response.total_tokens,
             error=None
         )
+    # Failure: no answer, cost or tokens exist, so those fields are None;
+    # the error message is what TraceStep requires for a FAILED status.
     elif isinstance(model_response,LLMFailure):
         recorder.record_step(
                     tool_name=tool_name,
