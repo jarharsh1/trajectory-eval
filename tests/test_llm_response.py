@@ -1,6 +1,6 @@
 import pytest
 from pydantic import ValidationError
-from trajectory_eval.schemas.llm_response import LLMResponse
+from trajectory_eval.schemas.llm_response import LLMResponse, LLMFailure
 
 response = {
     "content" : "Customer retention is...",
@@ -11,6 +11,13 @@ response = {
     "total_tokens":150,
     "latency_ms":2500.0,
     "cost_usd":0.00004126
+}
+
+failed_response = {
+    "model_name": "DeepSeek-V4-Flash",
+    "error_type": "RateLimitError",
+    "error_message": "Rate limit exceeded",
+    "latency_ms": 1250.45
 }
 
 def test_valid_llm_response():
@@ -151,3 +158,60 @@ def test_single_character_content():
     assert len(dummy_response.content) == 1
     
 
+def test_valid_llm_failure():
+    failed_resp = LLMFailure(**failed_response)
+    assert failed_resp.model_dump() == failed_response
+
+def test_failure_empty_model_name():
+    changed_response = failed_response.copy()
+    changed_response['model_name'] = ''
+    with pytest.raises(ValidationError):
+        LLMFailure(**changed_response)
+
+def test_empty_error_type():
+    changed_response = failed_response.copy()
+    changed_response['error_type'] = ''
+    with pytest.raises(ValidationError):
+        LLMFailure(**changed_response)
+
+def test_empty_error_message():
+    changed_response = failed_response.copy()
+    changed_response['error_message'] = ''
+    with pytest.raises(ValidationError):
+        LLMFailure(**changed_response)    
+
+def test_failure_negative_latency():
+    changed_response = failed_response.copy()
+    changed_response['latency_ms'] = -10
+    with pytest.raises(ValidationError):
+        LLMFailure(**changed_response)        
+
+def test_zero_latency():
+    changed_response = failed_response.copy()
+    changed_response['latency_ms'] = 0
+    failed_resp = LLMFailure(**changed_response)
+    assert failed_resp.latency_ms ==  changed_response['latency_ms']
+
+def test_invalid_latency_type():
+    changed_response = failed_response.copy()
+    changed_response['latency_ms'] = "10"
+    with pytest.raises(ValidationError):
+        LLMFailure(**changed_response) 
+
+def test_invalid_error_type():
+    changed_response = failed_response.copy()
+    changed_response['error_type'] = 123
+    with pytest.raises(ValidationError):
+        LLMFailure(**changed_response) 
+
+def test_failure_missing_required_field():
+    changed_response = failed_response.copy()
+    del changed_response['error_message']
+    with pytest.raises(ValidationError):
+        LLMFailure(**changed_response) 
+
+def test_failure_extra_field():
+    changed_response = failed_response.copy()
+    changed_response['error_message2'] = 'dummy text...'
+    with pytest.raises(ValidationError):
+        LLMFailure(**changed_response) 
