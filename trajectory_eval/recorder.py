@@ -4,16 +4,27 @@ from trajectory_eval.schemas.trace import AgentTrace, StepStatus, TraceStep
 
 
 class TraceRecorder:
+    """Collects the steps of one agent run in memory and assembles an AgentTrace.
+
+    Use one recorder per run. It assumes sequential, append-only use and is
+    not safe for concurrent callers. It stores what the caller supplies; it
+    does not execute or time tools itself.
+    """
+
     def __init__(self):
+        # Created per instance, so two recorders never share a list.
         self.steps: list[TraceStep] = []
 
     def add_step(self, step: TraceStep) -> None:
+        """Append an already-built step. Prefer record_step(), which assigns the ID and index."""
         self.steps.append(step)
 
     def get_next_step_index(self) -> int:
+        """Zero-based index the next step will get (the number of steps so far)."""
         return len(self.steps)
 
     def get_next_step_id(self) -> str:
+        """ID for the next step: "s1", "s2", ... (one-based, unlike the index)."""
         idx = self.get_next_step_index()
         return f"s{idx+1}"
 
@@ -30,6 +41,12 @@ class TraceRecorder:
         error: str | None = None,
         retry_of: str | None = None,
     ) -> TraceStep:
+        """Build a validated TraceStep, append it and return it.
+
+        The step ID and index are assigned here. Everything else is supplied
+        by the caller. Raises pydantic.ValidationError if the step breaks a
+        TraceStep rule; in that case nothing is appended.
+        """
         step_id = self.get_next_step_id()
         idx = self.get_next_step_index()
         step = TraceStep(
@@ -57,6 +74,12 @@ class TraceRecorder:
         user_query: str,
         final_answer: Any,
     ) -> AgentTrace:
+        """Assemble the recorded steps into a validated AgentTrace.
+
+        Run-level checks (unique IDs, dependency order, retry links) run here.
+        The list is copied so later recording does not alter the returned
+        trace, but the TraceStep objects themselves are shared, not copied.
+        """
         agent = AgentTrace(
             run_id=run_id,
             agent_name=agent_name,
