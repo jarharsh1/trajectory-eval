@@ -1,7 +1,7 @@
-from openai import OpenAI
+from openai import OpenAI,APIError
 from trajectory_eval.config import Settings
 import time
-from trajectory_eval.schemas.llm_response import LLMResponse
+from trajectory_eval.schemas.llm_response import LLMResponse, LLMFailure
 import traceback
 
 settings = Settings()
@@ -19,60 +19,85 @@ client = OpenAI(
     base_url=BASE_URL,
     )
 
-def invoke_llm(question:str) -> LLMResponse:
-
+def invoke_llm(question:str) -> LLMResponse|LLMFailure:
+    
     start_time = time.perf_counter()
-    response = client.chat.completions.create(
-            model=settings.azure_ai_model,
-            messages=[
-                {
-                    "role": "system",
-                    "content": "You are a helpful business analytics assistant."
-                },
-                {
-                    "role": "user",
-                    "content": question
-                }
-            ]
-        )
     
-    end_time = time.perf_counter()
+    try:
+        response = client.chat.completions.create(
+                model=settings.azure_ai_model,
+                # model="invalid-model-for-testing",
+                messages=[
+                    {
+                        "role": "system",
+                        "content": "You are a helpful business analytics assistant."
+                    },
+                    {
+                        "role": "user",
+                        "content": question
+                    }
+                ]
+            )
+        
+        end_time = time.perf_counter()
+        
+        # latency
+        latency_ms = (end_time - start_time)*1000
+        
+        # tokens
+        input_tokens = response.usage.prompt_tokens
+        output_tokens = response.usage.completion_tokens
+        # prompt_tokens_details is optional in the API response.
+        if  response.usage.prompt_tokens_details is None or response.usage.prompt_tokens_details.cached_tokens is None:
+            cached_tokens = 0
+        else:
+            cached_tokens = response.usage.prompt_tokens_details.cached_tokens
     
-    # latency
-    latency_ms = (end_time - start_time)*1000
+        # Total cost usd
+        mil = 1_000_000
+        normal_input_tokens_cost = (input_tokens - cached_tokens)*INPUT_TOKEN_RATE/mil
+        normal_output_tokens_cost = output_tokens*OUTPUT_TOKEN_RATE/mil
+        cached_input_cost = cached_tokens*CACHED_TOKEN_RATE/mil
+        total_cost = normal_input_tokens_cost + normal_output_tokens_cost + cached_input_cost
     
-    # tokens
-    input_tokens = response.usage.prompt_tokens
-    output_tokens = response.usage.completion_tokens
-    # prompt_tokens_details is optional in the API response.
-    if  response.usage.prompt_tokens_details is None or response.usage.prompt_tokens_details.cached_tokens is None:
-        cached_tokens = 0
-    else:
-        cached_tokens = response.usage.prompt_tokens_details.cached_tokens
+        # content 
+        content = response.choices[0].message.content
+    
+        # model_used
+        model_name  = response.model
+    
+        modelresponse = LLMResponse(content=content, 
+                                  model_name=model_name, 
+                                  input_tokens=input_tokens, 
+                                  output_tokens=output_tokens, 
+                                  cached_tokens=cached_tokens,
+                                  total_tokens=response.usage.total_tokens, 
+                                  latency_ms=latency_ms, 
+                                  cost_usd=total_cost)
+    
+    except APIError as e:
 
-    # Total cost usd
-    mil = 1_000_000
-    normal_input_tokens_cost = (input_tokens - cached_tokens)*INPUT_TOKEN_RATE/mil
-    normal_output_tokens_cost = output_tokens*OUTPUT_TOKEN_RATE/mil
-    cached_input_cost = cached_tokens*CACHED_TOKEN_RATE/mil
-    total_cost = normal_input_tokens_cost + normal_output_tokens_cost + cached_input_cost
+        # Model Name
+        model_name = settings.azure_ai_model
 
-    # content 
-    content = response.choices[0].message.content
+        # Latency
+        end_time = time.perf_counter()
+        latency_ms = (end_time - start_time)*1000
 
-    # model_used
-    model_name  = response.model
+        # Error type
+        error_type = type(e).__name__
 
-    llmresponse = LLMResponse(content=content, 
-                              model_name=model_name, 
-                              input_tokens=input_tokens, 
-                              output_tokens=output_tokens, 
-                              cached_tokens=cached_tokens,
-                              total_tokens=response.usage.total_tokens, 
-                              latency_ms=latency_ms, 
-                              cost_usd=total_cost)
+        # Error Message
+        error_msg = str(e)
 
-    return llmresponse
+        modelresponse = LLMFailure(
+                                   model_name=model_name,
+                                   error_type=error_type,
+                                   error_message=error_msg,
+                                   latency_ms=latency_ms)
+
+    return modelresponse
+
 
 if __name__ == "__main__":
 
@@ -83,15 +108,23 @@ if __name__ == "__main__":
             break
         try:
             llm_output = invoke_llm(question)
-            print(f"AI Response: {llm_output.content}")
-            print(f"Model Name: {llm_output.model_name}")
-            print(f"Input Tokens: {llm_output.input_tokens}")
-            print(f"Output Tokens: {llm_output.output_tokens}")
-            print(f"Cached Tokens: {llm_output.cached_tokens}")
-            print(f"Total Tokens Consumed: {llm_output.total_tokens}")
-            print(f"Estimated cost: ${llm_output.cost_usd:.6f}")
-            print(f"Time taken: {llm_output.latency_ms:.4f} ms")
-            print("\n")
+            if isinstance(llm_output,LLMResponse):
+                print(f"AI Response: {llm_output.content}")
+                print(f"Model Name: {llm_output.model_name}")
+                print(f"Input Tokens: {llm_output.input_tokens}")
+                print(f"Output Tokens: {llm_output.output_tokens}")
+                print(f"Cached Tokens: {llm_output.cached_tokens}")
+                print(f"Total Tokens Consumed: {llm_output.total_tokens}")
+                print(f"Estimated cost: ${llm_output.cost_usd:.6f}")
+                print(f"Time taken: {llm_output.latency_ms:.4f} ms")
+                print("\n")
+            elif isinstance(llm_output, LLMFailure):
+                print(f"Model Name: {llm_output.model_name}")
+                print(f"Error Type: {llm_output.error_type}")
+                print(f"Error message: {llm_output.error_message}")
+                print(f"Time taken: {llm_output.latency_ms:.4f} ms")
+                print("\n")
+
         except Exception as e:
             print(f"Error while invoking LLM: {e}")
             traceback.print_exc()
