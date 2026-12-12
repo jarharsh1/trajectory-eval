@@ -245,7 +245,7 @@ TraceStep, AgentTrace and the basic in-memory TraceRecorder are implemented. The
 | 10.1 | Generate reproducible synthetic healthcare data | Next | — |
 | 10.2 | PostgreSQL setup | Planned | — |
 | 10.3 | Microsoft Foundry model integration | In progress: `LLMResponse` and `LLMFailure` schemas tested; client written but not covered by tests | 133 |
-| 10.4 | Live Text2SQL agent and trace capture | Planned | — |
+| 10.4 | Live Text2SQL agent and trace capture | In progress: `invoke_llm_with_trace` records LLM calls as steps; no tests yet, no SQL agent | 133 |
 | 10.5 | RAG with Azure AI Search | Planned | — |
 | Later | Persistence, adapters, runner and scoring | Planned | — |
 
@@ -272,7 +272,7 @@ Each diagram is a compact SVG with an intrinsic width of 400–440 px. These are
 | **Retry lookup** | **Retry validation** |
 | ![Previous step lookup](docs/diagrams/retry-lookup.svg) | ![Retry validation flow](docs/diagrams/retry-validation.svg) |
 
-**TraceRecorder: implemented.** The recorder currently accepts execution data from callers, assigns step IDs and indexes, constructs validated TraceStep objects, and assembles AgentTrace objects. Automatic timing, tool execution wrappers and token capture are planned for live integration.
+**TraceRecorder: implemented.** The recorder currently accepts execution data from callers, assigns step IDs and indexes, constructs validated TraceStep objects, and assembles AgentTrace objects. It also accepts optional token counts. [traced_llm.py](trajectory_eval/traced_llm.py) records each LLM call as a step with latency, cost and tokens. Wrappers for other tools are planned.
 
 | Independent recorder lists | Step sequence |
 |---|---|
@@ -320,6 +320,6 @@ The [learning notebook](Test.ipynb) explains these concepts with small examples 
 - Step 10.5: retrieve schema and business rules with Azure AI Search for a RAG-enabled SQL agent. Keep the core evaluation framework provider-independent.
 - Implement trace persistence, adapters and scoring after the initial live integration.
 
-The recorder captures caller-supplied execution data in memory. It does not yet automatically execute or time tools, capture live LLM usage, persist traces, score trajectories or gate releases. The copied steps list is shallow; individual TraceStep objects can still be shared. Direct add_step calls and concurrent use are not hardened, and run-level retry/dependency checks occur when building AgentTrace. Arbitrary tool/state values are accepted for now; serialization and redaction policies remain to be implemented. No cloud resources have been provisioned.
+The recorder captures caller-supplied execution data in memory. Only the LLM call wrapper in `traced_llm.py` captures live usage, and it has no automated tests; other tools are not executed or timed automatically. It does not yet persist traces, score trajectories or gate releases. The copied steps list is shallow; individual TraceStep objects can still be shared. Direct add_step calls and concurrent use are not hardened, and run-level retry/dependency checks occur when building AgentTrace. Arbitrary tool/state values are accepted for now; serialization and redaction policies remain to be implemented. No cloud resources have been provisioned.
 
 See [`docs/trajectory-eval-overview.excalidraw`](docs/trajectory-eval-overview.excalidraw) for the one-canvas picture: the business problem, what we're building, and what we'll do.
