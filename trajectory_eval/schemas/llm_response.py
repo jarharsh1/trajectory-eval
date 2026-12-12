@@ -25,3 +25,11 @@ class LLMResponse(BaseModel):
         if not self.input_tokens>=self.cached_tokens:
             raise ValueError("Cached tokens must always be less than equal to Input tokens")
         return self
+
+class LLMFailure(BaseModel):
+    model_config = ConfigDict(strict=True,extra='forbid')
+    model_name:str = Field(min_length=1)
+    error_type:str = Field(min_length=1)
+    error_message:str = Field(min_length=1)
+    latency_ms:float = Field(ge=0)
+
