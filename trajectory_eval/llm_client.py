@@ -69,11 +69,8 @@ def calculate_cost(response)->float:
     input_tokens = response.usage.prompt_tokens
     output_tokens = response.usage.completion_tokens
     # prompt_tokens_details (and its cached_tokens count) is optional in the API response.
-    # KNOWN BUG: when it is missing, the branch below assigns the unused name
-    # `cached_output_tokens`, not `cached_tokens`, so the cost lines that follow
-    # raise NameError. The fix is to assign `cached_tokens = 0` here.
     if  response.usage.prompt_tokens_details is None or response.usage.prompt_tokens_details.cached_tokens is None:
-        cached_output_tokens = 0
+        cached_tokens = 0
     else:
         cached_tokens = response.usage.prompt_tokens_details.cached_tokens
 
