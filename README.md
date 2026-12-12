@@ -219,7 +219,7 @@ flowchart LR
 
 **Current milestone: 1 — Core harness complete | Next: Step 10, synthetic data and live agent integration.**
 
-TraceStep, AgentTrace and the basic in-memory TraceRecorder are implemented. The schemas have 25 fields across two models and eight model-level validators. The developer reported **103 passing tests in 0.20 seconds** locally on December 10, 2026. The committed suite contains 57 TraceStep tests, 32 AgentTrace tests and 14 TraceRecorder tests, reconstructed from the learning session with minor formatting changes and the reviewed assertions. A local re-run on December 11, 2026 also passed all 103 tests. CI is not set up. The initial core foundation is complete, subject to the limitations below.
+TraceStep, AgentTrace and the basic in-memory TraceRecorder are implemented. The trace schemas have 25 fields across two models and eight model-level validators. A separate `LLMResponse` model (8 fields, 2 validators) normalizes model-call results. The developer reported **103 passing tests in 0.20 seconds** locally on December 10, 2026. The committed suite contains 57 TraceStep tests, 32 AgentTrace tests and 14 TraceRecorder tests, reconstructed from the learning session with minor formatting changes and the reviewed assertions. A local re-run on December 11, 2026 also passed all 103 tests. After the `LLMResponse` model added 20 more, the suite passed 123 tests locally on December 12, 2026. CI is not set up. The initial core foundation is complete, subject to the limitations below.
 
 ### Implementation progress
 
@@ -244,12 +244,12 @@ TraceStep, AgentTrace and the basic in-memory TraceRecorder are implemented. The
 | 9.9 | Recorder tests | Passed locally | 103 |
 | 10.1 | Generate reproducible synthetic healthcare data | Next | — |
 | 10.2 | PostgreSQL setup | Planned | — |
-| 10.3 | Microsoft Foundry model integration | Planned | — |
+| 10.3 | Microsoft Foundry model integration | In progress: `LLMResponse` schema tested; client written but not covered by tests | 123 |
 | 10.4 | Live Text2SQL agent and trace capture | Planned | — |
 | 10.5 | RAG with Azure AI Search | Planned | — |
 | Later | Persistence, adapters, runner and scoring | Planned | — |
 
-Implemented source: [trace.py](trajectory_eval/schemas/trace.py) and [recorder.py](trajectory_eval/recorder.py) · Tests: [test_trace.py](tests/test_trace.py), [test_agent_trace.py](tests/test_agent_trace.py), and [test_recorder.py](tests/test_recorder.py) · Interactive revision notebook: [Test.ipynb](Test.ipynb).
+Implemented source: [trace.py](trajectory_eval/schemas/trace.py), [recorder.py](trajectory_eval/recorder.py) and [llm_response.py](trajectory_eval/schemas/llm_response.py) · Tests: [test_trace.py](tests/test_trace.py), [test_agent_trace.py](tests/test_agent_trace.py), [test_recorder.py](tests/test_recorder.py) and [test_llm_response.py](tests/test_llm_response.py) · Interactive revision notebook: [Test.ipynb](Test.ipynb).
 
 Install the dependencies and run the tests from the repository root:
 
@@ -258,7 +258,7 @@ pip install -r requirements.txt
 python -m pytest tests/ -v
 ```
 
-Microsoft Foundry settings are defined in [config.py](trajectory_eval/config.py), with variable names in [.env.example](.env.example). The tests do not need them. `Settings` currently accepts only `AZURE_AUTH_METHOD=api_keys`, not the `entra_id` value in the template. [llm_client.py](trajectory_eval/llm_client.py) is a console client for the model endpoint with latency and cost estimates; it does not record trace steps yet.
+Microsoft Foundry settings are defined in [config.py](trajectory_eval/config.py), with variable names in [.env.example](.env.example). The tests do not need them. `Settings` currently accepts only `AZURE_AUTH_METHOD=api_keys`, not the `entra_id` value in the template. [llm_client.py](trajectory_eval/llm_client.py) is a console client for the model endpoint. `invoke_llm()` returns an `LLMResponse` with content, token counts, latency and estimated cost. It does not record trace steps yet and has no automated tests; it needs a real endpoint.
 
 ### Visual guide
 
