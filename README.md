@@ -258,7 +258,7 @@ pip install -r requirements.txt
 python -m pytest tests/ -v
 ```
 
-Microsoft Foundry settings are defined in [config.py](trajectory_eval/config.py), with variable names in [.env.example](.env.example). The tests do not need them. `Settings` currently accepts only `AZURE_AUTH_METHOD=api_keys`, not the `entra_id` value in the template. [llm_client.py](trajectory_eval/llm_client.py) is an empty placeholder.
+Microsoft Foundry settings are defined in [config.py](trajectory_eval/config.py), with variable names in [.env.example](.env.example). The tests do not need them. `Settings` currently accepts only `AZURE_AUTH_METHOD=api_keys`, not the `entra_id` value in the template. [llm_client.py](trajectory_eval/llm_client.py) is a console client for the model endpoint with latency and cost estimates; it does not record trace steps yet.
 
 ### Visual guide
 
