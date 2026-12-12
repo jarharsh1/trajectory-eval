@@ -1,26 +1,41 @@
+"""Console client for the Microsoft Foundry model endpoint.
+
+invoke_llm() sends one question and returns an LLMResponse (content, tokens,
+latency, estimated cost) or, if the API raises APIError, an LLMFailure.
+Run it from the repository root with: python -m trajectory_eval.llm_client
+"""
+
 from openai import OpenAI,APIError
 from trajectory_eval.config import Settings
 import time
 from trajectory_eval.schemas.llm_response import LLMResponse, LLMFailure
 import traceback
 
+# Loaded at import time: importing this module fails if .env is missing or invalid.
 settings = Settings()
 
 API_KEY = settings.azure_ai_api_key.get_secret_value()
 BASE_URL = str(settings.azure_ai_endpoint)
 
 
+# USD per 1,000,000 tokens. Hard-coded estimates; verify against current pricing.
 INPUT_TOKEN_RATE = 0.19
 OUTPUT_TOKEN_RATE = 0.51
 CACHED_TOKEN_RATE = 0.028
 
+# base_url points the OpenAI SDK at the Foundry (OpenAI-compatible) endpoint.
 client = OpenAI(
     api_key=API_KEY,
     base_url=BASE_URL,
     )
 
 def invoke_llm(question:str) -> LLMResponse|LLMFailure:
-    
+    """Send one question to the model and time the call.
+
+    Only openai.APIError is converted to an LLMFailure; any other exception
+    propagates to the caller.
+    """
+    # perf_counter is monotonic, so system clock changes cannot skew the latency.
     start_time = time.perf_counter()
     
     try:
@@ -53,7 +68,8 @@ def invoke_llm(question:str) -> LLMResponse|LLMFailure:
         else:
             cached_tokens = response.usage.prompt_tokens_details.cached_tokens
     
-        # Total cost usd
+        # Total cost usd. Cached tokens are included in prompt_tokens, so they are
+        # subtracted from the full-price input and billed at the cached rate instead.
         mil = 1_000_000
         normal_input_tokens_cost = (input_tokens - cached_tokens)*INPUT_TOKEN_RATE/mil
         normal_output_tokens_cost = output_tokens*OUTPUT_TOKEN_RATE/mil
@@ -63,7 +79,7 @@ def invoke_llm(question:str) -> LLMResponse|LLMFailure:
         # content 
         content = response.choices[0].message.content
     
-        # model_used
+        # model_used: the model name reported by the API, which may differ from the configured one.
         model_name  = response.model
     
         modelresponse = LLMResponse(content=content, 
@@ -77,10 +93,10 @@ def invoke_llm(question:str) -> LLMResponse|LLMFailure:
     
     except APIError as e:
 
-        # Model Name
+        # Model Name: no response exists, so use the configured name.
         model_name = settings.azure_ai_model
 
-        # Latency
+        # Latency: time elapsed until the error was raised.
         end_time = time.perf_counter()
         latency_ms = (end_time - start_time)*1000
 
@@ -99,6 +115,7 @@ def invoke_llm(question:str) -> LLMResponse|LLMFailure:
     return modelresponse
 
 
+# Interactive loop for manual testing; not run when the module is imported.
 if __name__ == "__main__":
 
     while True:
@@ -125,6 +142,7 @@ if __name__ == "__main__":
                 print(f"Time taken: {llm_output.latency_ms:.4f} ms")
                 print("\n")
 
+        # Catches what invoke_llm() lets through (non-APIError exceptions) so the loop keeps running.
         except Exception as e:
             print(f"Error while invoking LLM: {e}")
             traceback.print_exc()
