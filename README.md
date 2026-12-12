@@ -219,7 +219,7 @@ flowchart LR
 
 **Current milestone: 1 — Core harness complete | Next: Step 10, synthetic data and live agent integration.**
 
-TraceStep, AgentTrace and the basic in-memory TraceRecorder are implemented. The trace schemas have 25 fields across two models and eight model-level validators. A separate `LLMResponse` model (8 fields, 2 validators) normalizes model-call results. The developer reported **103 passing tests in 0.20 seconds** locally on December 10, 2026. The committed suite contains 57 TraceStep tests, 32 AgentTrace tests and 14 TraceRecorder tests, reconstructed from the learning session with minor formatting changes and the reviewed assertions. A local re-run on December 11, 2026 also passed all 103 tests. After the `LLMResponse` model added 20 more, the suite passed 123 tests locally on December 12, 2026. CI is not set up. The initial core foundation is complete, subject to the limitations below.
+TraceStep, AgentTrace and the basic in-memory TraceRecorder are implemented. The trace schemas have 25 fields across two models and eight model-level validators. Separate `LLMResponse` (8 fields, 2 validators) and `LLMFailure` (4 fields) models normalize successful and failed model calls. The developer reported **103 passing tests in 0.20 seconds** locally on December 10, 2026. The committed suite contains 57 TraceStep tests, 32 AgentTrace tests and 14 TraceRecorder tests, reconstructed from the learning session with minor formatting changes and the reviewed assertions. A local re-run on December 11, 2026 also passed all 103 tests. After the `LLMResponse` model added 20 more and the `LLMFailure` model added 10 more, the suite passed 133 tests locally on December 12, 2026. CI is not set up. The initial core foundation is complete, subject to the limitations below.
 
 ### Implementation progress
 
@@ -244,7 +244,7 @@ TraceStep, AgentTrace and the basic in-memory TraceRecorder are implemented. The
 | 9.9 | Recorder tests | Passed locally | 103 |
 | 10.1 | Generate reproducible synthetic healthcare data | Next | — |
 | 10.2 | PostgreSQL setup | Planned | — |
-| 10.3 | Microsoft Foundry model integration | In progress: `LLMResponse` schema tested; client written but not covered by tests | 123 |
+| 10.3 | Microsoft Foundry model integration | In progress: `LLMResponse` and `LLMFailure` schemas tested; client written but not covered by tests | 133 |
 | 10.4 | Live Text2SQL agent and trace capture | Planned | — |
 | 10.5 | RAG with Azure AI Search | Planned | — |
 | Later | Persistence, adapters, runner and scoring | Planned | — |
@@ -258,7 +258,7 @@ pip install -r requirements.txt
 python -m pytest tests/ -v
 ```
 
-Microsoft Foundry settings are defined in [config.py](trajectory_eval/config.py), with variable names in [.env.example](.env.example). The tests do not need them. `Settings` currently accepts only `AZURE_AUTH_METHOD=api_keys`, not the `entra_id` value in the template. [llm_client.py](trajectory_eval/llm_client.py) is a console client for the model endpoint. `invoke_llm()` returns an `LLMResponse` with content, token counts, latency and estimated cost. It does not record trace steps yet and has no automated tests; it needs a real endpoint.
+Microsoft Foundry settings are defined in [config.py](trajectory_eval/config.py), with variable names in [.env.example](.env.example). The tests do not need them. `Settings` currently accepts only `AZURE_AUTH_METHOD=api_keys`, not the `entra_id` value in the template. [llm_client.py](trajectory_eval/llm_client.py) is a console client for the model endpoint. `invoke_llm()` returns an `LLMResponse` with content, token counts, latency and estimated cost, or an `LLMFailure` when the API raises `APIError`. Other exceptions propagate. It does not record trace steps yet and has no automated tests; it needs a real endpoint.
 
 ### Visual guide
 
