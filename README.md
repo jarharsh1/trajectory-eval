@@ -308,7 +308,7 @@ trace = recorder.build_trace(
 )
 ```
 
-This example uses simulated execution information, not a real SQL or LLM call. One recorder per run; sequential append-only use is assumed.
+This example uses simulated execution information, not a real SQL or LLM call. For a run with real model calls, see [examples/demo_trace.py](examples/demo_trace.py): a three-step generate, validate and explain flow printed as an AgentTrace. It needs a configured `.env`, spends tokens, and runs with `python -m examples.demo_trace` from the repository root. It has not been run as part of the test suite. One recorder per run; sequential append-only use is assumed.
 
 The [learning notebook](Test.ipynb) explains these concepts with small examples and expected-error experiments. Study one concept at a time: diagram → simple example → code → test.
 
