@@ -97,17 +97,24 @@ class TraceStep(BaseModel):
 
 
 class AgentTrace(BaseModel):
+    """The complete record of one agent run: who ran, what was asked, every step taken."""
+
     model_config = ConfigDict(strict=True, extra="forbid")
 
     run_id: str = Field(min_length=1)
     agent_name: str = Field(min_length=1)
     agent_version: str = Field(min_length=1)
     user_query: str = Field(min_length=1)
+    # Steps in execution order; the validators below check them as a whole.
     steps: list[TraceStep]
+    # Required but nullable: None means the run produced no answer.
     final_answer: Any | None
+
+    # Run-level validators: rules that need to look across several steps.
 
     @model_validator(mode="after")
     def validate_unique_step_ids(self):
+        # A set drops duplicates, so a length mismatch means a step_id repeats.
         step_ids = []
         for trace in self.steps:
             step_ids.append(trace.step_id)
@@ -119,6 +126,7 @@ class AgentTrace(BaseModel):
 
     @model_validator(mode="after")
     def validate_step_indexes(self):
+        # Each step's stored index must equal its actual position in the list.
         for index, step in enumerate(self.steps):
             if index != step.step_index:
                 raise ValueError("step_index must be sequential starting from 0")
@@ -127,6 +135,7 @@ class AgentTrace(BaseModel):
 
     @model_validator(mode="after")
     def validate_dependencies(self):
+        # A step may only depend on steps listed before it, which also rules out cycles.
         seen_step_ids = set()
         for step in self.steps:
             for dependency in step.depends_on:
@@ -138,6 +147,8 @@ class AgentTrace(BaseModel):
 
     @model_validator(mode="after")
     def validate_retry_references(self):
+        # A retry must point at an earlier step that used the same tool, and its
+        # attempt number must be exactly one higher than that step's.
         seen_steps = {}
         for step in self.steps:
             if step.retry_of is not None:
