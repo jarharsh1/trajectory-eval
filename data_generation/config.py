@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, SecretStr
+from pydantic import BaseModel, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -26,6 +26,32 @@ class DatabaseSettings(BaseSettings):
     )
 
 
+class PathSettings(BaseModel):
+    base_dir: Path = ROOT_DIR / "data_generation"
+    schema_file: Path = base_dir / "schema.sql"
+    output_dir: Path = base_dir / "output"
+    raw_dir: Path = output_dir / "raw"
+    processed_dir: Path = output_dir / "processed"
+    quarantine_dir: Path = output_dir / "quarantine"
+    ground_truth_dir: Path = output_dir / "ground_truth"
+
+    def create_directories(self) -> None:
+        dirs_to_build = [
+            self.output_dir,
+            self.raw_dir,
+            self.processed_dir,
+            self.quarantine_dir,
+            self.ground_truth_dir,
+        ]
+        for directory in dirs_to_build:
+            directory.mkdir(exist_ok=True, parents=True)
+            print("Directory built :", directory.name)
+
+
 if __name__ == "__main__":
     settings = DatabaseSettings()
     print(settings.model_dump_json(indent=4))
+
+    path_settings = PathSettings()
+    print(path_settings.model_dump_json(indent=4))
+    path_settings.create_directories()
