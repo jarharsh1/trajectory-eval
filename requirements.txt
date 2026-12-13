@@ -11,3 +11,11 @@ python-dotenv
 
 # Testing
 pytest
+
+# PostgreSQL connectivity and ingestion
+psycopg[binary]
+
+# Synthetic data generation
+numpy
+pandas
+faker
