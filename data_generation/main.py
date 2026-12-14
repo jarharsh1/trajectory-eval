@@ -116,25 +116,36 @@ def read_stage(s, paths):
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    modes=parser.add_mutually_exclusive_group()
-    modes.add_argument('--generate-only',action='store_true')
-    modes.add_argument('--load-only',action='store_true')
-    args=parser.parse_args()
-    s,p=GenerationSettings(),PathSettings()
+    parser = argparse.ArgumentParser()
+
+    modes = parser.add_mutually_exclusive_group()
+
+    modes.add_argument("--generate-only", action="store_true")
+    modes.add_argument("--load-only", action="store_true")
+    modes.add_argument("--direct-load", action="store_true")
+
+    args = parser.parse_args()
+
+    s, p = GenerationSettings(), PathSettings()
     p.create_directories()
-    print('BASELINE MODE: scenario and data-quality overlays deferred; no CSV files.',flush=True)
+
     if args.load_only:
-        frames,links=read_stage(s,p)
-        validate(s,frames,links)
+        frames, links = read_stage(s, p)
+        validate(s, frames, links)
+
     else:
-        knowledge=get_product_knowledge(s,p)
-        frames,links=generate_all(s,knowledge)
-        report=validate(s,frames,links)
-        stage(s,p,frames,links,report)
+        knowledge = get_product_knowledge(s, p)
+        frames, links = generate_all(s, knowledge)
+        report = validate(s, frames, links)
+
+        if args.direct_load:
+            print("Direct load: Skipping Parquet staging.")
+        else:
+            stage(s, p, frames, links, report)
+
     if not args.generate_only:
         ingest(frames)
 
 
-if __name__=='__main__':
+if __name__ == "__main__":
     main()
