@@ -213,26 +213,6 @@ class GenerationSettings(BaseModel):
         ge=0, le=1, default=0.001
     )
 
-    # G. Business identity and transaction attributes
-
-    company_name: str = Field(min_length=1, default="TechMart")
-    timezone: str = "Asia/Kolkata"
-    faker_locale: str = "en_IN"
-
-    channels: tuple[str, ...] = ("online", "offline")
-    transaction_statuses: tuple[str, ...] = ("completed", "returned", "cancelled")
-    payment_methods: tuple[str, ...] = (
-        "cash", "credit_card", "debit_card", "upi", "net_banking", "emi"
-    )
-    promotional_events: tuple[str, ...] = (
-        "Republic Day", "Holi", "Independence Day", "Durga Puja", "Dussehra",
-        "Dhanteras", "Diwali", "Black Friday", "Year End Sale"
-    )
-
-    revenue_tolerance: float = Field(ge=0, le=1, default=0.05)
-    monthly_noise: float = Field(ge=0, le=1, default=0.08)
-    min_return_delay_days: int = Field(ge=0, default=1)
-
     # ----------------------------------------
     # Model Validators
     # ----------------------------------------
