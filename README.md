@@ -217,7 +217,7 @@ flowchart LR
 
 ## Status
 
-**Current milestone: 10 — TechMart data infrastructure and configuration | Next: run the baseline data generation and load end to end.**
+**Current milestone: 10 — TechMart data infrastructure and configuration | Next: data-quality injection, then the Text2SQL agent.**
 
 TraceStep, AgentTrace and the basic in-memory TraceRecorder are implemented. The trace schemas have 25 fields across two models and eight model-level validators. Separate `LLMResponse` (8 fields, 2 validators) and `LLMFailure` (4 fields) models normalize successful and failed model calls. The developer reported **103 passing tests in 0.20 seconds** locally on December 10, 2026. The committed suite contains 57 TraceStep tests, 32 AgentTrace tests and 14 TraceRecorder tests, reconstructed from the learning session with minor formatting changes and the reviewed assertions. A local re-run on December 11, 2026 also passed all 103 tests. After the `LLMResponse` model added 20 more and the `LLMFailure` model added 10 more, the suite passed 133 tests locally on December 12, 2026. CI is not set up. The initial core foundation is complete, subject to the limitations below.
 
@@ -242,8 +242,8 @@ TraceStep, AgentTrace and the basic in-memory TraceRecorder are implemented. The
 | 8.3.4 | Retry reference, tool identity and attempt sequence | Passed locally | 89 |
 | 9.1–9.8 | In-memory recorder, step creation and run assembly | Implemented | 89 |
 | 9.9 | Recorder tests | Passed locally | 103 |
-| 10.1 | Generate reproducible synthetic TechMart retail data | Baseline generator and validation implemented; scenario and data-quality overlays pending | — |
-| 10.2 | PostgreSQL setup | Azure server deployed (developer reported); connection verified (developer reported); database and schema setup implemented; data load pending | — |
+| 10.1 | Generate reproducible synthetic TechMart retail data | Baseline loaded and scenarios S01–S05 built in the development database; data-quality injection pending | — |
+| 10.2 | PostgreSQL setup | Azure server deployed (developer reported); connection verified (developer reported); database, schema and baseline data loaded | — |
 | 10.3 | Microsoft Foundry model integration | In progress: `LLMResponse` and `LLMFailure` schemas tested; client written but not covered by tests | 133 |
 | 10.4 | Live Text2SQL agent and trace capture | In progress: `invoke_llm_with_trace` records LLM calls as steps; no tests yet, no SQL agent | 133 |
 | 10.5 | RAG with Azure AI Search | Planned | — |
@@ -346,21 +346,47 @@ python -m data_generation.database
 - [main.py](data_generation/main.py): generates, validates, saves a Parquet snapshot and loads it.
 
 ```bash
-python -m data_generation.main                  # generate and load
+python -m data_generation.main                  # generate, save snapshot and load
+python -m data_generation.main --direct-load    # generate and load without a snapshot
 python -m data_generation.main --generate-only  # generate only
 python -m data_generation.main --load-only      # load the saved snapshot
 ```
 
-An offline check with stand-in product templates generated and validated 1,000,000 transactions. **Known issue:** on the development machine, a Windows Application Control policy blocks a PyArrow library, so saving the Parquet snapshot fails and the pipeline does not reach the load step. The load has not been run. Scenario injection and data-quality defects are not implemented yet.
+On December 14, 2026 a read-only check of the development database found 100,000 customers, 1,000 products, 50 centres and 1,000,000 transactions.
+
+**Known issue:** on the development machine, a Windows Application Control policy blocks a PyArrow library, so saving the Parquet snapshot fails. `--direct-load` skips the snapshot and loads straight from memory. `--load-only` needs a saved snapshot, so it does not work there. Data-quality defect injection is not implemented yet.
+
+### Diagnostic scenarios
+
+[inject_scenarios.py](data_generation/inject_scenarios.py) builds counterfactuals over the last six months of the baseline. Each scenario stores only its changed rows in `scenario_admin` and exposes a `scenario_s0N` schema of views, so the `public` tables are never updated. A scenario whose schema already exists is skipped. Each new build writes a ground-truth report under `data_generation/output/ground_truth/` (not committed).
+
+| Scenario | Injected mechanism |
+|---|---|
+| S01 | Repeat offline buyers move to another centre in the same region, online |
+| S02 | Buyers switch from one smartphone to a comparable one |
+| S03 | A centre's revenue rises while gross profit falls: larger baskets, deeper discounts |
+| S04 | Paired smartphone and accessory purchases at one centre are cancelled |
+| S05 | A centre loses revenue through migration, cheaper substitutes and fewer purchases |
+
+```bash
+python -m data_generation.inject_scenarios                # all enabled scenarios
+python -m data_generation.inject_scenarios --scenario S01 # one scenario
+```
+
+All five schemas exist in the development database. S01 there was built by an earlier version of the script, so its overlay table and report differ from what the current code produces. These are synthetic mechanisms for evaluation, not evidence of real-world causality.
+
+### Sample data
+
+[data_generation/sample_data/](data_generation/sample_data/) holds CSV extracts of the baseline: 5,000 customers with all their transactions, plus every product and centre. [export_sample.py](data_generation/export_sample.py) recreates them from a loaded database with `python -m data_generation.export_sample`. All records are synthetic. Some brand names are real; prices and sales are not market data.
 
 ### Next engineering tasks
 
 - Revisit deferred timezone awareness: mixed naive/aware timestamps can currently raise TypeError. Whitespace-only references and error messages also remain unchecked.
-- Step 10.1: resolve the PyArrow block, run the full generation and load, then add scenario and data-quality overlays. No real customer data.
+- Step 10.1: add data-quality injection and quarantine, and resolve the PyArrow block. No real customer data.
 - Step 10.2–10.4: set up PostgreSQL and Microsoft Foundry, then build a live Text2SQL agent with trace capture. Add automatic timing, token collection when provided by the model, and execution wrappers incrementally.
 - Step 10.5: retrieve schema and business rules with Azure AI Search for a RAG-enabled SQL agent. Keep the core evaluation framework provider-independent.
 - Implement trace persistence, adapters and scoring after the initial live integration.
 
-The recorder captures caller-supplied execution data in memory. Only the LLM call wrapper in `traced_llm.py` captures live usage, and it has no automated tests; other tools are not executed or timed automatically. It does not yet persist traces, score trajectories or gate releases. The copied steps list is shallow; individual TraceStep objects can still be shared. Direct add_step calls and concurrent use are not hardened, and run-level retry/dependency checks occur when building AgentTrace. Arbitrary tool/state values are accepted for now; serialization and redaction policies remain to be implemented. The developer has provisioned Microsoft Foundry and an Azure PostgreSQL development server; the PostgreSQL connection has been verified, but no data has been loaded.
+The recorder captures caller-supplied execution data in memory. Only the LLM call wrapper in `traced_llm.py` captures live usage, and it has no automated tests; other tools are not executed or timed automatically. It does not yet persist traces, score trajectories or gate releases. The copied steps list is shallow; individual TraceStep objects can still be shared. Direct add_step calls and concurrent use are not hardened, and run-level retry/dependency checks occur when building AgentTrace. Arbitrary tool/state values are accepted for now; serialization and redaction policies remain to be implemented. The developer has provisioned Microsoft Foundry and an Azure PostgreSQL development server; the PostgreSQL database holds the synthetic baseline and scenarios.
 
 See [`docs/trajectory-eval-overview.excalidraw`](docs/trajectory-eval-overview.excalidraw) for the one-canvas picture: the business problem, what we're building, and what we'll do.
