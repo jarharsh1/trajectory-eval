@@ -217,7 +217,7 @@ flowchart LR
 
 ## Status
 
-**Current milestone: 10 — TechMart data infrastructure and configuration | Next: PostgreSQL connectivity and synthetic data generation.**
+**Current milestone: 10 — TechMart data infrastructure and configuration | Next: run the baseline data generation and load end to end.**
 
 TraceStep, AgentTrace and the basic in-memory TraceRecorder are implemented. The trace schemas have 25 fields across two models and eight model-level validators. Separate `LLMResponse` (8 fields, 2 validators) and `LLMFailure` (4 fields) models normalize successful and failed model calls. The developer reported **103 passing tests in 0.20 seconds** locally on December 10, 2026. The committed suite contains 57 TraceStep tests, 32 AgentTrace tests and 14 TraceRecorder tests, reconstructed from the learning session with minor formatting changes and the reviewed assertions. A local re-run on December 11, 2026 also passed all 103 tests. After the `LLMResponse` model added 20 more and the `LLMFailure` model added 10 more, the suite passed 133 tests locally on December 12, 2026. CI is not set up. The initial core foundation is complete, subject to the limitations below.
 
@@ -242,8 +242,8 @@ TraceStep, AgentTrace and the basic in-memory TraceRecorder are implemented. The
 | 8.3.4 | Retry reference, tool identity and attempt sequence | Passed locally | 89 |
 | 9.1–9.8 | In-memory recorder, step creation and run assembly | Implemented | 89 |
 | 9.9 | Recorder tests | Passed locally | 103 |
-| 10.1 | Generate reproducible synthetic TechMart retail data | Configuration foundation implemented; generation pending | — |
-| 10.2 | PostgreSQL setup | Azure server deployed (developer reported); configuration validated locally; database creation and connectivity pending | — |
+| 10.1 | Generate reproducible synthetic TechMart retail data | Baseline generator and validation implemented; scenario and data-quality overlays pending | — |
+| 10.2 | PostgreSQL setup | Azure server deployed (developer reported); connection verified (developer reported); database and schema setup implemented; data load pending | — |
 | 10.3 | Microsoft Foundry model integration | In progress: `LLMResponse` and `LLMFailure` schemas tested; client written but not covered by tests | 133 |
 | 10.4 | Live Text2SQL agent and trace capture | In progress: `invoke_llm_with_trace` records LLM calls as steps; no tests yet, no SQL agent | 133 |
 | 10.5 | RAG with Azure AI Search | Planned | — |
@@ -318,7 +318,7 @@ The new [data_generation](data_generation/) package is independent of `trajector
 
 - [config.py](data_generation/config.py): `DatabaseSettings` validates PostgreSQL connection settings from the repository-root `.env` using Pydantic Settings and masks the password with `SecretStr`. Unknown environment keys are ignored so Foundry and database settings can coexist.
 - `PathSettings` resolves absolute paths relative to the repository root and creates `output/raw`, `output/processed`, `output/quarantine` and `output/ground_truth` idempotently. These are fixed default paths; overriding a parent path does not automatically recompute its children.
-- Existing requirements were retained; psycopg (binary), NumPy, pandas and Faker were added. The environment template has blank credential placeholders. Generated outputs and credentials are excluded from Git.
+- Existing requirements were retained; psycopg (binary), NumPy, pandas, Faker and PyArrow were added. The environment template has blank credential placeholders. Generated outputs and credentials are excluded from Git.
 - The developer reported successful settings loading, masked password output and directory creation locally. This checks configuration only; no database connection, schema or data load has been completed.
 
 To reproduce the configuration check, add PostgreSQL variables from [.env.example](.env.example) to your local `.env` (do not commit credentials), install requirements and run:
@@ -330,22 +330,37 @@ python -m data_generation.config
 
 **Planned dataset:** fictional Saudi electronics retailer, 100,000 customers, 1,000 products, 50 centres and 1,000,000 transaction line items over December 2023–November 2026, in SAR. The generation design includes seasonal and promotional demand, heavy-tailed customer/SKU behaviour, timestamp-based basket reconstruction, delayed negative return rows, discounts, temporal integrity, controlled data-quality defects and five diagnostic scenarios with isolated ground truth. These are design targets, not generated or validated results. Initial bulk ingestion will use PostgreSQL; ADLS is deferred to the incremental-load phase.
 
-`GenerationSettings` in [config.py](data_generation/config.py) now holds validated dataset sizes, targets, distributions and data-quality rates for an India (INR) dataset, and [database.py](data_generation/database.py) provides `get_connection()`. Where this differs from the earlier Saudi (SAR) design above and in the infographics, the code is current. A live connection has not been verified; table definitions, generators, validation and ingestion are next.
+`GenerationSettings` in [config.py](data_generation/config.py) now holds validated dataset sizes, targets, distributions and data-quality rates for an India (INR) dataset, and [database.py](data_generation/database.py) provides `get_connection()`. Where this differs from the earlier Saudi (SAR) design above and in the infographics, the code is current. The developer reported a successful connection on December 14, 2026. The suite passed 197 tests locally the same day.
 
-To test the connection once `.env` is filled in:
+To test the connection, create the database and apply [schema.sql](data_generation/schema.sql), once `.env` is filled in:
 
 ```bash
 python -m data_generation.database
 ```
 
+### Baseline data pipeline (December 14, 2026)
+
+- [knowledge_schemas.py](data_generation/knowledge_schemas.py) and [generate_business_knowledge.py](data_generation/generate_business_knowledge.py): one Foundry model request per product category (retried up to three times on invalid output), with validated templates cached under `data_generation/output/`.
+- [generate_data.py](data_generation/generate_data.py): seeded generation of items, centres, customers and transactions, including returns.
+- [ingestion.py](data_generation/ingestion.py): loads empty tables with PostgreSQL `COPY` in one transaction.
+- [main.py](data_generation/main.py): generates, validates, saves a Parquet snapshot and loads it.
+
+```bash
+python -m data_generation.main                  # generate and load
+python -m data_generation.main --generate-only  # generate only
+python -m data_generation.main --load-only      # load the saved snapshot
+```
+
+An offline check with stand-in product templates generated and validated 1,000,000 transactions. **Known issue:** on the development machine, a Windows Application Control policy blocks a PyArrow library, so saving the Parquet snapshot fails and the pipeline does not reach the load step. The load has not been run. Scenario injection and data-quality defects are not implemented yet.
+
 ### Next engineering tasks
 
 - Revisit deferred timezone awareness: mixed naive/aware timestamps can currently raise TypeError. Whitespace-only references and error messages also remain unchecked.
-- Step 10.1: generate reproducible synthetic TechMart electronics retail data (customers, items, centres and transactions). No real customer data.
+- Step 10.1: resolve the PyArrow block, run the full generation and load, then add scenario and data-quality overlays. No real customer data.
 - Step 10.2–10.4: set up PostgreSQL and Microsoft Foundry, then build a live Text2SQL agent with trace capture. Add automatic timing, token collection when provided by the model, and execution wrappers incrementally.
 - Step 10.5: retrieve schema and business rules with Azure AI Search for a RAG-enabled SQL agent. Keep the core evaluation framework provider-independent.
 - Implement trace persistence, adapters and scoring after the initial live integration.
 
-The recorder captures caller-supplied execution data in memory. Only the LLM call wrapper in `traced_llm.py` captures live usage, and it has no automated tests; other tools are not executed or timed automatically. It does not yet persist traces, score trajectories or gate releases. The copied steps list is shallow; individual TraceStep objects can still be shared. Direct add_step calls and concurrent use are not hardened, and run-level retry/dependency checks occur when building AgentTrace. Arbitrary tool/state values are accepted for now; serialization and redaction policies remain to be implemented. The developer has provisioned Microsoft Foundry and an Azure PostgreSQL development server; the PostgreSQL database and connection have not yet been verified.
+The recorder captures caller-supplied execution data in memory. Only the LLM call wrapper in `traced_llm.py` captures live usage, and it has no automated tests; other tools are not executed or timed automatically. It does not yet persist traces, score trajectories or gate releases. The copied steps list is shallow; individual TraceStep objects can still be shared. Direct add_step calls and concurrent use are not hardened, and run-level retry/dependency checks occur when building AgentTrace. Arbitrary tool/state values are accepted for now; serialization and redaction policies remain to be implemented. The developer has provisioned Microsoft Foundry and an Azure PostgreSQL development server; the PostgreSQL connection has been verified, but no data has been loaded.
 
 See [`docs/trajectory-eval-overview.excalidraw`](docs/trajectory-eval-overview.excalidraw) for the one-canvas picture: the business problem, what we're building, and what we'll do.
