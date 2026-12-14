@@ -1,0 +1,1001 @@
+item_id,item_name,category,subcategory,brand,list_price,cost_price,launch_date,is_active
+1,Galaxy Nova Lite TM-0001,Smartphones,Budget,Samsung,9238.96,8138.86,2023-05-05,t
+2,Redmi Spark Max TM-0002,Smartphones,Budget,Xiaomi,8204.08,7584.88,2023-03-24,t
+3,OPPO Reno Pulse TM-0003,Smartphones,Mid-Range,OPPO,16626.21,14672.80,2022-06-23,t
+4,vivo V Aurora TM-0004,Smartphones,Mid-Range,vivo,23388.97,20164.48,2022-07-19,t
+5,OnePlus Nord Edge TM-0005,Smartphones,Upper Mid-Range,OnePlus,30883.57,28070.55,2022-06-22,t
+6,Motorola Triumph 5G TM-0006,Smartphones,Upper Mid-Range,Motorola,25222.65,22656.16,2022-11-09,t
+7,iPhone Air Pro TM-0007,Smartphones,Premium,Apple,78412.08,72809.83,2024-06-09,t
+8,Pixel Horizon Elite TM-0008,Smartphones,Premium,Google,61260.07,56575.86,2024-10-27,t
+9,Galaxy Nova Lite TM-0009,Smartphones,Budget,Samsung,9748.69,8821.58,2024-08-28,t
+10,Redmi Spark Max TM-0010,Smartphones,Budget,Xiaomi,7045.20,6608.65,2023-05-29,t
+11,OPPO Reno Pulse TM-0011,Smartphones,Mid-Range,OPPO,19703.46,17007.26,2022-02-27,t
+12,vivo V Aurora TM-0012,Smartphones,Mid-Range,vivo,20878.74,18857.20,2023-06-28,t
+13,OnePlus Nord Edge TM-0013,Smartphones,Upper Mid-Range,OnePlus,30037.84,27193.03,2024-12-13,t
+14,Motorola Triumph 5G TM-0014,Smartphones,Upper Mid-Range,Motorola,27388.64,23767.80,2026-06-12,t
+15,iPhone Air Pro TM-0015,Smartphones,Premium,Apple,87182.39,81284.96,2023-03-12,t
+16,Pixel Horizon Elite TM-0016,Smartphones,Premium,Google,72408.55,67670.54,2022-01-15,t
+17,Galaxy Nova Lite TM-0017,Smartphones,Budget,Samsung,9466.78,8525.35,2023-10-18,t
+18,Redmi Spark Max TM-0018,Smartphones,Budget,Xiaomi,6373.12,5868.18,2022-12-29,t
+19,OPPO Reno Pulse TM-0019,Smartphones,Mid-Range,OPPO,16711.63,14565.41,2022-03-15,t
+20,vivo V Aurora TM-0020,Smartphones,Mid-Range,vivo,19397.38,16817.79,2022-02-13,t
+21,OnePlus Nord Edge TM-0021,Smartphones,Upper Mid-Range,OnePlus,28100.70,24918.58,2022-10-08,t
+22,Motorola Triumph 5G TM-0022,Smartphones,Upper Mid-Range,Motorola,29811.19,25761.00,2022-12-17,t
+23,iPhone Air Pro TM-0023,Smartphones,Premium,Apple,75787.14,70536.31,2023-02-05,t
+24,Pixel Horizon Elite TM-0024,Smartphones,Premium,Google,69241.06,63775.93,2022-04-27,t
+25,Galaxy Nova Lite TM-0025,Smartphones,Budget,Samsung,8718.01,7717.83,2022-04-20,t
+26,Redmi Spark Max TM-0026,Smartphones,Budget,Xiaomi,7728.43,7004.02,2022-10-29,t
+27,OPPO Reno Pulse TM-0027,Smartphones,Mid-Range,OPPO,19445.57,17099.37,2022-06-16,t
+28,vivo V Aurora TM-0028,Smartphones,Mid-Range,vivo,23270.85,20806.87,2022-01-12,t
+29,OnePlus Nord Edge TM-0029,Smartphones,Upper Mid-Range,OnePlus,34048.23,30748.91,2022-08-17,t
+30,Motorola Triumph 5G TM-0030,Smartphones,Upper Mid-Range,Motorola,26865.48,23403.00,2022-12-07,t
+31,iPhone Air Pro TM-0031,Smartphones,Premium,Apple,78479.96,74232.46,2022-04-06,t
+32,Pixel Horizon Elite TM-0032,Smartphones,Premium,Google,68044.94,62450.05,2022-04-23,t
+33,Galaxy Nova Lite TM-0033,Smartphones,Budget,Samsung,8471.12,7760.77,2022-10-16,t
+34,Redmi Spark Max TM-0034,Smartphones,Budget,Xiaomi,7700.41,7140.57,2022-09-02,t
+35,OPPO Reno Pulse TM-0035,Smartphones,Mid-Range,OPPO,17515.22,15114.11,2022-06-25,t
+36,vivo V Aurora TM-0036,Smartphones,Mid-Range,vivo,21827.38,18790.15,2025-11-26,t
+37,OnePlus Nord Edge TM-0037,Smartphones,Upper Mid-Range,OnePlus,34652.85,30857.93,2023-09-24,t
+38,Motorola Triumph 5G TM-0038,Smartphones,Upper Mid-Range,Motorola,24513.26,21776.19,2022-06-03,t
+39,iPhone Air Pro TM-0039,Smartphones,Premium,Apple,79887.50,74792.58,2022-03-05,t
+40,Pixel Horizon Elite TM-0040,Smartphones,Premium,Google,66549.22,60190.01,2022-01-12,t
+41,Galaxy Nova Lite TM-0041,Smartphones,Budget,Samsung,9443.62,8503.65,2022-06-03,t
+42,Redmi Spark Max TM-0042,Smartphones,Budget,Xiaomi,8278.40,7690.90,2021-12-16,t
+43,OPPO Reno Pulse TM-0043,Smartphones,Mid-Range,OPPO,20849.40,18426.09,2023-06-03,t
+44,vivo V Aurora TM-0044,Smartphones,Mid-Range,vivo,20289.54,17499.88,2023-02-25,t
+45,OnePlus Nord Edge TM-0045,Smartphones,Upper Mid-Range,OnePlus,34784.09,31448.95,2023-04-28,t
+46,Motorola Triumph 5G TM-0046,Smartphones,Upper Mid-Range,Motorola,29018.11,25353.11,2023-07-08,t
+47,iPhone Air Pro TM-0047,Smartphones,Premium,Apple,78765.65,72160.59,2022-08-29,t
+48,Pixel Horizon Elite TM-0048,Smartphones,Premium,Google,71696.73,65000.01,2022-02-27,t
+49,Galaxy Nova Lite TM-0049,Smartphones,Budget,Samsung,8554.32,7701.76,2024-09-15,t
+50,Redmi Spark Max TM-0050,Smartphones,Budget,Xiaomi,6551.59,6085.01,2023-08-17,t
+51,OPPO Reno Pulse TM-0051,Smartphones,Mid-Range,OPPO,18590.75,16177.98,2023-06-09,t
+52,vivo V Aurora TM-0052,Smartphones,Mid-Range,vivo,24510.87,21589.07,2023-07-29,t
+53,OnePlus Nord Edge TM-0053,Smartphones,Upper Mid-Range,OnePlus,28106.27,25356.02,2023-09-23,t
+54,Motorola Triumph 5G TM-0054,Smartphones,Upper Mid-Range,Motorola,24103.88,21181.67,2023-07-13,t
+55,iPhone Air Pro TM-0055,Smartphones,Premium,Apple,72447.39,66115.32,2022-03-13,t
+56,Pixel Horizon Elite TM-0056,Smartphones,Premium,Google,64185.55,58657.71,2023-12-19,t
+57,Galaxy Nova Lite TM-0057,Smartphones,Budget,Samsung,10133.83,9111.00,2022-09-11,t
+58,Redmi Spark Max TM-0058,Smartphones,Budget,Xiaomi,6466.28,5835.10,2022-06-11,t
+59,OPPO Reno Pulse TM-0059,Smartphones,Mid-Range,OPPO,17815.92,15402.27,2023-05-03,t
+60,vivo V Aurora TM-0060,Smartphones,Mid-Range,vivo,23910.86,21721.97,2022-02-02,t
+61,OnePlus Nord Edge TM-0061,Smartphones,Upper Mid-Range,OnePlus,28546.09,25666.58,2022-09-13,t
+62,Motorola Triumph 5G TM-0062,Smartphones,Upper Mid-Range,Motorola,27019.72,23883.72,2023-01-26,t
+63,iPhone Air Pro TM-0063,Smartphones,Premium,Apple,80297.90,73199.69,2022-06-06,t
+64,Pixel Horizon Elite TM-0064,Smartphones,Premium,Google,70048.65,65718.03,2022-07-25,t
+65,Galaxy Nova Lite TM-0065,Smartphones,Budget,Samsung,10389.39,9514.52,2022-02-23,t
+66,Redmi Spark Max TM-0066,Smartphones,Budget,Xiaomi,7560.79,6927.71,2022-03-02,t
+67,OPPO Reno Pulse TM-0067,Smartphones,Mid-Range,OPPO,18068.44,15890.30,2023-05-24,t
+68,vivo V Aurora TM-0068,Smartphones,Mid-Range,vivo,19367.74,16718.85,2023-07-24,t
+69,OnePlus Nord Edge TM-0069,Smartphones,Upper Mid-Range,OnePlus,32452.01,29306.32,2026-01-11,t
+70,Motorola Triumph 5G TM-0070,Smartphones,Upper Mid-Range,Motorola,27593.89,24386.27,2022-02-02,t
+71,iPhone Air Pro TM-0071,Smartphones,Premium,Apple,80471.66,75705.65,2022-02-23,t
+72,Pixel Horizon Elite TM-0072,Smartphones,Premium,Google,58734.95,53565.23,2022-05-14,t
+73,Galaxy Nova Lite TM-0073,Smartphones,Budget,Samsung,10437.19,9377.95,2022-12-22,t
+74,Redmi Spark Max TM-0074,Smartphones,Budget,Xiaomi,7039.98,6413.59,2023-09-13,t
+75,OPPO Reno Pulse TM-0075,Smartphones,Mid-Range,OPPO,16359.55,14141.99,2023-12-01,t
+76,vivo V Aurora TM-0076,Smartphones,Mid-Range,vivo,24893.84,22180.21,2022-01-03,t
+77,OnePlus Nord Edge TM-0077,Smartphones,Upper Mid-Range,OnePlus,28886.11,25596.76,2022-12-17,t
+78,Motorola Triumph 5G TM-0078,Smartphones,Upper Mid-Range,Motorola,25830.58,22251.52,2021-12-20,t
+79,iPhone Air Pro TM-0079,Smartphones,Premium,Apple,89173.73,81427.28,2022-11-05,t
+80,Pixel Horizon Elite TM-0080,Smartphones,Premium,Google,72481.64,66905.88,2026-05-21,t
+81,Galaxy Nova Lite TM-0081,Smartphones,Budget,Samsung,8027.85,7263.58,2024-07-13,t
+82,Redmi Spark Max TM-0082,Smartphones,Budget,Xiaomi,8241.43,7617.42,2022-07-01,t
+83,OPPO Reno Pulse TM-0083,Smartphones,Mid-Range,OPPO,17400.18,15267.34,2022-04-14,t
+84,vivo V Aurora TM-0084,Smartphones,Mid-Range,vivo,24788.13,21448.87,2022-11-22,t
+85,OnePlus Nord Edge TM-0085,Smartphones,Upper Mid-Range,OnePlus,29091.46,26032.45,2022-01-24,t
+86,Motorola Triumph 5G TM-0086,Smartphones,Upper Mid-Range,Motorola,29350.33,25812.70,2023-10-01,t
+87,iPhone Air Pro TM-0087,Smartphones,Premium,Apple,80961.16,76176.37,2024-12-17,t
+88,Pixel Horizon Elite TM-0088,Smartphones,Premium,Google,60722.59,56070.33,2022-03-30,t
+89,Galaxy Nova Lite TM-0089,Smartphones,Budget,Samsung,10060.52,9167.57,2023-01-09,t
+90,Redmi Spark Max TM-0090,Smartphones,Budget,Xiaomi,6559.62,6153.56,2022-04-02,t
+91,OPPO Reno Pulse TM-0091,Smartphones,Mid-Range,OPPO,17236.04,15425.68,2023-10-09,t
+92,vivo V Aurora TM-0092,Smartphones,Mid-Range,vivo,21252.00,19062.62,2022-01-18,t
+93,OnePlus Nord Edge TM-0093,Smartphones,Upper Mid-Range,OnePlus,34518.17,30488.06,2022-02-25,t
+94,Motorola Triumph 5G TM-0094,Smartphones,Upper Mid-Range,Motorola,26842.14,24120.91,2023-05-30,t
+95,iPhone Air Pro TM-0095,Smartphones,Premium,Apple,74256.69,69327.23,2022-06-23,t
+96,Pixel Horizon Elite TM-0096,Smartphones,Premium,Google,63069.60,57531.66,2021-12-15,t
+97,Galaxy Nova Lite TM-0097,Smartphones,Budget,Samsung,8321.43,7630.39,2022-12-11,t
+98,Redmi Spark Max TM-0098,Smartphones,Budget,Xiaomi,7847.70,7290.72,2024-11-10,t
+99,OPPO Reno Pulse TM-0099,Smartphones,Mid-Range,OPPO,19828.54,17423.13,2022-12-13,t
+100,vivo V Aurora TM-0100,Smartphones,Mid-Range,vivo,21209.50,18518.33,2026-10-19,t
+101,OnePlus Nord Edge TM-0101,Smartphones,Upper Mid-Range,OnePlus,32414.77,28970.24,2023-07-18,t
+102,Motorola Triumph 5G TM-0102,Smartphones,Upper Mid-Range,Motorola,26307.36,22805.31,2022-03-24,t
+103,iPhone Air Pro TM-0103,Smartphones,Premium,Apple,78304.58,74280.19,2022-06-03,t
+104,Pixel Horizon Elite TM-0104,Smartphones,Premium,Google,56363.54,52083.14,2022-09-14,t
+105,Galaxy Nova Lite TM-0105,Smartphones,Budget,Samsung,8096.62,7419.42,2023-07-27,t
+106,Redmi Spark Max TM-0106,Smartphones,Budget,Xiaomi,7117.77,6666.27,2022-01-25,t
+107,OPPO Reno Pulse TM-0107,Smartphones,Mid-Range,OPPO,18636.29,16133.07,2025-08-07,t
+108,vivo V Aurora TM-0108,Smartphones,Mid-Range,vivo,20862.84,18183.55,2022-03-06,t
+109,OnePlus Nord Edge TM-0109,Smartphones,Upper Mid-Range,OnePlus,32917.79,29598.37,2023-02-02,t
+110,Motorola Triumph 5G TM-0110,Smartphones,Upper Mid-Range,Motorola,28139.69,24387.73,2022-03-07,t
+111,iPhone Air Pro TM-0111,Smartphones,Premium,Apple,87767.19,81391.89,2023-03-11,t
+112,Pixel Horizon Elite TM-0112,Smartphones,Premium,Google,55631.64,51666.57,2022-12-10,t
+113,Galaxy Nova Lite TM-0113,Smartphones,Budget,Samsung,10711.65,9643.71,2021-12-19,t
+114,Redmi Spark Max TM-0114,Smartphones,Budget,Xiaomi,8245.04,7663.24,2022-08-15,t
+115,OPPO Reno Pulse TM-0115,Smartphones,Mid-Range,OPPO,17466.98,15620.30,2022-01-04,t
+116,vivo V Aurora TM-0116,Smartphones,Mid-Range,vivo,23495.19,20236.52,2023-07-17,t
+117,OnePlus Nord Edge TM-0117,Smartphones,Upper Mid-Range,OnePlus,30223.35,27412.15,2022-06-30,t
+118,Motorola Triumph 5G TM-0118,Smartphones,Upper Mid-Range,Motorola,29977.79,26012.08,2023-05-01,t
+119,iPhone Air Pro TM-0119,Smartphones,Premium,Apple,84131.78,79021.45,2022-06-18,t
+120,Pixel Horizon Elite TM-0120,Smartphones,Premium,Google,56148.55,52535.11,2022-02-17,t
+121,Dell Inspiron 3520 Laptop TM-0121,Computers,Laptop,Dell,41790.82,37244.13,2022-03-16,t
+122,HP Pavilion 27 All-in-One TM-0122,Computers,All-in-One,HP,64245.98,55042.47,2023-05-07,t
+123,Lenovo Legion 5 Pro Gaming Desktop TM-0123,Computers,Gaming Desktop,Lenovo,109287.49,99974.75,2025-06-23,t
+124,Apple MacBook Air M2 TM-0124,Computers,Ultrabook,Apple,103637.27,97387.99,2022-10-30,t
+125,ASUS Chromebook C523 TM-0125,Computers,Chromebook,ASUS,19337.22,17126.28,2025-02-09,t
+126,Acer Predator Helios 300 Gaming Laptop TM-0126,Computers,Gaming Laptop,Acer,75354.97,69165.33,2022-02-03,t
+127,Microsoft Surface Pro 9 TM-0127,Computers,2-in-1,Microsoft,81756.92,75833.27,2024-03-28,t
+128,Samsung Galaxy Book 3 TM-0128,Computers,Laptop,Samsung,54974.28,48793.24,2021-12-11,t
+129,Dell Inspiron 3520 Laptop TM-0129,Computers,Laptop,Dell,40230.08,36168.16,2022-09-12,t
+130,HP Pavilion 27 All-in-One TM-0130,Computers,All-in-One,HP,58915.96,50898.58,2023-08-02,t
+131,Lenovo Legion 5 Pro Gaming Desktop TM-0131,Computers,Gaming Desktop,Lenovo,108160.59,100034.22,2024-11-03,t
+132,Apple MacBook Air M2 TM-0132,Computers,Ultrabook,Apple,106217.21,100073.62,2023-10-11,t
+133,ASUS Chromebook C523 TM-0133,Computers,Chromebook,ASUS,20507.68,17647.12,2023-02-07,t
+134,Acer Predator Helios 300 Gaming Laptop TM-0134,Computers,Gaming Laptop,Acer,77191.43,70013.44,2023-09-19,t
+135,Microsoft Surface Pro 9 TM-0135,Computers,2-in-1,Microsoft,83360.27,77039.90,2025-05-07,t
+136,Samsung Galaxy Book 3 TM-0136,Computers,Laptop,Samsung,55097.38,48186.69,2023-09-29,t
+137,Dell Inspiron 3520 Laptop TM-0137,Computers,Laptop,Dell,38442.36,34147.85,2025-10-01,t
+138,HP Pavilion 27 All-in-One TM-0138,Computers,All-in-One,HP,59130.20,50420.23,2021-12-22,t
+139,Lenovo Legion 5 Pro Gaming Desktop TM-0139,Computers,Gaming Desktop,Lenovo,106372.54,99303.07,2022-07-17,t
+140,Apple MacBook Air M2 TM-0140,Computers,Ultrabook,Apple,97123.41,89587.98,2022-10-04,t
+141,ASUS Chromebook C523 TM-0141,Computers,Chromebook,ASUS,20039.23,17387.07,2022-09-25,t
+142,Acer Predator Helios 300 Gaming Laptop TM-0142,Computers,Gaming Laptop,Acer,79079.26,73020.62,2022-10-05,t
+143,Microsoft Surface Pro 9 TM-0143,Computers,2-in-1,Microsoft,87014.67,79439.76,2023-05-08,t
+144,Samsung Galaxy Book 3 TM-0144,Computers,Laptop,Samsung,56499.42,49292.95,2022-02-05,t
+145,Dell Inspiron 3520 Laptop TM-0145,Computers,Laptop,Dell,40510.64,35951.24,2022-09-19,t
+146,HP Pavilion 27 All-in-One TM-0146,Computers,All-in-One,HP,55714.41,47555.25,2022-03-13,t
+147,Lenovo Legion 5 Pro Gaming Desktop TM-0147,Computers,Gaming Desktop,Lenovo,112608.98,103375.68,2022-04-20,t
+148,Apple MacBook Air M2 TM-0148,Computers,Ultrabook,Apple,108018.14,100614.04,2022-11-13,t
+149,ASUS Chromebook C523 TM-0149,Computers,Chromebook,ASUS,19291.96,16954.41,2025-02-16,t
+150,Acer Predator Helios 300 Gaming Laptop TM-0150,Computers,Gaming Laptop,Acer,78305.32,70251.71,2022-11-02,t
+151,Microsoft Surface Pro 9 TM-0151,Computers,2-in-1,Microsoft,91097.81,85035.80,2023-09-20,t
+152,Samsung Galaxy Book 3 TM-0152,Computers,Laptop,Samsung,56724.76,51398.27,2022-09-26,t
+153,Dell Inspiron 3520 Laptop TM-0153,Computers,Laptop,Dell,39824.69,36272.60,2022-08-05,t
+154,HP Pavilion 27 All-in-One TM-0154,Computers,All-in-One,HP,58474.13,50287.52,2023-01-04,t
+155,Lenovo Legion 5 Pro Gaming Desktop TM-0155,Computers,Gaming Desktop,Lenovo,113019.80,104325.47,2023-09-07,t
+156,Apple MacBook Air M2 TM-0156,Computers,Ultrabook,Apple,92440.78,86505.48,2025-12-09,t
+157,ASUS Chromebook C523 TM-0157,Computers,Chromebook,ASUS,20963.81,18526.38,2023-05-18,t
+158,Acer Predator Helios 300 Gaming Laptop TM-0158,Computers,Gaming Laptop,Acer,80342.85,72981.38,2023-02-07,t
+159,Microsoft Surface Pro 9 TM-0159,Computers,2-in-1,Microsoft,87645.04,82068.47,2026-07-21,t
+160,Samsung Galaxy Book 3 TM-0160,Computers,Laptop,Samsung,56503.48,50948.04,2022-07-14,t
+161,Dell Inspiron 3520 Laptop TM-0161,Computers,Laptop,Dell,37823.78,34572.11,2023-02-27,t
+162,HP Pavilion 27 All-in-One TM-0162,Computers,All-in-One,HP,60883.70,53164.96,2026-01-04,t
+163,Lenovo Legion 5 Pro Gaming Desktop TM-0163,Computers,Gaming Desktop,Lenovo,96066.84,87742.54,2026-07-13,t
+164,Apple MacBook Air M2 TM-0164,Computers,Ultrabook,Apple,103844.68,96127.35,2023-11-13,t
+165,ASUS Chromebook C523 TM-0165,Computers,Chromebook,ASUS,20935.51,18552.89,2023-11-16,t
+166,Acer Predator Helios 300 Gaming Laptop TM-0166,Computers,Gaming Laptop,Acer,78800.75,72187.58,2023-01-19,t
+167,Microsoft Surface Pro 9 TM-0167,Computers,2-in-1,Microsoft,79151.32,72129.41,2023-07-11,t
+168,Samsung Galaxy Book 3 TM-0168,Computers,Laptop,Samsung,59106.15,53383.99,2022-02-08,t
+169,Dell Inspiron 3520 Laptop TM-0169,Computers,Laptop,Dell,40965.31,36086.00,2024-01-13,t
+170,HP Pavilion 27 All-in-One TM-0170,Computers,All-in-One,HP,62312.64,53780.09,2021-12-04,t
+171,Lenovo Legion 5 Pro Gaming Desktop TM-0171,Computers,Gaming Desktop,Lenovo,103416.53,93395.47,2023-09-27,t
+172,Apple MacBook Air M2 TM-0172,Computers,Ultrabook,Apple,105584.06,98444.33,2022-08-30,t
+173,ASUS Chromebook C523 TM-0173,Computers,Chromebook,ASUS,18481.83,16304.82,2024-01-17,t
+174,Acer Predator Helios 300 Gaming Laptop TM-0174,Computers,Gaming Laptop,Acer,75503.77,69417.34,2022-11-28,t
+175,Microsoft Surface Pro 9 TM-0175,Computers,2-in-1,Microsoft,84190.00,78496.75,2022-03-06,t
+176,Samsung Galaxy Book 3 TM-0176,Computers,Laptop,Samsung,52178.45,45586.78,2023-01-23,t
+177,Dell Inspiron 3520 Laptop TM-0177,Computers,Laptop,Dell,39087.44,35373.29,2022-07-26,t
+178,HP Pavilion 27 All-in-One TM-0178,Computers,All-in-One,HP,64617.07,56320.97,2023-11-15,t
+179,Lenovo Legion 5 Pro Gaming Desktop TM-0179,Computers,Gaming Desktop,Lenovo,107302.73,98082.37,2023-05-01,t
+180,Apple MacBook Air M2 TM-0180,Computers,Ultrabook,Apple,92206.55,87043.12,2022-02-07,t
+181,ASUS Chromebook C523 TM-0181,Computers,Chromebook,ASUS,18412.23,16151.19,2023-11-28,t
+182,Acer Predator Helios 300 Gaming Laptop TM-0182,Computers,Gaming Laptop,Acer,77562.71,69353.24,2026-08-16,t
+183,Microsoft Surface Pro 9 TM-0183,Computers,2-in-1,Microsoft,90896.59,84066.09,2026-10-19,t
+184,Samsung Galaxy Book 3 TM-0184,Computers,Laptop,Samsung,55292.59,49632.38,2022-02-11,t
+185,Dell Inspiron 3520 Laptop TM-0185,Computers,Laptop,Dell,39867.56,35691.02,2021-12-02,t
+186,HP Pavilion 27 All-in-One TM-0186,Computers,All-in-One,HP,59294.80,52507.55,2022-02-01,t
+187,Lenovo Legion 5 Pro Gaming Desktop TM-0187,Computers,Gaming Desktop,Lenovo,105151.65,96870.67,2022-02-22,t
+188,Apple MacBook Air M2 TM-0188,Computers,Ultrabook,Apple,101242.66,95160.67,2024-01-03,t
+189,ASUS Chromebook C523 TM-0189,Computers,Chromebook,ASUS,21665.99,19192.89,2022-09-17,t
+190,Acer Predator Helios 300 Gaming Laptop TM-0190,Computers,Gaming Laptop,Acer,84759.27,78241.64,2023-07-30,t
+191,Microsoft Surface Pro 9 TM-0191,Computers,2-in-1,Microsoft,81175.73,74814.64,2022-07-06,t
+192,Samsung Galaxy Book 3 TM-0192,Computers,Laptop,Samsung,52628.37,47298.63,2022-09-23,t
+193,Dell Inspiron 3520 Laptop TM-0193,Computers,Laptop,Dell,36446.49,33435.75,2023-11-23,t
+194,HP Pavilion 27 All-in-One TM-0194,Computers,All-in-One,HP,55282.79,47030.97,2022-10-04,t
+195,Lenovo Legion 5 Pro Gaming Desktop TM-0195,Computers,Gaming Desktop,Lenovo,103763.83,97228.30,2026-10-12,t
+196,Apple MacBook Air M2 TM-0196,Computers,Ultrabook,Apple,97697.13,90917.43,2022-05-03,t
+197,ASUS Chromebook C523 TM-0197,Computers,Chromebook,ASUS,21605.88,19417.18,2022-12-14,t
+198,Acer Predator Helios 300 Gaming Laptop TM-0198,Computers,Gaming Laptop,Acer,76798.01,71183.06,2022-11-08,t
+199,Microsoft Surface Pro 9 TM-0199,Computers,2-in-1,Microsoft,91435.40,84370.52,2023-08-13,t
+200,Samsung Galaxy Book 3 TM-0200,Computers,Laptop,Samsung,53897.84,47757.13,2022-05-28,t
+201,Dell Inspiron 3520 Laptop TM-0201,Computers,Laptop,Dell,41471.85,37965.60,2023-07-13,t
+202,HP Pavilion 27 All-in-One TM-0202,Computers,All-in-One,HP,64891.11,55977.69,2022-02-01,t
+203,Lenovo Legion 5 Pro Gaming Desktop TM-0203,Computers,Gaming Desktop,Lenovo,109234.82,101613.84,2023-02-19,t
+204,Apple MacBook Air M2 TM-0204,Computers,Ultrabook,Apple,96194.81,89799.20,2022-04-17,t
+205,ASUS Chromebook C523 TM-0205,Computers,Chromebook,ASUS,21141.68,18917.27,2022-11-27,t
+206,Acer Predator Helios 300 Gaming Laptop TM-0206,Computers,Gaming Laptop,Acer,82917.63,77000.81,2022-10-10,t
+207,Microsoft Surface Pro 9 TM-0207,Computers,2-in-1,Microsoft,79038.60,74243.86,2026-03-11,t
+208,Samsung Galaxy Book 3 TM-0208,Computers,Laptop,Samsung,56614.54,50625.21,2023-02-14,t
+209,Dell Inspiron 3520 Laptop TM-0209,Computers,Laptop,Dell,40563.11,37049.86,2023-12-01,t
+210,HP Pavilion 27 All-in-One TM-0210,Computers,All-in-One,HP,58506.78,51060.16,2023-08-17,t
+211,Lenovo Legion 5 Pro Gaming Desktop TM-0211,Computers,Gaming Desktop,Lenovo,111203.23,102559.82,2024-07-26,t
+212,Apple MacBook Air M2 TM-0212,Computers,Ultrabook,Apple,100554.41,94619.58,2022-11-18,t
+213,ASUS Chromebook C523 TM-0213,Computers,Chromebook,ASUS,18522.80,16208.44,2021-12-01,t
+214,Acer Predator Helios 300 Gaming Laptop TM-0214,Computers,Gaming Laptop,Acer,82111.20,73832.97,2023-05-01,t
+215,Microsoft Surface Pro 9 TM-0215,Computers,2-in-1,Microsoft,78517.40,73318.86,2023-08-05,t
+216,Samsung Galaxy Book 3 TM-0216,Computers,Laptop,Samsung,59882.08,52536.41,2023-12-01,t
+217,Dell Inspiron 3520 Laptop TM-0217,Computers,Laptop,Dell,37426.55,33035.57,2023-10-30,t
+218,HP Pavilion 27 All-in-One TM-0218,Computers,All-in-One,HP,60883.77,51990.83,2025-04-23,t
+219,Lenovo Legion 5 Pro Gaming Desktop TM-0219,Computers,Gaming Desktop,Lenovo,100709.48,91584.32,2023-01-30,t
+220,Apple MacBook Air M2 TM-0220,Computers,Ultrabook,Apple,102735.80,96067.68,2023-08-31,t
+221,ASUS Chromebook C523 TM-0221,Computers,Chromebook,ASUS,20718.86,18056.85,2023-07-10,t
+222,Acer Predator Helios 300 Gaming Laptop TM-0222,Computers,Gaming Laptop,Acer,76435.19,69976.50,2022-09-07,t
+223,Microsoft Surface Pro 9 TM-0223,Computers,2-in-1,Microsoft,80021.82,73800.49,2023-02-15,t
+224,Samsung Galaxy Book 3 TM-0224,Computers,Laptop,Samsung,52020.62,47014.63,2024-07-25,t
+225,Dell Inspiron 3520 Laptop TM-0225,Computers,Laptop,Dell,41373.21,37472.40,2023-05-25,t
+226,HP Pavilion 27 All-in-One TM-0226,Computers,All-in-One,HP,60323.98,53940.39,2022-01-27,t
+227,Lenovo Legion 5 Pro Gaming Desktop TM-0227,Computers,Gaming Desktop,Lenovo,106271.18,95952.72,2023-10-15,t
+228,Apple MacBook Air M2 TM-0228,Computers,Ultrabook,Apple,109234.12,101814.32,2026-10-14,t
+229,ASUS Chromebook C523 TM-0229,Computers,Chromebook,ASUS,19239.93,16761.16,2025-11-20,t
+230,Acer Predator Helios 300 Gaming Laptop TM-0230,Computers,Gaming Laptop,Acer,83585.82,74882.14,2023-03-12,t
+231,Microsoft Surface Pro 9 TM-0231,Computers,2-in-1,Microsoft,86927.18,80455.83,2024-10-15,t
+232,Samsung Galaxy Book 3 TM-0232,Computers,Laptop,Samsung,57947.05,50633.60,2022-08-19,t
+233,Dell Inspiron 3520 Laptop TM-0233,Computers,Laptop,Dell,37083.35,33109.25,2023-11-22,t
+234,HP Pavilion 27 All-in-One TM-0234,Computers,All-in-One,HP,56291.76,49332.79,2022-02-20,t
+235,Lenovo Legion 5 Pro Gaming Desktop TM-0235,Computers,Gaming Desktop,Lenovo,95486.01,86461.89,2022-12-06,t
+236,Apple MacBook Air M2 TM-0236,Computers,Ultrabook,Apple,108849.12,102669.49,2023-05-02,t
+237,ASUS Chromebook C523 TM-0237,Computers,Chromebook,ASUS,20851.62,18597.44,2023-02-21,t
+238,Acer Predator Helios 300 Gaming Laptop TM-0238,Computers,Gaming Laptop,Acer,78571.13,70304.22,2023-03-02,t
+239,Microsoft Surface Pro 9 TM-0239,Computers,2-in-1,Microsoft,90933.57,83758.83,2021-12-23,t
+240,Samsung Galaxy Book 3 TM-0240,Computers,Laptop,Samsung,59333.31,53360.36,2022-08-31,t
+241,Dell Inspiron 3520 Laptop TM-0241,Computers,Laptop,Dell,41218.15,36893.01,2022-03-29,t
+242,HP Pavilion 27 All-in-One TM-0242,Computers,All-in-One,HP,58983.89,51580.08,2022-06-13,t
+243,Lenovo Legion 5 Pro Gaming Desktop TM-0243,Computers,Gaming Desktop,Lenovo,113971.82,104895.49,2022-02-07,t
+244,Apple MacBook Air M2 TM-0244,Computers,Ultrabook,Apple,90386.08,84513.37,2023-04-17,t
+245,ASUS Chromebook C523 TM-0245,Computers,Chromebook,ASUS,21495.29,18898.26,2022-05-30,t
+246,Acer Predator Helios 300 Gaming Laptop TM-0246,Computers,Gaming Laptop,Acer,78666.40,70411.34,2025-06-17,t
+247,Microsoft Surface Pro 9 TM-0247,Computers,2-in-1,Microsoft,84159.97,76784.68,2025-09-04,t
+248,Samsung Galaxy Book 3 TM-0248,Computers,Laptop,Samsung,55817.64,50306.24,2022-08-27,t
+249,Dell Inspiron 3520 Laptop TM-0249,Computers,Laptop,Dell,39753.03,35791.05,2022-10-05,t
+250,HP Pavilion 27 All-in-One TM-0250,Computers,All-in-One,HP,63314.12,55573.25,2023-06-28,t
+251,Sony AlphaBass X200 Wireless Headphones TM-0251,Audio,Over-Ear Headphones,Sony,5232.29,4166.63,2023-07-19,t
+252,Bose QuietDrive A20 True Wireless Earbuds TM-0252,Audio,True Wireless Earbuds,Bose,14794.15,11161.56,2023-01-10,t
+253,JBL SoundRiser Pulse Portable Bluetooth Speaker TM-0253,Audio,Portable Speakers,JBL,3027.15,2470.73,2022-10-28,t
+254,Yamaha HomeCinema RXV6 5.1 Channel AV Receiver TM-0254,Audio,AV Receivers,Yamaha,35264.52,27915.14,2022-12-02,t
+255,Sennheiser StudioPro HD 250 Reference Headphones TM-0255,Audio,Studio Headphones,Sennheiser,15344.31,11961.03,2023-03-11,t
+256,Marshall VoiceBuddy IA Smart Speaker with Alexa TM-0256,Audio,Smart Speakers,Marshall,9436.95,7888.26,2024-01-28,t
+257,Audio-Technica StageMic UHF Wireless Microphone System TM-0257,Audio,Wireless Microphones,Audio-Technica,7382.67,5629.02,2024-09-07,t
+258,Logitech ZCinema Pro 2.1 Computer Speaker System TM-0258,Audio,Computer Speakers,Logitech,5494.34,4504.22,2023-11-10,t
+259,Sony AlphaBass X200 Wireless Headphones TM-0259,Audio,Over-Ear Headphones,Sony,4734.82,3939.37,2022-09-09,t
+260,Bose QuietDrive A20 True Wireless Earbuds TM-0260,Audio,True Wireless Earbuds,Bose,13771.64,10647.17,2024-06-11,t
+261,JBL SoundRiser Pulse Portable Bluetooth Speaker TM-0261,Audio,Portable Speakers,JBL,3367.77,2803.96,2024-01-08,t
+262,Yamaha HomeCinema RXV6 5.1 Channel AV Receiver TM-0262,Audio,AV Receivers,Yamaha,33563.35,26468.31,2023-05-03,t
+263,Sennheiser StudioPro HD 250 Reference Headphones TM-0263,Audio,Studio Headphones,Sennheiser,14695.88,12157.85,2022-09-22,t
+264,Marshall VoiceBuddy IA Smart Speaker with Alexa TM-0264,Audio,Smart Speakers,Marshall,10128.36,8395.93,2025-05-11,t
+265,Audio-Technica StageMic UHF Wireless Microphone System TM-0265,Audio,Wireless Microphones,Audio-Technica,7485.04,5411.05,2025-09-12,t
+266,Logitech ZCinema Pro 2.1 Computer Speaker System TM-0266,Audio,Computer Speakers,Logitech,5267.43,4205.17,2023-07-13,t
+267,Sony AlphaBass X200 Wireless Headphones TM-0267,Audio,Over-Ear Headphones,Sony,6253.10,4895.89,2023-04-12,t
+268,Bose QuietDrive A20 True Wireless Earbuds TM-0268,Audio,True Wireless Earbuds,Bose,13153.81,10570.83,2022-06-28,t
+269,JBL SoundRiser Pulse Portable Bluetooth Speaker TM-0269,Audio,Portable Speakers,JBL,4285.82,3511.26,2023-03-01,t
+270,Yamaha HomeCinema RXV6 5.1 Channel AV Receiver TM-0270,Audio,AV Receivers,Yamaha,29960.23,22119.34,2022-03-22,t
+271,Sennheiser StudioPro HD 250 Reference Headphones TM-0271,Audio,Studio Headphones,Sennheiser,15110.80,11942.91,2023-09-22,t
+272,Marshall VoiceBuddy IA Smart Speaker with Alexa TM-0272,Audio,Smart Speakers,Marshall,9275.59,7703.54,2023-05-08,t
+273,Audio-Technica StageMic UHF Wireless Microphone System TM-0273,Audio,Wireless Microphones,Audio-Technica,7056.60,5091.84,2022-07-07,t
+274,Logitech ZCinema Pro 2.1 Computer Speaker System TM-0274,Audio,Computer Speakers,Logitech,4326.23,3438.95,2023-02-20,t
+275,Sony AlphaBass X200 Wireless Headphones TM-0275,Audio,Over-Ear Headphones,Sony,5727.77,4804.58,2022-08-19,t
+276,Bose QuietDrive A20 True Wireless Earbuds TM-0276,Audio,True Wireless Earbuds,Bose,11278.30,8553.04,2022-08-11,t
+277,JBL SoundRiser Pulse Portable Bluetooth Speaker TM-0277,Audio,Portable Speakers,JBL,3436.17,2869.70,2023-05-29,t
+278,Yamaha HomeCinema RXV6 5.1 Channel AV Receiver TM-0278,Audio,AV Receivers,Yamaha,34388.73,27117.06,2022-12-01,t
+279,Sennheiser StudioPro HD 250 Reference Headphones TM-0279,Audio,Studio Headphones,Sennheiser,16071.66,12943.27,2024-10-04,t
+280,Marshall VoiceBuddy IA Smart Speaker with Alexa TM-0280,Audio,Smart Speakers,Marshall,8640.00,7387.19,2023-01-26,t
+281,Audio-Technica StageMic UHF Wireless Microphone System TM-0281,Audio,Wireless Microphones,Audio-Technica,5693.67,4040.22,2021-12-22,t
+282,Logitech ZCinema Pro 2.1 Computer Speaker System TM-0282,Audio,Computer Speakers,Logitech,5314.97,4130.59,2022-08-04,t
+283,Sony AlphaBass X200 Wireless Headphones TM-0283,Audio,Over-Ear Headphones,Sony,5258.37,4190.19,2023-07-08,t
+284,Bose QuietDrive A20 True Wireless Earbuds TM-0284,Audio,True Wireless Earbuds,Bose,12184.97,9575.34,2022-09-15,t
+285,JBL SoundRiser Pulse Portable Bluetooth Speaker TM-0285,Audio,Portable Speakers,JBL,3978.78,3245.38,2022-04-14,t
+286,Yamaha HomeCinema RXV6 5.1 Channel AV Receiver TM-0286,Audio,AV Receivers,Yamaha,34378.79,24830.75,2023-09-17,t
+287,Sennheiser StudioPro HD 250 Reference Headphones TM-0287,Audio,Studio Headphones,Sennheiser,15213.07,12341.13,2023-08-31,t
+288,Marshall VoiceBuddy IA Smart Speaker with Alexa TM-0288,Audio,Smart Speakers,Marshall,8079.10,6584.73,2022-05-13,t
+289,Audio-Technica StageMic UHF Wireless Microphone System TM-0289,Audio,Wireless Microphones,Audio-Technica,7031.04,5349.81,2022-10-09,t
+290,Logitech ZCinema Pro 2.1 Computer Speaker System TM-0290,Audio,Computer Speakers,Logitech,5117.53,4126.20,2024-02-17,t
+291,Sony AlphaBass X200 Wireless Headphones TM-0291,Audio,Over-Ear Headphones,Sony,6296.90,4924.98,2023-11-08,t
+292,Bose QuietDrive A20 True Wireless Earbuds TM-0292,Audio,True Wireless Earbuds,Bose,12565.04,9685.41,2022-11-10,t
+293,JBL SoundRiser Pulse Portable Bluetooth Speaker TM-0293,Audio,Portable Speakers,JBL,3088.17,2541.92,2023-06-11,t
+294,Yamaha HomeCinema RXV6 5.1 Channel AV Receiver TM-0294,Audio,AV Receivers,Yamaha,34222.06,25876.83,2023-06-07,t
+295,Sennheiser StudioPro HD 250 Reference Headphones TM-0295,Audio,Studio Headphones,Sennheiser,13545.10,10868.41,2023-05-23,t
+296,Marshall VoiceBuddy IA Smart Speaker with Alexa TM-0296,Audio,Smart Speakers,Marshall,9557.85,8101.88,2022-07-18,t
+297,Audio-Technica StageMic UHF Wireless Microphone System TM-0297,Audio,Wireless Microphones,Audio-Technica,7787.99,6034.51,2022-08-19,t
+298,Logitech ZCinema Pro 2.1 Computer Speaker System TM-0298,Audio,Computer Speakers,Logitech,5614.85,4460.60,2023-04-16,t
+299,Sony AlphaBass X200 Wireless Headphones TM-0299,Audio,Over-Ear Headphones,Sony,6288.97,5058.08,2023-08-10,t
+300,Bose QuietDrive A20 True Wireless Earbuds TM-0300,Audio,True Wireless Earbuds,Bose,11360.68,8641.95,2023-07-22,t
+301,JBL SoundRiser Pulse Portable Bluetooth Speaker TM-0301,Audio,Portable Speakers,JBL,3505.26,2959.04,2022-11-06,t
+302,Yamaha HomeCinema RXV6 5.1 Channel AV Receiver TM-0302,Audio,AV Receivers,Yamaha,28964.08,21526.08,2025-10-09,t
+303,Sennheiser StudioPro HD 250 Reference Headphones TM-0303,Audio,Studio Headphones,Sennheiser,13806.38,10650.73,2023-04-03,t
+304,Marshall VoiceBuddy IA Smart Speaker with Alexa TM-0304,Audio,Smart Speakers,Marshall,10280.24,8329.02,2023-04-24,t
+305,Audio-Technica StageMic UHF Wireless Microphone System TM-0305,Audio,Wireless Microphones,Audio-Technica,8121.38,6310.47,2022-11-07,t
+306,Logitech ZCinema Pro 2.1 Computer Speaker System TM-0306,Audio,Computer Speakers,Logitech,4600.48,3604.24,2023-01-14,t
+307,Sony AlphaBass X200 Wireless Headphones TM-0307,Audio,Over-Ear Headphones,Sony,4749.02,3935.33,2023-11-27,t
+308,Bose QuietDrive A20 True Wireless Earbuds TM-0308,Audio,True Wireless Earbuds,Bose,11659.96,8811.02,2023-11-12,t
+309,JBL SoundRiser Pulse Portable Bluetooth Speaker TM-0309,Audio,Portable Speakers,JBL,4491.84,3814.76,2022-08-05,t
+310,Yamaha HomeCinema RXV6 5.1 Channel AV Receiver TM-0310,Audio,AV Receivers,Yamaha,34746.21,25026.10,2023-02-08,t
+311,Sennheiser StudioPro HD 250 Reference Headphones TM-0311,Audio,Studio Headphones,Sennheiser,17887.85,14693.93,2022-03-16,t
+312,Marshall VoiceBuddy IA Smart Speaker with Alexa TM-0312,Audio,Smart Speakers,Marshall,10877.49,9052.23,2022-04-10,t
+313,Audio-Technica StageMic UHF Wireless Microphone System TM-0313,Audio,Wireless Microphones,Audio-Technica,7156.41,5390.41,2023-04-29,t
+314,Logitech ZCinema Pro 2.1 Computer Speaker System TM-0314,Audio,Computer Speakers,Logitech,4086.28,3222.11,2024-06-08,t
+315,Sony AlphaBass X200 Wireless Headphones TM-0315,Audio,Over-Ear Headphones,Sony,6297.72,5238.83,2022-09-13,t
+316,Bose QuietDrive A20 True Wireless Earbuds TM-0316,Audio,True Wireless Earbuds,Bose,11564.35,9198.37,2023-04-20,t
+317,JBL SoundRiser Pulse Portable Bluetooth Speaker TM-0317,Audio,Portable Speakers,JBL,4040.68,3266.92,2023-01-05,t
+318,Yamaha HomeCinema RXV6 5.1 Channel AV Receiver TM-0318,Audio,AV Receivers,Yamaha,29656.11,22696.21,2026-04-07,t
+319,Sennheiser StudioPro HD 250 Reference Headphones TM-0319,Audio,Studio Headphones,Sennheiser,14060.78,11216.31,2021-12-06,t
+320,Marshall VoiceBuddy IA Smart Speaker with Alexa TM-0320,Audio,Smart Speakers,Marshall,9568.04,7762.44,2022-07-09,t
+321,Audio-Technica StageMic UHF Wireless Microphone System TM-0321,Audio,Wireless Microphones,Audio-Technica,6345.90,4708.57,2026-09-02,t
+322,Logitech ZCinema Pro 2.1 Computer Speaker System TM-0322,Audio,Computer Speakers,Logitech,4085.17,3281.61,2023-10-19,t
+323,Sony AlphaBass X200 Wireless Headphones TM-0323,Audio,Over-Ear Headphones,Sony,5163.48,4232.97,2022-04-19,t
+324,Bose QuietDrive A20 True Wireless Earbuds TM-0324,Audio,True Wireless Earbuds,Bose,12676.22,9704.82,2021-12-13,t
+325,JBL SoundRiser Pulse Portable Bluetooth Speaker TM-0325,Audio,Portable Speakers,JBL,3122.69,2517.73,2025-08-16,t
+326,Yamaha HomeCinema RXV6 5.1 Channel AV Receiver TM-0326,Audio,AV Receivers,Yamaha,35212.75,25443.76,2024-03-28,t
+327,Sennheiser StudioPro HD 250 Reference Headphones TM-0327,Audio,Studio Headphones,Sennheiser,16788.74,13191.31,2022-06-06,t
+328,Marshall VoiceBuddy IA Smart Speaker with Alexa TM-0328,Audio,Smart Speakers,Marshall,10809.63,9027.02,2022-12-04,t
+329,Audio-Technica StageMic UHF Wireless Microphone System TM-0329,Audio,Wireless Microphones,Audio-Technica,6315.67,4425.37,2022-11-01,t
+330,Logitech ZCinema Pro 2.1 Computer Speaker System TM-0330,Audio,Computer Speakers,Logitech,5604.38,4462.67,2023-05-30,t
+331,Sony AlphaBass X200 Wireless Headphones TM-0331,Audio,Over-Ear Headphones,Sony,5681.57,4755.10,2023-03-20,t
+332,Bose QuietDrive A20 True Wireless Earbuds TM-0332,Audio,True Wireless Earbuds,Bose,12912.38,9788.37,2025-02-07,t
+333,JBL SoundRiser Pulse Portable Bluetooth Speaker TM-0333,Audio,Portable Speakers,JBL,3368.00,2829.57,2023-12-27,t
+334,Yamaha HomeCinema RXV6 5.1 Channel AV Receiver TM-0334,Audio,AV Receivers,Yamaha,29404.49,23167.39,2022-03-06,t
+335,Sennheiser StudioPro HD 250 Reference Headphones TM-0335,Audio,Studio Headphones,Sennheiser,13124.55,10830.12,2022-09-14,t
+336,Marshall VoiceBuddy IA Smart Speaker with Alexa TM-0336,Audio,Smart Speakers,Marshall,8115.65,6921.77,2023-09-27,t
+337,Audio-Technica StageMic UHF Wireless Microphone System TM-0337,Audio,Wireless Microphones,Audio-Technica,7640.01,5419.75,2022-11-28,t
+338,Logitech ZCinema Pro 2.1 Computer Speaker System TM-0338,Audio,Computer Speakers,Logitech,5192.28,4179.28,2022-05-20,t
+339,Sony AlphaBass X200 Wireless Headphones TM-0339,Audio,Over-Ear Headphones,Sony,6041.14,4871.93,2022-08-04,t
+340,Bose QuietDrive A20 True Wireless Earbuds TM-0340,Audio,True Wireless Earbuds,Bose,11033.57,8286.70,2025-11-01,t
+341,JBL SoundRiser Pulse Portable Bluetooth Speaker TM-0341,Audio,Portable Speakers,JBL,3668.77,2958.93,2023-04-06,t
+342,Yamaha HomeCinema RXV6 5.1 Channel AV Receiver TM-0342,Audio,AV Receivers,Yamaha,31597.22,24720.51,2022-05-18,t
+343,Sennheiser StudioPro HD 250 Reference Headphones TM-0343,Audio,Studio Headphones,Sennheiser,14960.30,11547.48,2022-07-05,t
+344,Marshall VoiceBuddy IA Smart Speaker with Alexa TM-0344,Audio,Smart Speakers,Marshall,9075.42,7794.15,2022-09-02,t
+345,Audio-Technica StageMic UHF Wireless Microphone System TM-0345,Audio,Wireless Microphones,Audio-Technica,7082.60,5437.55,2023-08-31,t
+346,Logitech ZCinema Pro 2.1 Computer Speaker System TM-0346,Audio,Computer Speakers,Logitech,5562.25,4393.47,2022-02-15,t
+347,Sony AlphaBass X200 Wireless Headphones TM-0347,Audio,Over-Ear Headphones,Sony,5140.36,4242.14,2023-09-19,t
+348,Bose QuietDrive A20 True Wireless Earbuds TM-0348,Audio,True Wireless Earbuds,Bose,12481.71,10100.31,2026-09-10,t
+349,JBL SoundRiser Pulse Portable Bluetooth Speaker TM-0349,Audio,Portable Speakers,JBL,3206.28,2718.94,2022-11-25,t
+350,Yamaha HomeCinema RXV6 5.1 Channel AV Receiver TM-0350,Audio,AV Receivers,Yamaha,34089.42,26246.98,2023-05-04,t
+351,Fitbit Flex 5 TM-0351,Wearables,Fitness Bands,Fitbit,3856.19,3391.50,2023-02-14,t
+352,Samsung Galaxy Ring Lite TM-0352,Wearables,Smart Rings,Samsung,9313.63,7653.27,2022-11-10,t
+353,Apple Watch SE 2 TM-0353,Wearables,Smartwatches,Apple,32700.07,28833.81,2022-05-15,t
+354,Noise ColorFit Pro 5 TM-0354,Wearables,Smartwatches,Noise,3796.59,2913.23,2023-03-14,t
+355,Garmin Vivoactive 6 TM-0355,Wearables,GPS Sports Watches,Garmin,25239.89,19456.72,2022-06-08,t
+356,BoAt Wave Nexus TM-0356,Wearables,Smartwatches,BoAt,2357.61,1700.76,2023-01-02,t
+357,Huawei Band 9 Pro TM-0357,Wearables,Fitness Bands,Huawei,5162.63,4251.70,2022-07-30,t
+358,Amazfit T-Rex 3 TM-0358,Wearables,Rugged Smartwatches,Amazfit,14678.86,11305.20,2022-10-28,t
+359,Fitbit Flex 5 TM-0359,Wearables,Fitness Bands,Fitbit,4243.52,3532.69,2022-08-07,t
+360,Samsung Galaxy Ring Lite TM-0360,Wearables,Smart Rings,Samsung,8018.93,6736.96,2023-08-13,t
+361,Apple Watch SE 2 TM-0361,Wearables,Smartwatches,Apple,32739.12,29294.25,2023-01-14,t
+362,Noise ColorFit Pro 5 TM-0362,Wearables,Smartwatches,Noise,3985.34,2810.02,2025-01-08,t
+363,Garmin Vivoactive 6 TM-0363,Wearables,GPS Sports Watches,Garmin,28809.45,23429.26,2023-05-06,t
+364,BoAt Wave Nexus TM-0364,Wearables,Smartwatches,BoAt,2054.65,1381.99,2024-03-30,t
+365,Huawei Band 9 Pro TM-0365,Wearables,Fitness Bands,Huawei,5777.23,4963.67,2026-07-09,t
+366,Amazfit T-Rex 3 TM-0366,Wearables,Rugged Smartwatches,Amazfit,13750.65,11169.53,2022-04-01,t
+367,Fitbit Flex 5 TM-0367,Wearables,Fitness Bands,Fitbit,3832.93,3279.90,2023-06-29,t
+368,Samsung Galaxy Ring Lite TM-0368,Wearables,Smart Rings,Samsung,9966.53,8051.31,2023-04-23,t
+369,Apple Watch SE 2 TM-0369,Wearables,Smartwatches,Apple,33798.32,29468.02,2023-02-20,t
+370,Noise ColorFit Pro 5 TM-0370,Wearables,Smartwatches,Noise,3934.66,3073.15,2023-01-23,t
+371,Garmin Vivoactive 6 TM-0371,Wearables,GPS Sports Watches,Garmin,27363.97,22249.18,2025-08-07,t
+372,BoAt Wave Nexus TM-0372,Wearables,Smartwatches,BoAt,2081.58,1560.66,2023-05-27,t
+373,Huawei Band 9 Pro TM-0373,Wearables,Fitness Bands,Huawei,5217.04,4224.22,2021-12-20,t
+374,Amazfit T-Rex 3 TM-0374,Wearables,Rugged Smartwatches,Amazfit,15536.23,11824.89,2023-01-20,t
+375,Fitbit Flex 5 TM-0375,Wearables,Fitness Bands,Fitbit,3840.54,3237.90,2024-06-25,t
+376,Samsung Galaxy Ring Lite TM-0376,Wearables,Smart Rings,Samsung,9812.48,8156.02,2024-02-09,t
+377,Apple Watch SE 2 TM-0377,Wearables,Smartwatches,Apple,34576.17,30645.22,2023-03-26,t
+378,Noise ColorFit Pro 5 TM-0378,Wearables,Smartwatches,Noise,3897.25,3038.29,2023-10-09,t
+379,Garmin Vivoactive 6 TM-0379,Wearables,GPS Sports Watches,Garmin,29809.45,22819.78,2023-04-28,t
+380,BoAt Wave Nexus TM-0380,Wearables,Smartwatches,BoAt,2161.90,1547.63,2022-12-02,t
+381,Huawei Band 9 Pro TM-0381,Wearables,Fitness Bands,Huawei,5742.08,4675.63,2022-05-08,t
+382,Amazfit T-Rex 3 TM-0382,Wearables,Rugged Smartwatches,Amazfit,15461.00,12855.85,2026-09-11,t
+383,Fitbit Flex 5 TM-0383,Wearables,Fitness Bands,Fitbit,3915.51,3289.69,2022-11-12,t
+384,Samsung Galaxy Ring Lite TM-0384,Wearables,Smart Rings,Samsung,9600.38,8153.08,2023-03-24,t
+385,Apple Watch SE 2 TM-0385,Wearables,Smartwatches,Apple,31434.53,27477.58,2022-08-26,t
+386,Noise ColorFit Pro 5 TM-0386,Wearables,Smartwatches,Noise,3389.00,2598.86,2022-09-23,t
+387,Garmin Vivoactive 6 TM-0387,Wearables,GPS Sports Watches,Garmin,29444.03,23353.69,2021-12-21,t
+388,BoAt Wave Nexus TM-0388,Wearables,Smartwatches,BoAt,2300.39,1752.54,2022-04-09,t
+389,Huawei Band 9 Pro TM-0389,Wearables,Fitness Bands,Huawei,5858.17,4791.54,2023-05-12,t
+390,Amazfit T-Rex 3 TM-0390,Wearables,Rugged Smartwatches,Amazfit,14170.51,11796.53,2023-05-02,t
+391,Fitbit Flex 5 TM-0391,Wearables,Fitness Bands,Fitbit,4020.15,3504.65,2023-07-12,t
+392,Samsung Galaxy Ring Lite TM-0392,Wearables,Smart Rings,Samsung,8643.78,6931.36,2023-11-28,t
+393,Apple Watch SE 2 TM-0393,Wearables,Smartwatches,Apple,30817.36,26952.44,2023-06-16,t
+394,Noise ColorFit Pro 5 TM-0394,Wearables,Smartwatches,Noise,3306.44,2493.25,2024-07-01,t
+395,Garmin Vivoactive 6 TM-0395,Wearables,GPS Sports Watches,Garmin,28991.42,22564.81,2026-08-07,t
+396,BoAt Wave Nexus TM-0396,Wearables,Smartwatches,BoAt,2390.62,1782.82,2026-07-01,t
+397,Huawei Band 9 Pro TM-0397,Wearables,Fitness Bands,Huawei,5590.72,4700.82,2022-10-23,t
+398,Amazfit T-Rex 3 TM-0398,Wearables,Rugged Smartwatches,Amazfit,13377.93,10269.70,2022-03-17,t
+399,Fitbit Flex 5 TM-0399,Wearables,Fitness Bands,Fitbit,3718.06,3218.85,2022-02-03,t
+400,Samsung Galaxy Ring Lite TM-0400,Wearables,Smart Rings,Samsung,8271.98,6758.18,2022-06-12,t
+401,Apple Watch SE 2 TM-0401,Wearables,Smartwatches,Apple,31384.42,28119.54,2022-07-16,t
+402,Noise ColorFit Pro 5 TM-0402,Wearables,Smartwatches,Noise,2678.99,2015.82,2026-01-20,t
+403,Garmin Vivoactive 6 TM-0403,Wearables,GPS Sports Watches,Garmin,26244.35,20933.56,2026-08-28,t
+404,BoAt Wave Nexus TM-0404,Wearables,Smartwatches,BoAt,2373.45,1655.03,2023-06-23,t
+405,Huawei Band 9 Pro TM-0405,Wearables,Fitness Bands,Huawei,5450.16,4389.52,2022-09-13,t
+406,Amazfit T-Rex 3 TM-0406,Wearables,Rugged Smartwatches,Amazfit,13163.01,10942.16,2023-10-22,t
+407,Fitbit Flex 5 TM-0407,Wearables,Fitness Bands,Fitbit,4328.34,3669.25,2022-09-29,t
+408,Samsung Galaxy Ring Lite TM-0408,Wearables,Smart Rings,Samsung,8207.58,6588.70,2023-08-17,t
+409,Apple Watch SE 2 TM-0409,Wearables,Smartwatches,Apple,34510.87,30507.25,2022-10-02,t
+410,Noise ColorFit Pro 5 TM-0410,Wearables,Smartwatches,Noise,3301.60,2358.21,2023-04-30,t
+411,Garmin Vivoactive 6 TM-0411,Wearables,GPS Sports Watches,Garmin,28597.23,22414.21,2024-02-11,t
+412,BoAt Wave Nexus TM-0412,Wearables,Smartwatches,BoAt,1920.40,1401.94,2022-12-24,t
+413,Huawei Band 9 Pro TM-0413,Wearables,Fitness Bands,Huawei,5203.67,4207.48,2023-07-27,t
+414,Amazfit T-Rex 3 TM-0414,Wearables,Rugged Smartwatches,Amazfit,15793.94,13068.25,2023-10-15,t
+415,Fitbit Flex 5 TM-0415,Wearables,Fitness Bands,Fitbit,4173.17,3560.36,2022-11-11,t
+416,Samsung Galaxy Ring Lite TM-0416,Wearables,Smart Rings,Samsung,9762.64,8134.35,2024-09-16,t
+417,Apple Watch SE 2 TM-0417,Wearables,Smartwatches,Apple,30271.03,27038.67,2022-03-27,t
+418,Noise ColorFit Pro 5 TM-0418,Wearables,Smartwatches,Noise,3650.99,2576.47,2023-11-07,t
+419,Garmin Vivoactive 6 TM-0419,Wearables,GPS Sports Watches,Garmin,25537.09,19964.35,2022-09-29,t
+420,BoAt Wave Nexus TM-0420,Wearables,Smartwatches,BoAt,2330.70,1695.25,2026-02-08,t
+421,Sony PlayStation Nova Console TM-0421,Gaming,Consoles,Sony,52882.68,47903.24,2022-11-15,t
+422,Microsoft Xbox Vertex S Console TM-0422,Gaming,Consoles,Microsoft,36815.72,32863.79,2023-08-11,t
+423,Nintendo Switch Lite Neon TM-0423,Gaming,Handheld Consoles,Nintendo,21057.17,18920.60,2022-04-03,t
+424,Logitech G Pro X Superlight Wireless Mouse TM-0424,Gaming,Gaming Mice,Logitech,8220.23,6812.54,2023-07-13,t
+425,Razer BlackWidow V4 Pro Mechanical Keyboard TM-0425,Gaming,Gaming Keyboards,Razer,13456.03,10650.29,2024-06-07,t
+426,HyperX Cloud Alpha Wireless Headset TM-0426,Gaming,Gaming Headsets,HyperX,11501.36,8789.61,2023-02-16,t
+427,Samsung Odyssey G7 32-inch Gaming Monitor TM-0427,Gaming,Monitors,Samsung,42791.42,36702.71,2022-06-05,t
+428,MSI Katana 15 Gaming Laptop TM-0428,Gaming,Laptops,MSI,80593.64,75093.97,2023-05-02,t
+429,Sony PlayStation Nova Console TM-0429,Gaming,Consoles,Sony,54305.26,48514.00,2023-01-29,t
+430,Microsoft Xbox Vertex S Console TM-0430,Gaming,Consoles,Microsoft,42407.26,38436.59,2022-05-14,t
+431,Nintendo Switch Lite Neon TM-0431,Gaming,Handheld Consoles,Nintendo,22808.04,20079.82,2022-12-01,t
+432,Logitech G Pro X Superlight Wireless Mouse TM-0432,Gaming,Gaming Mice,Logitech,7705.87,6394.44,2022-03-09,t
+433,Razer BlackWidow V4 Pro Mechanical Keyboard TM-0433,Gaming,Gaming Keyboards,Razer,14263.76,11254.19,2023-10-24,t
+434,HyperX Cloud Alpha Wireless Headset TM-0434,Gaming,Gaming Headsets,HyperX,11820.37,8748.13,2023-08-17,t
+435,Samsung Odyssey G7 32-inch Gaming Monitor TM-0435,Gaming,Monitors,Samsung,40639.44,34528.28,2022-11-04,t
+436,MSI Katana 15 Gaming Laptop TM-0436,Gaming,Laptops,MSI,81515.46,75916.92,2023-01-14,t
+437,Sony PlayStation Nova Console TM-0437,Gaming,Consoles,Sony,54375.57,48422.63,2026-03-25,t
+438,Microsoft Xbox Vertex S Console TM-0438,Gaming,Consoles,Microsoft,37953.16,34975.84,2026-02-04,t
+439,Nintendo Switch Lite Neon TM-0439,Gaming,Handheld Consoles,Nintendo,21815.29,18707.29,2022-07-05,t
+440,Logitech G Pro X Superlight Wireless Mouse TM-0440,Gaming,Gaming Mice,Logitech,7595.59,6294.91,2022-03-01,t
+441,Razer BlackWidow V4 Pro Mechanical Keyboard TM-0441,Gaming,Gaming Keyboards,Razer,14262.70,10994.02,2022-11-01,t
+442,HyperX Cloud Alpha Wireless Headset TM-0442,Gaming,Gaming Headsets,HyperX,11708.68,8561.00,2022-03-21,t
+443,Samsung Odyssey G7 32-inch Gaming Monitor TM-0443,Gaming,Monitors,Samsung,43653.82,36189.97,2022-07-20,t
+444,MSI Katana 15 Gaming Laptop TM-0444,Gaming,Laptops,MSI,90618.98,84229.80,2025-05-19,t
+445,Sony PlayStation Nova Console TM-0445,Gaming,Consoles,Sony,45064.53,40224.16,2022-12-26,t
+446,Microsoft Xbox Vertex S Console TM-0446,Gaming,Consoles,Microsoft,36111.89,33487.59,2023-07-10,t
+447,Nintendo Switch Lite Neon TM-0447,Gaming,Handheld Consoles,Nintendo,20914.67,17796.68,2023-11-25,t
+448,Logitech G Pro X Superlight Wireless Mouse TM-0448,Gaming,Gaming Mice,Logitech,8991.02,7496.06,2025-05-25,t
+449,Razer BlackWidow V4 Pro Mechanical Keyboard TM-0449,Gaming,Gaming Keyboards,Razer,13534.21,10903.71,2023-04-04,t
+450,HyperX Cloud Alpha Wireless Headset TM-0450,Gaming,Gaming Headsets,HyperX,10670.61,7808.43,2023-08-26,t
+451,Samsung Odyssey G7 32-inch Gaming Monitor TM-0451,Gaming,Monitors,Samsung,44130.72,37936.64,2025-07-14,t
+452,MSI Katana 15 Gaming Laptop TM-0452,Gaming,Laptops,MSI,96734.23,88555.40,2022-12-20,t
+453,Sony PlayStation Nova Console TM-0453,Gaming,Consoles,Sony,50093.76,44157.72,2022-11-03,t
+454,Microsoft Xbox Vertex S Console TM-0454,Gaming,Consoles,Microsoft,35200.15,32646.51,2025-06-08,t
+455,Nintendo Switch Lite Neon TM-0455,Gaming,Handheld Consoles,Nintendo,22213.76,19519.20,2024-01-06,t
+456,Logitech G Pro X Superlight Wireless Mouse TM-0456,Gaming,Gaming Mice,Logitech,8984.40,7076.36,2022-10-18,t
+457,Razer BlackWidow V4 Pro Mechanical Keyboard TM-0457,Gaming,Gaming Keyboards,Razer,14332.61,11306.35,2022-05-04,t
+458,HyperX Cloud Alpha Wireless Headset TM-0458,Gaming,Gaming Headsets,HyperX,10272.45,8075.14,2023-07-30,t
+459,Samsung Odyssey G7 32-inch Gaming Monitor TM-0459,Gaming,Monitors,Samsung,41081.58,35571.43,2022-05-27,t
+460,MSI Katana 15 Gaming Laptop TM-0460,Gaming,Laptops,MSI,82203.93,77176.89,2026-03-25,t
+461,Sony PlayStation Nova Console TM-0461,Gaming,Consoles,Sony,49978.76,44672.35,2023-08-02,t
+462,Microsoft Xbox Vertex S Console TM-0462,Gaming,Consoles,Microsoft,35514.24,31910.41,2023-09-14,t
+463,Nintendo Switch Lite Neon TM-0463,Gaming,Handheld Consoles,Nintendo,21790.49,18678.24,2025-09-23,t
+464,Logitech G Pro X Superlight Wireless Mouse TM-0464,Gaming,Gaming Mice,Logitech,8353.07,6648.78,2025-01-03,t
+465,Razer BlackWidow V4 Pro Mechanical Keyboard TM-0465,Gaming,Gaming Keyboards,Razer,14568.85,11213.64,2022-10-31,t
+466,HyperX Cloud Alpha Wireless Headset TM-0466,Gaming,Gaming Headsets,HyperX,10100.35,7454.92,2024-09-30,t
+467,Samsung Odyssey G7 32-inch Gaming Monitor TM-0467,Gaming,Monitors,Samsung,45373.12,37967.59,2023-09-03,t
+468,MSI Katana 15 Gaming Laptop TM-0468,Gaming,Laptops,MSI,84939.44,77754.34,2022-03-06,t
+469,Sony PlayStation Nova Console TM-0469,Gaming,Consoles,Sony,53830.32,48903.36,2022-06-23,t
+470,Microsoft Xbox Vertex S Console TM-0470,Gaming,Consoles,Microsoft,40161.55,35870.49,2022-03-18,t
+471,Nintendo Switch Lite Neon TM-0471,Gaming,Handheld Consoles,Nintendo,22924.84,19847.62,2022-03-02,t
+472,Logitech G Pro X Superlight Wireless Mouse TM-0472,Gaming,Gaming Mice,Logitech,8493.15,6936.19,2024-12-30,t
+473,Razer BlackWidow V4 Pro Mechanical Keyboard TM-0473,Gaming,Gaming Keyboards,Razer,14767.42,11937.28,2022-06-11,t
+474,HyperX Cloud Alpha Wireless Headset TM-0474,Gaming,Gaming Headsets,HyperX,10325.33,8037.09,2023-01-03,t
+475,Samsung Odyssey G7 32-inch Gaming Monitor TM-0475,Gaming,Monitors,Samsung,41363.57,34095.47,2026-03-01,t
+476,MSI Katana 15 Gaming Laptop TM-0476,Gaming,Laptops,MSI,87310.81,81737.40,2022-02-01,t
+477,Sony PlayStation Nova Console TM-0477,Gaming,Consoles,Sony,46974.16,42887.47,2026-06-19,t
+478,Microsoft Xbox Vertex S Console TM-0478,Gaming,Consoles,Microsoft,39280.18,36473.24,2022-05-26,t
+479,Nintendo Switch Lite Neon TM-0479,Gaming,Handheld Consoles,Nintendo,21449.12,18636.64,2025-11-29,t
+480,Logitech G Pro X Superlight Wireless Mouse TM-0480,Gaming,Gaming Mice,Logitech,7594.38,6366.59,2022-09-15,t
+481,Razer BlackWidow V4 Pro Mechanical Keyboard TM-0481,Gaming,Gaming Keyboards,Razer,13934.28,11231.52,2022-10-17,t
+482,HyperX Cloud Alpha Wireless Headset TM-0482,Gaming,Gaming Headsets,HyperX,10913.55,7869.84,2023-06-10,t
+483,Samsung Odyssey G7 32-inch Gaming Monitor TM-0483,Gaming,Monitors,Samsung,46754.73,40837.98,2024-10-04,t
+484,MSI Katana 15 Gaming Laptop TM-0484,Gaming,Laptops,MSI,92134.57,86207.14,2023-07-25,t
+485,Sony PlayStation Nova Console TM-0485,Gaming,Consoles,Sony,54301.09,48429.37,2021-12-04,t
+486,Microsoft Xbox Vertex S Console TM-0486,Gaming,Consoles,Microsoft,41193.76,37496.32,2022-04-27,t
+487,Nintendo Switch Lite Neon TM-0487,Gaming,Handheld Consoles,Nintendo,20333.11,17960.09,2024-12-08,t
+488,Logitech G Pro X Superlight Wireless Mouse TM-0488,Gaming,Gaming Mice,Logitech,8923.46,7102.94,2026-06-05,t
+489,Razer BlackWidow V4 Pro Mechanical Keyboard TM-0489,Gaming,Gaming Keyboards,Razer,15618.42,12088.42,2023-05-21,t
+490,HyperX Cloud Alpha Wireless Headset TM-0490,Gaming,Gaming Headsets,HyperX,10415.71,8285.86,2023-10-13,t
+491,Samsung Odyssey G7 32-inch Gaming Monitor TM-0491,Gaming,Monitors,Samsung,45551.92,38440.46,2023-11-30,t
+492,MSI Katana 15 Gaming Laptop TM-0492,Gaming,Laptops,MSI,89015.95,83633.11,2023-06-13,t
+493,Sony PlayStation Nova Console TM-0493,Gaming,Consoles,Sony,50214.26,45781.89,2022-09-14,t
+494,Microsoft Xbox Vertex S Console TM-0494,Gaming,Consoles,Microsoft,39384.90,35625.31,2024-03-05,t
+495,Nintendo Switch Lite Neon TM-0495,Gaming,Handheld Consoles,Nintendo,20044.81,17161.26,2026-11-29,t
+496,Logitech G Pro X Superlight Wireless Mouse TM-0496,Gaming,Gaming Mice,Logitech,8797.94,7126.30,2022-02-20,t
+497,Razer BlackWidow V4 Pro Mechanical Keyboard TM-0497,Gaming,Gaming Keyboards,Razer,13102.83,10203.41,2023-05-08,t
+498,HyperX Cloud Alpha Wireless Headset TM-0498,Gaming,Gaming Headsets,HyperX,10852.37,8066.51,2023-03-10,t
+499,Samsung Odyssey G7 32-inch Gaming Monitor TM-0499,Gaming,Monitors,Samsung,42978.16,37790.26,2022-06-05,t
+500,MSI Katana 15 Gaming Laptop TM-0500,Gaming,Laptops,MSI,90763.50,82769.30,2025-08-18,t
+501,Samsung CrystalView 32 HD Smart TV TM-0501,Televisions,HD LED TV,Samsung,14895.93,13400.62,2026-09-16,t
+502,LG UltraNano 43 4K UHD TV TM-0502,Televisions,4K UHD LED TV,LG,34880.44,30045.56,2024-05-25,t
+503,Sony Bravia Pro 55 OLED 4K TV TM-0503,Televisions,OLED TV,Sony,79275.45,67721.17,2022-07-31,t
+504,OnePlus Y-Series 43 Full HD Smart TV TM-0504,Televisions,Full HD LED TV,OnePlus,25211.29,22961.45,2022-03-10,t
+505,Mi QLED Vision 55 4K Smart TV TM-0505,Televisions,QLED TV,Mi,52607.49,47997.29,2021-12-18,t
+506,TCL UltraSlim 65 4K Android TV TM-0506,Televisions,4K UHD LED TV,TCL,51717.45,46799.60,2023-06-24,t
+507,Panasonic Lumina 43 Ultra HD Premium TV TM-0507,Televisions,4K UHD LED TV,Panasonic,37089.72,31421.05,2022-02-07,t
+508,Samsung Frame Art 55 QLED TV TM-0508,Televisions,QLED Lifestyle TV,Samsung,72328.65,60399.97,2023-09-26,t
+509,Samsung CrystalView 32 HD Smart TV TM-0509,Televisions,HD LED TV,Samsung,14940.58,13311.24,2023-05-19,t
+510,LG UltraNano 43 4K UHD TV TM-0510,Televisions,4K UHD LED TV,LG,30263.28,26341.53,2022-12-04,t
+511,Sony Bravia Pro 55 OLED 4K TV TM-0511,Televisions,OLED TV,Sony,79582.65,69429.45,2022-03-13,t
+512,OnePlus Y-Series 43 Full HD Smart TV TM-0512,Televisions,Full HD LED TV,OnePlus,25223.97,23030.48,2023-09-06,t
+513,Mi QLED Vision 55 4K Smart TV TM-0513,Televisions,QLED TV,Mi,54615.24,50712.63,2023-08-14,t
+514,TCL UltraSlim 65 4K Android TV TM-0514,Televisions,4K UHD LED TV,TCL,54545.46,49388.39,2026-01-09,t
+515,Panasonic Lumina 43 Ultra HD Premium TV TM-0515,Televisions,4K UHD LED TV,Panasonic,39743.36,34368.65,2025-06-21,t
+516,Samsung Frame Art 55 QLED TV TM-0516,Televisions,QLED Lifestyle TV,Samsung,79378.51,63906.94,2023-03-27,t
+517,Samsung CrystalView 32 HD Smart TV TM-0517,Televisions,HD LED TV,Samsung,15319.83,13869.81,2026-02-21,t
+518,LG UltraNano 43 4K UHD TV TM-0518,Televisions,4K UHD LED TV,LG,33695.34,28649.70,2023-03-10,t
+519,Sony Bravia Pro 55 OLED 4K TV TM-0519,Televisions,OLED TV,Sony,85458.34,72626.68,2022-03-26,t
+520,OnePlus Y-Series 43 Full HD Smart TV TM-0520,Televisions,Full HD LED TV,OnePlus,23210.02,21259.18,2022-07-17,t
+521,Mi QLED Vision 55 4K Smart TV TM-0521,Televisions,QLED TV,Mi,46434.47,42785.78,2022-11-16,t
+522,TCL UltraSlim 65 4K Android TV TM-0522,Televisions,4K UHD LED TV,TCL,57249.31,50201.76,2023-07-27,t
+523,Panasonic Lumina 43 Ultra HD Premium TV TM-0523,Televisions,4K UHD LED TV,Panasonic,36671.51,31739.88,2023-05-08,t
+524,Samsung Frame Art 55 QLED TV TM-0524,Televisions,QLED Lifestyle TV,Samsung,76503.10,65087.29,2022-06-02,t
+525,Samsung CrystalView 32 HD Smart TV TM-0525,Televisions,HD LED TV,Samsung,13057.43,11575.34,2022-11-30,t
+526,LG UltraNano 43 4K UHD TV TM-0526,Televisions,4K UHD LED TV,LG,29824.00,26817.16,2022-09-30,t
+527,Sony Bravia Pro 55 OLED 4K TV TM-0527,Televisions,OLED TV,Sony,83358.90,69227.28,2023-08-03,t
+528,OnePlus Y-Series 43 Full HD Smart TV TM-0528,Televisions,Full HD LED TV,OnePlus,26226.78,23725.96,2022-12-11,t
+529,Mi QLED Vision 55 4K Smart TV TM-0529,Televisions,QLED TV,Mi,50962.12,46699.36,2023-07-07,t
+530,TCL UltraSlim 65 4K Android TV TM-0530,Televisions,4K UHD LED TV,TCL,59933.13,53114.92,2023-03-16,t
+531,Panasonic Lumina 43 Ultra HD Premium TV TM-0531,Televisions,4K UHD LED TV,Panasonic,38760.44,33521.64,2022-10-26,t
+532,Samsung Frame Art 55 QLED TV TM-0532,Televisions,QLED Lifestyle TV,Samsung,72053.10,61002.28,2026-10-11,t
+533,Samsung CrystalView 32 HD Smart TV TM-0533,Televisions,HD LED TV,Samsung,14913.09,13226.79,2024-07-20,t
+534,LG UltraNano 43 4K UHD TV TM-0534,Televisions,4K UHD LED TV,LG,30017.06,25804.60,2023-10-29,t
+535,Sony Bravia Pro 55 OLED 4K TV TM-0535,Televisions,OLED TV,Sony,79873.46,67954.71,2023-09-10,t
+536,OnePlus Y-Series 43 Full HD Smart TV TM-0536,Televisions,Full HD LED TV,OnePlus,25571.06,23500.69,2022-10-23,t
+537,Mi QLED Vision 55 4K Smart TV TM-0537,Televisions,QLED TV,Mi,46483.27,42416.28,2022-09-03,t
+538,TCL UltraSlim 65 4K Android TV TM-0538,Televisions,4K UHD LED TV,TCL,56904.67,49164.92,2024-01-24,t
+539,Panasonic Lumina 43 Ultra HD Premium TV TM-0539,Televisions,4K UHD LED TV,Panasonic,36689.86,32474.74,2022-10-09,t
+540,Samsung Frame Art 55 QLED TV TM-0540,Televisions,QLED Lifestyle TV,Samsung,73105.10,62043.83,2023-07-07,t
+541,Samsung CrystalView 32 HD Smart TV TM-0541,Televisions,HD LED TV,Samsung,15610.53,13965.22,2023-05-19,t
+542,LG UltraNano 43 4K UHD TV TM-0542,Televisions,4K UHD LED TV,LG,32945.63,29523.69,2025-06-09,t
+543,Sony Bravia Pro 55 OLED 4K TV TM-0543,Televisions,OLED TV,Sony,91854.59,78691.36,2022-04-20,t
+544,OnePlus Y-Series 43 Full HD Smart TV TM-0544,Televisions,Full HD LED TV,OnePlus,25350.15,23533.03,2023-05-03,t
+545,Mi QLED Vision 55 4K Smart TV TM-0545,Televisions,QLED TV,Mi,52046.92,47807.61,2023-07-11,t
+546,TCL UltraSlim 65 4K Android TV TM-0546,Televisions,4K UHD LED TV,TCL,54148.20,47450.47,2022-01-02,t
+547,Panasonic Lumina 43 Ultra HD Premium TV TM-0547,Televisions,4K UHD LED TV,Panasonic,39100.99,33450.09,2023-02-08,t
+548,Samsung Frame Art 55 QLED TV TM-0548,Televisions,QLED Lifestyle TV,Samsung,77342.75,65281.48,2022-09-14,t
+549,Samsung CrystalView 32 HD Smart TV TM-0549,Televisions,HD LED TV,Samsung,13238.70,11795.92,2022-07-21,t
+550,LG UltraNano 43 4K UHD TV TM-0550,Televisions,4K UHD LED TV,LG,30263.47,26279.83,2023-05-24,t
+551,Sony Bravia Pro 55 OLED 4K TV TM-0551,Televisions,OLED TV,Sony,81667.01,68540.30,2022-03-02,t
+552,OnePlus Y-Series 43 Full HD Smart TV TM-0552,Televisions,Full HD LED TV,OnePlus,24848.14,22737.20,2022-09-23,t
+553,Mi QLED Vision 55 4K Smart TV TM-0553,Televisions,QLED TV,Mi,52132.06,47822.71,2026-05-02,t
+554,TCL UltraSlim 65 4K Android TV TM-0554,Televisions,4K UHD LED TV,TCL,51898.02,47186.57,2024-02-27,t
+555,Panasonic Lumina 43 Ultra HD Premium TV TM-0555,Televisions,4K UHD LED TV,Panasonic,38192.55,33427.27,2022-06-14,t
+556,Samsung Frame Art 55 QLED TV TM-0556,Televisions,QLED Lifestyle TV,Samsung,81115.41,69225.12,2022-05-23,t
+557,Samsung CrystalView 32 HD Smart TV TM-0557,Televisions,HD LED TV,Samsung,13492.28,12408.90,2023-09-13,t
+558,LG UltraNano 43 4K UHD TV TM-0558,Televisions,4K UHD LED TV,LG,33410.82,29639.90,2022-05-02,t
+559,Sony Bravia Pro 55 OLED 4K TV TM-0559,Televisions,OLED TV,Sony,84713.99,71839.47,2023-11-16,t
+560,OnePlus Y-Series 43 Full HD Smart TV TM-0560,Televisions,Full HD LED TV,OnePlus,24646.84,22453.74,2022-07-06,t
+561,Samsung CoolWash 7 kg Fully Automatic Front Load Washing Machine TM-0561,Home Appliances,Washing Machines,Samsung,29921.13,24026.90,2023-01-28,t
+562,LG FrostFree 260 L Double Door Refrigerator TM-0562,Home Appliances,Refrigerators,LG,26404.89,20192.33,2022-06-24,t
+563,Whirlpool TurboCool 1.5 Ton Split Air Conditioner TM-0563,Home Appliances,Air Conditioners,Whirlpool,38017.90,31934.52,2022-11-12,t
+564,Philips PowerPerfect 1000W Mixer Grinder TM-0564,Home Appliances,Mixer Grinders,Philips,3774.02,2749.11,2023-03-31,t
+565,Bajaj Majesty 2000W Room Heater with Thermostat TM-0565,Home Appliances,Room Heaters,Bajaj,1761.95,1316.31,2026-03-19,t
+566,Panasonic NanoCare 2000W Hair Dryer TM-0566,Home Appliances,Hair Dryers,Panasonic,2440.94,1749.48,2023-09-22,t
+567,Godrej Foldable 3-Step Aluminium Step Stool TM-0567,Home Appliances,Step Stools,Godrej,1049.87,687.68,2023-10-23,t
+568,Eureka Forbes AquaSure Smart RO+UV Water Purifier TM-0568,Home Appliances,Water Purifiers,Eureka Forbes,11973.91,8722.12,2021-12-21,t
+569,Samsung CoolWash 7 kg Fully Automatic Front Load Washing Machine TM-0569,Home Appliances,Washing Machines,Samsung,32450.95,26076.12,2024-05-10,t
+570,LG FrostFree 260 L Double Door Refrigerator TM-0570,Home Appliances,Refrigerators,LG,28775.57,22128.66,2023-10-06,t
+571,Whirlpool TurboCool 1.5 Ton Split Air Conditioner TM-0571,Home Appliances,Air Conditioners,Whirlpool,34142.74,27398.74,2023-10-28,t
+572,Philips PowerPerfect 1000W Mixer Grinder TM-0572,Home Appliances,Mixer Grinders,Philips,3965.34,2932.87,2021-12-15,t
+573,Bajaj Majesty 2000W Room Heater with Thermostat TM-0573,Home Appliances,Room Heaters,Bajaj,2130.91,1603.61,2026-01-03,t
+574,Panasonic NanoCare 2000W Hair Dryer TM-0574,Home Appliances,Hair Dryers,Panasonic,2294.80,1541.45,2022-02-06,t
+575,Godrej Foldable 3-Step Aluminium Step Stool TM-0575,Home Appliances,Step Stools,Godrej,1047.14,691.04,2023-02-04,t
+576,Eureka Forbes AquaSure Smart RO+UV Water Purifier TM-0576,Home Appliances,Water Purifiers,Eureka Forbes,10108.05,7984.61,2021-12-04,t
+577,Samsung CoolWash 7 kg Fully Automatic Front Load Washing Machine TM-0577,Home Appliances,Washing Machines,Samsung,29177.91,23701.29,2024-06-21,t
+578,LG FrostFree 260 L Double Door Refrigerator TM-0578,Home Appliances,Refrigerators,LG,27740.22,21251.28,2021-12-04,t
+579,Whirlpool TurboCool 1.5 Ton Split Air Conditioner TM-0579,Home Appliances,Air Conditioners,Whirlpool,33910.79,27600.55,2022-01-13,t
+580,Philips PowerPerfect 1000W Mixer Grinder TM-0580,Home Appliances,Mixer Grinders,Philips,3862.64,2759.98,2023-02-15,t
+581,Bajaj Majesty 2000W Room Heater with Thermostat TM-0581,Home Appliances,Room Heaters,Bajaj,2325.27,1800.14,2026-11-17,t
+582,Panasonic NanoCare 2000W Hair Dryer TM-0582,Home Appliances,Hair Dryers,Panasonic,2264.91,1493.26,2022-10-15,t
+583,Godrej Foldable 3-Step Aluminium Step Stool TM-0583,Home Appliances,Step Stools,Godrej,1487.29,1009.17,2026-06-10,t
+584,Eureka Forbes AquaSure Smart RO+UV Water Purifier TM-0584,Home Appliances,Water Purifiers,Eureka Forbes,11368.32,8827.40,2023-09-04,t
+585,Samsung CoolWash 7 kg Fully Automatic Front Load Washing Machine TM-0585,Home Appliances,Washing Machines,Samsung,28849.38,23472.05,2022-11-04,t
+586,LG FrostFree 260 L Double Door Refrigerator TM-0586,Home Appliances,Refrigerators,LG,29337.24,22812.76,2024-06-24,t
+587,Whirlpool TurboCool 1.5 Ton Split Air Conditioner TM-0587,Home Appliances,Air Conditioners,Whirlpool,34359.11,28307.99,2023-03-29,t
+588,Philips PowerPerfect 1000W Mixer Grinder TM-0588,Home Appliances,Mixer Grinders,Philips,3340.34,2428.47,2023-10-13,t
+589,Bajaj Majesty 2000W Room Heater with Thermostat TM-0589,Home Appliances,Room Heaters,Bajaj,2200.32,1688.22,2026-03-14,t
+590,Panasonic NanoCare 2000W Hair Dryer TM-0590,Home Appliances,Hair Dryers,Panasonic,2247.27,1524.68,2023-07-13,t
+591,Godrej Foldable 3-Step Aluminium Step Stool TM-0591,Home Appliances,Step Stools,Godrej,1220.70,792.60,2022-03-12,t
+592,Eureka Forbes AquaSure Smart RO+UV Water Purifier TM-0592,Home Appliances,Water Purifiers,Eureka Forbes,10673.72,7734.66,2022-04-17,t
+593,Samsung CoolWash 7 kg Fully Automatic Front Load Washing Machine TM-0593,Home Appliances,Washing Machines,Samsung,28495.86,22438.70,2022-04-15,t
+594,LG FrostFree 260 L Double Door Refrigerator TM-0594,Home Appliances,Refrigerators,LG,28036.82,21441.96,2023-03-24,t
+595,Whirlpool TurboCool 1.5 Ton Split Air Conditioner TM-0595,Home Appliances,Air Conditioners,Whirlpool,35974.47,29247.28,2025-02-21,t
+596,Philips PowerPerfect 1000W Mixer Grinder TM-0596,Home Appliances,Mixer Grinders,Philips,3734.87,2646.03,2022-11-04,t
+597,Bajaj Majesty 2000W Room Heater with Thermostat TM-0597,Home Appliances,Room Heaters,Bajaj,2009.48,1564.38,2023-04-05,t
+598,Panasonic NanoCare 2000W Hair Dryer TM-0598,Home Appliances,Hair Dryers,Panasonic,2811.54,1880.19,2023-08-22,t
+599,Godrej Foldable 3-Step Aluminium Step Stool TM-0599,Home Appliances,Step Stools,Godrej,1115.02,702.24,2022-08-07,t
+600,Eureka Forbes AquaSure Smart RO+UV Water Purifier TM-0600,Home Appliances,Water Purifiers,Eureka Forbes,10118.05,7488.76,2022-11-17,t
+601,Samsung CoolWash 7 kg Fully Automatic Front Load Washing Machine TM-0601,Home Appliances,Washing Machines,Samsung,31153.25,24869.24,2026-05-05,t
+602,LG FrostFree 260 L Double Door Refrigerator TM-0602,Home Appliances,Refrigerators,LG,26482.72,20705.56,2025-05-28,t
+603,Whirlpool TurboCool 1.5 Ton Split Air Conditioner TM-0603,Home Appliances,Air Conditioners,Whirlpool,37707.65,30249.98,2023-07-23,t
+604,Philips PowerPerfect 1000W Mixer Grinder TM-0604,Home Appliances,Mixer Grinders,Philips,3570.24,2600.81,2022-09-19,t
+605,Bajaj Majesty 2000W Room Heater with Thermostat TM-0605,Home Appliances,Room Heaters,Bajaj,2487.08,1905.37,2022-08-18,t
+606,Panasonic NanoCare 2000W Hair Dryer TM-0606,Home Appliances,Hair Dryers,Panasonic,2476.93,1618.17,2022-02-02,t
+607,Godrej Foldable 3-Step Aluminium Step Stool TM-0607,Home Appliances,Step Stools,Godrej,1465.57,913.52,2022-10-15,t
+608,Eureka Forbes AquaSure Smart RO+UV Water Purifier TM-0608,Home Appliances,Water Purifiers,Eureka Forbes,11392.89,8366.44,2022-06-18,t
+609,Samsung CoolWash 7 kg Fully Automatic Front Load Washing Machine TM-0609,Home Appliances,Washing Machines,Samsung,28954.01,23724.20,2026-06-23,t
+610,LG FrostFree 260 L Double Door Refrigerator TM-0610,Home Appliances,Refrigerators,LG,29171.68,22131.07,2022-09-18,t
+611,Whirlpool TurboCool 1.5 Ton Split Air Conditioner TM-0611,Home Appliances,Air Conditioners,Whirlpool,38445.88,31270.29,2026-08-27,t
+612,Philips PowerPerfect 1000W Mixer Grinder TM-0612,Home Appliances,Mixer Grinders,Philips,3266.00,2378.37,2023-01-27,t
+613,Bajaj Majesty 2000W Room Heater with Thermostat TM-0613,Home Appliances,Room Heaters,Bajaj,2037.06,1528.50,2023-09-18,t
+614,Panasonic NanoCare 2000W Hair Dryer TM-0614,Home Appliances,Hair Dryers,Panasonic,2890.08,2046.01,2022-04-15,t
+615,Godrej Foldable 3-Step Aluminium Step Stool TM-0615,Home Appliances,Step Stools,Godrej,1301.47,900.07,2022-01-20,t
+616,Eureka Forbes AquaSure Smart RO+UV Water Purifier TM-0616,Home Appliances,Water Purifiers,Eureka Forbes,11054.88,7969.43,2022-07-13,t
+617,Samsung CoolWash 7 kg Fully Automatic Front Load Washing Machine TM-0617,Home Appliances,Washing Machines,Samsung,29380.47,23516.82,2024-08-03,t
+618,LG FrostFree 260 L Double Door Refrigerator TM-0618,Home Appliances,Refrigerators,LG,27285.65,21583.78,2023-05-29,t
+619,Whirlpool TurboCool 1.5 Ton Split Air Conditioner TM-0619,Home Appliances,Air Conditioners,Whirlpool,37565.75,31120.75,2025-05-06,t
+620,Philips PowerPerfect 1000W Mixer Grinder TM-0620,Home Appliances,Mixer Grinders,Philips,3587.28,2662.10,2022-02-10,t
+621,Bajaj Majesty 2000W Room Heater with Thermostat TM-0621,Home Appliances,Room Heaters,Bajaj,1718.98,1269.87,2022-05-16,t
+622,Panasonic NanoCare 2000W Hair Dryer TM-0622,Home Appliances,Hair Dryers,Panasonic,2265.68,1624.65,2022-07-07,t
+623,Godrej Foldable 3-Step Aluminium Step Stool TM-0623,Home Appliances,Step Stools,Godrej,1446.50,923.29,2022-12-27,t
+624,Eureka Forbes AquaSure Smart RO+UV Water Purifier TM-0624,Home Appliances,Water Purifiers,Eureka Forbes,12718.42,9641.32,2022-03-26,t
+625,Samsung CoolWash 7 kg Fully Automatic Front Load Washing Machine TM-0625,Home Appliances,Washing Machines,Samsung,30503.87,24835.20,2022-06-25,t
+626,LG FrostFree 260 L Double Door Refrigerator TM-0626,Home Appliances,Refrigerators,LG,28198.94,22427.56,2022-06-13,t
+627,Whirlpool TurboCool 1.5 Ton Split Air Conditioner TM-0627,Home Appliances,Air Conditioners,Whirlpool,36934.42,29801.71,2022-08-27,t
+628,Philips PowerPerfect 1000W Mixer Grinder TM-0628,Home Appliances,Mixer Grinders,Philips,3449.78,2482.12,2023-11-14,t
+629,Bajaj Majesty 2000W Room Heater with Thermostat TM-0629,Home Appliances,Room Heaters,Bajaj,2179.62,1665.99,2023-04-13,t
+630,Panasonic NanoCare 2000W Hair Dryer TM-0630,Home Appliances,Hair Dryers,Panasonic,2242.88,1552.11,2022-02-06,t
+631,Godrej Foldable 3-Step Aluminium Step Stool TM-0631,Home Appliances,Step Stools,Godrej,1393.93,931.59,2023-07-01,t
+632,Eureka Forbes AquaSure Smart RO+UV Water Purifier TM-0632,Home Appliances,Water Purifiers,Eureka Forbes,10264.17,7474.04,2026-01-08,t
+633,Samsung CoolWash 7 kg Fully Automatic Front Load Washing Machine TM-0633,Home Appliances,Washing Machines,Samsung,31589.22,25019.10,2023-10-21,t
+634,LG FrostFree 260 L Double Door Refrigerator TM-0634,Home Appliances,Refrigerators,LG,27265.05,21769.93,2023-05-16,t
+635,Whirlpool TurboCool 1.5 Ton Split Air Conditioner TM-0635,Home Appliances,Air Conditioners,Whirlpool,36667.62,30282.49,2023-08-20,t
+636,Philips PowerPerfect 1000W Mixer Grinder TM-0636,Home Appliances,Mixer Grinders,Philips,3917.87,2849.09,2022-12-20,t
+637,Bajaj Majesty 2000W Room Heater with Thermostat TM-0637,Home Appliances,Room Heaters,Bajaj,2377.27,1754.94,2025-08-11,t
+638,Panasonic NanoCare 2000W Hair Dryer TM-0638,Home Appliances,Hair Dryers,Panasonic,2468.12,1707.35,2022-05-08,t
+639,Godrej Foldable 3-Step Aluminium Step Stool TM-0639,Home Appliances,Step Stools,Godrej,1421.69,968.92,2023-10-26,t
+640,Eureka Forbes AquaSure Smart RO+UV Water Purifier TM-0640,Home Appliances,Water Purifiers,Eureka Forbes,12177.94,9475.79,2022-01-05,t
+641,Samsung CoolWash 7 kg Fully Automatic Front Load Washing Machine TM-0641,Home Appliances,Washing Machines,Samsung,29277.00,23793.01,2023-09-19,t
+642,LG FrostFree 260 L Double Door Refrigerator TM-0642,Home Appliances,Refrigerators,LG,29074.10,22796.86,2023-03-03,t
+643,Whirlpool TurboCool 1.5 Ton Split Air Conditioner TM-0643,Home Appliances,Air Conditioners,Whirlpool,33082.82,26819.79,2022-04-19,t
+644,Philips PowerPerfect 1000W Mixer Grinder TM-0644,Home Appliances,Mixer Grinders,Philips,3227.71,2345.48,2022-01-15,t
+645,Bajaj Majesty 2000W Room Heater with Thermostat TM-0645,Home Appliances,Room Heaters,Bajaj,2026.39,1552.23,2023-11-07,t
+646,Panasonic NanoCare 2000W Hair Dryer TM-0646,Home Appliances,Hair Dryers,Panasonic,2884.22,2025.27,2023-04-01,t
+647,Godrej Foldable 3-Step Aluminium Step Stool TM-0647,Home Appliances,Step Stools,Godrej,1373.86,908.09,2026-08-09,t
+648,Eureka Forbes AquaSure Smart RO+UV Water Purifier TM-0648,Home Appliances,Water Purifiers,Eureka Forbes,11224.35,8629.05,2022-04-06,t
+649,Samsung CoolWash 7 kg Fully Automatic Front Load Washing Machine TM-0649,Home Appliances,Washing Machines,Samsung,29927.05,24463.25,2023-02-12,t
+650,LG FrostFree 260 L Double Door Refrigerator TM-0650,Home Appliances,Refrigerators,LG,26548.74,21148.84,2021-12-13,t
+651,Whirlpool TurboCool 1.5 Ton Split Air Conditioner TM-0651,Home Appliances,Air Conditioners,Whirlpool,36741.60,30942.86,2023-11-27,t
+652,Philips PowerPerfect 1000W Mixer Grinder TM-0652,Home Appliances,Mixer Grinders,Philips,3985.09,2790.09,2022-09-16,t
+653,Bajaj Majesty 2000W Room Heater with Thermostat TM-0653,Home Appliances,Room Heaters,Bajaj,2043.00,1499.88,2022-03-24,t
+654,Panasonic NanoCare 2000W Hair Dryer TM-0654,Home Appliances,Hair Dryers,Panasonic,2234.84,1599.04,2022-03-26,t
+655,Godrej Foldable 3-Step Aluminium Step Stool TM-0655,Home Appliances,Step Stools,Godrej,1139.55,769.52,2022-04-02,t
+656,Eureka Forbes AquaSure Smart RO+UV Water Purifier TM-0656,Home Appliances,Water Purifiers,Eureka Forbes,12920.54,9348.82,2022-09-01,t
+657,Samsung CoolWash 7 kg Fully Automatic Front Load Washing Machine TM-0657,Home Appliances,Washing Machines,Samsung,28851.81,22754.98,2023-10-25,t
+658,LG FrostFree 260 L Double Door Refrigerator TM-0658,Home Appliances,Refrigerators,LG,28016.06,21317.39,2025-08-10,t
+659,Whirlpool TurboCool 1.5 Ton Split Air Conditioner TM-0659,Home Appliances,Air Conditioners,Whirlpool,33125.54,26680.24,2022-01-25,t
+660,Philips PowerPerfect 1000W Mixer Grinder TM-0660,Home Appliances,Mixer Grinders,Philips,3313.29,2382.75,2022-09-05,t
+661,Bajaj Majesty 2000W Room Heater with Thermostat TM-0661,Home Appliances,Room Heaters,Bajaj,2431.83,1840.53,2022-12-13,t
+662,Panasonic NanoCare 2000W Hair Dryer TM-0662,Home Appliances,Hair Dryers,Panasonic,2577.30,1753.36,2023-03-02,t
+663,Godrej Foldable 3-Step Aluminium Step Stool TM-0663,Home Appliances,Step Stools,Godrej,1444.65,924.92,2023-08-23,t
+664,Eureka Forbes AquaSure Smart RO+UV Water Purifier TM-0664,Home Appliances,Water Purifiers,Eureka Forbes,10292.20,7581.03,2024-04-11,t
+665,Samsung CoolWash 7 kg Fully Automatic Front Load Washing Machine TM-0665,Home Appliances,Washing Machines,Samsung,30532.50,24726.95,2023-05-18,t
+666,LG FrostFree 260 L Double Door Refrigerator TM-0666,Home Appliances,Refrigerators,LG,26020.02,19618.40,2022-10-14,t
+667,Whirlpool TurboCool 1.5 Ton Split Air Conditioner TM-0667,Home Appliances,Air Conditioners,Whirlpool,37565.41,31150.68,2022-06-13,t
+668,Philips PowerPerfect 1000W Mixer Grinder TM-0668,Home Appliances,Mixer Grinders,Philips,3552.55,2489.20,2021-12-15,t
+669,Bajaj Majesty 2000W Room Heater with Thermostat TM-0669,Home Appliances,Room Heaters,Bajaj,2012.95,1498.65,2022-06-15,t
+670,Panasonic NanoCare 2000W Hair Dryer TM-0670,Home Appliances,Hair Dryers,Panasonic,2027.41,1445.68,2022-09-26,t
+671,Godrej Foldable 3-Step Aluminium Step Stool TM-0671,Home Appliances,Step Stools,Godrej,1488.34,1026.19,2022-03-24,t
+672,Eureka Forbes AquaSure Smart RO+UV Water Purifier TM-0672,Home Appliances,Water Purifiers,Eureka Forbes,11407.13,8857.06,2023-01-05,t
+673,Samsung CoolWash 7 kg Fully Automatic Front Load Washing Machine TM-0673,Home Appliances,Washing Machines,Samsung,32300.87,25884.16,2026-08-27,t
+674,LG FrostFree 260 L Double Door Refrigerator TM-0674,Home Appliances,Refrigerators,LG,26645.11,20804.47,2024-03-02,t
+675,Whirlpool TurboCool 1.5 Ton Split Air Conditioner TM-0675,Home Appliances,Air Conditioners,Whirlpool,33593.63,27854.27,2026-11-09,t
+676,Philips PowerPerfect 1000W Mixer Grinder TM-0676,Home Appliances,Mixer Grinders,Philips,3519.76,2570.16,2023-02-28,t
+677,Bajaj Majesty 2000W Room Heater with Thermostat TM-0677,Home Appliances,Room Heaters,Bajaj,2400.89,1730.33,2023-11-22,t
+678,Panasonic NanoCare 2000W Hair Dryer TM-0678,Home Appliances,Hair Dryers,Panasonic,2616.73,1844.93,2022-07-20,t
+679,Godrej Foldable 3-Step Aluminium Step Stool TM-0679,Home Appliances,Step Stools,Godrej,1064.41,736.99,2025-11-12,t
+680,Eureka Forbes AquaSure Smart RO+UV Water Purifier TM-0680,Home Appliances,Water Purifiers,Eureka Forbes,10643.81,7827.16,2023-06-17,t
+681,Sony SoundFlow Pro Wireless Earbuds TM-0681,Accessories,Audio,Sony,6468.90,5509.74,2023-05-06,t
+682,Boat WaveRunner Bluetooth Speaker TM-0682,Accessories,Speakers,Boat,1752.56,1406.70,2022-12-21,t
+683,Samsung FlexCharge Fast Wireless Pad TM-0683,Accessories,Chargers,Samsung,2102.81,1782.47,2022-07-09,t
+684,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0684,Accessories,Screen Protectors,OnePlus,1161.34,924.03,2025-11-01,t
+685,JBL BassBuds Neckband Headphones TM-0685,Accessories,Headphones,JBL,4386.60,3637.73,2022-08-24,t
+686,Mi PowerBank Turbo 20000mAh TM-0686,Accessories,Power Banks,Xiaomi,2453.79,2038.57,2023-11-20,t
+687,Logitech ErgoView Laptop Stand TM-0687,Accessories,Stands & Mounts,Logitech,3352.47,2602.05,2023-09-15,t
+688,Realme LinkFit Smart Strap TM-0688,Accessories,Wearable Accessories,Realme,1977.47,1633.77,2022-03-31,t
+689,Sony SoundFlow Pro Wireless Earbuds TM-0689,Accessories,Audio,Sony,7881.76,6889.19,2022-12-09,t
+690,Boat WaveRunner Bluetooth Speaker TM-0690,Accessories,Speakers,Boat,1695.88,1376.09,2025-12-21,t
+691,Samsung FlexCharge Fast Wireless Pad TM-0691,Accessories,Chargers,Samsung,2757.73,2411.53,2022-04-26,t
+692,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0692,Accessories,Screen Protectors,OnePlus,1304.69,992.73,2022-08-18,t
+693,JBL BassBuds Neckband Headphones TM-0693,Accessories,Headphones,JBL,4521.06,3827.85,2023-09-17,t
+694,Mi PowerBank Turbo 20000mAh TM-0694,Accessories,Power Banks,Xiaomi,2922.67,2565.98,2022-05-24,t
+695,Logitech ErgoView Laptop Stand TM-0695,Accessories,Stands & Mounts,Logitech,3607.85,2863.80,2023-08-27,t
+696,Realme LinkFit Smart Strap TM-0696,Accessories,Wearable Accessories,Realme,1599.13,1315.33,2023-07-07,t
+697,Sony SoundFlow Pro Wireless Earbuds TM-0697,Accessories,Audio,Sony,6444.52,5517.15,2022-03-17,t
+698,Boat WaveRunner Bluetooth Speaker TM-0698,Accessories,Speakers,Boat,1691.54,1348.98,2022-04-23,t
+699,Samsung FlexCharge Fast Wireless Pad TM-0699,Accessories,Chargers,Samsung,2689.39,2362.76,2023-09-02,t
+700,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0700,Accessories,Screen Protectors,OnePlus,1442.69,1089.40,2023-01-22,t
+701,JBL BassBuds Neckband Headphones TM-0701,Accessories,Headphones,JBL,4004.61,3327.96,2023-10-28,t
+702,Mi PowerBank Turbo 20000mAh TM-0702,Accessories,Power Banks,Xiaomi,3101.15,2574.71,2025-08-19,t
+703,Logitech ErgoView Laptop Stand TM-0703,Accessories,Stands & Mounts,Logitech,4326.31,3319.39,2023-11-19,t
+704,Realme LinkFit Smart Strap TM-0704,Accessories,Wearable Accessories,Realme,1581.70,1305.00,2022-10-29,t
+705,Sony SoundFlow Pro Wireless Earbuds TM-0705,Accessories,Audio,Sony,5318.09,4430.25,2023-06-24,t
+706,Boat WaveRunner Bluetooth Speaker TM-0706,Accessories,Speakers,Boat,2222.48,1871.10,2024-02-10,t
+707,Samsung FlexCharge Fast Wireless Pad TM-0707,Accessories,Chargers,Samsung,3165.97,2713.85,2023-08-26,t
+708,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0708,Accessories,Screen Protectors,OnePlus,1316.68,1012.69,2023-03-23,t
+709,JBL BassBuds Neckband Headphones TM-0709,Accessories,Headphones,JBL,5521.84,4563.17,2022-08-04,t
+710,Mi PowerBank Turbo 20000mAh TM-0710,Accessories,Power Banks,Xiaomi,2363.32,2042.86,2023-06-12,t
+711,Logitech ErgoView Laptop Stand TM-0711,Accessories,Stands & Mounts,Logitech,4042.82,3274.07,2024-04-25,t
+712,Realme LinkFit Smart Strap TM-0712,Accessories,Wearable Accessories,Realme,1974.50,1587.60,2022-05-29,t
+713,Sony SoundFlow Pro Wireless Earbuds TM-0713,Accessories,Audio,Sony,6637.61,5757.71,2026-08-30,t
+714,Boat WaveRunner Bluetooth Speaker TM-0714,Accessories,Speakers,Boat,2358.31,1884.86,2025-12-26,t
+715,Samsung FlexCharge Fast Wireless Pad TM-0715,Accessories,Chargers,Samsung,2252.21,1928.42,2023-11-13,t
+716,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0716,Accessories,Screen Protectors,OnePlus,1233.59,966.05,2022-02-06,t
+717,JBL BassBuds Neckband Headphones TM-0717,Accessories,Headphones,JBL,5727.78,4811.30,2023-08-17,t
+718,Mi PowerBank Turbo 20000mAh TM-0718,Accessories,Power Banks,Xiaomi,2633.49,2229.30,2026-08-20,t
+719,Logitech ErgoView Laptop Stand TM-0719,Accessories,Stands & Mounts,Logitech,3867.53,3119.11,2024-12-26,t
+720,Realme LinkFit Smart Strap TM-0720,Accessories,Wearable Accessories,Realme,1648.25,1364.16,2023-05-12,t
+721,Sony SoundFlow Pro Wireless Earbuds TM-0721,Accessories,Audio,Sony,7204.29,5960.34,2022-05-13,t
+722,Boat WaveRunner Bluetooth Speaker TM-0722,Accessories,Speakers,Boat,2360.20,1846.85,2024-06-18,t
+723,Samsung FlexCharge Fast Wireless Pad TM-0723,Accessories,Chargers,Samsung,2687.91,2340.07,2023-08-10,t
+724,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0724,Accessories,Screen Protectors,OnePlus,1013.19,736.54,2024-05-04,t
+725,JBL BassBuds Neckband Headphones TM-0725,Accessories,Headphones,JBL,4736.46,3944.91,2022-08-21,t
+726,Mi PowerBank Turbo 20000mAh TM-0726,Accessories,Power Banks,Xiaomi,2264.31,1935.42,2022-09-13,t
+727,Logitech ErgoView Laptop Stand TM-0727,Accessories,Stands & Mounts,Logitech,3142.83,2545.65,2023-02-01,t
+728,Realme LinkFit Smart Strap TM-0728,Accessories,Wearable Accessories,Realme,1657.76,1365.39,2023-05-10,t
+729,Sony SoundFlow Pro Wireless Earbuds TM-0729,Accessories,Audio,Sony,7627.12,6428.20,2025-04-01,t
+730,Boat WaveRunner Bluetooth Speaker TM-0730,Accessories,Speakers,Boat,1928.90,1589.16,2023-08-12,t
+731,Samsung FlexCharge Fast Wireless Pad TM-0731,Accessories,Chargers,Samsung,2230.33,1968.69,2024-09-27,t
+732,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0732,Accessories,Screen Protectors,OnePlus,1266.74,1005.14,2022-11-23,t
+733,JBL BassBuds Neckband Headphones TM-0733,Accessories,Headphones,JBL,4125.05,3423.08,2024-10-15,t
+734,Mi PowerBank Turbo 20000mAh TM-0734,Accessories,Power Banks,Xiaomi,2432.27,2131.78,2023-03-08,t
+735,Logitech ErgoView Laptop Stand TM-0735,Accessories,Stands & Mounts,Logitech,3878.77,3114.20,2023-06-02,t
+736,Realme LinkFit Smart Strap TM-0736,Accessories,Wearable Accessories,Realme,1837.58,1562.45,2025-04-16,t
+737,Sony SoundFlow Pro Wireless Earbuds TM-0737,Accessories,Audio,Sony,7756.17,6440.64,2022-04-11,t
+738,Boat WaveRunner Bluetooth Speaker TM-0738,Accessories,Speakers,Boat,1847.84,1492.54,2023-11-27,t
+739,Samsung FlexCharge Fast Wireless Pad TM-0739,Accessories,Chargers,Samsung,2698.60,2280.75,2022-07-01,t
+740,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0740,Accessories,Screen Protectors,OnePlus,1182.45,867.63,2023-10-15,t
+741,JBL BassBuds Neckband Headphones TM-0741,Accessories,Headphones,JBL,4221.65,3573.65,2023-06-05,t
+742,Mi PowerBank Turbo 20000mAh TM-0742,Accessories,Power Banks,Xiaomi,2759.77,2345.79,2024-03-06,t
+743,Logitech ErgoView Laptop Stand TM-0743,Accessories,Stands & Mounts,Logitech,3583.58,2695.27,2023-05-18,t
+744,Realme LinkFit Smart Strap TM-0744,Accessories,Wearable Accessories,Realme,1672.91,1406.87,2022-12-17,t
+745,Sony SoundFlow Pro Wireless Earbuds TM-0745,Accessories,Audio,Sony,6277.64,5349.19,2025-01-19,t
+746,Boat WaveRunner Bluetooth Speaker TM-0746,Accessories,Speakers,Boat,1667.96,1410.88,2023-06-24,t
+747,Samsung FlexCharge Fast Wireless Pad TM-0747,Accessories,Chargers,Samsung,2644.02,2379.37,2022-03-21,t
+748,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0748,Accessories,Screen Protectors,OnePlus,1017.01,760.91,2023-01-31,t
+749,JBL BassBuds Neckband Headphones TM-0749,Accessories,Headphones,JBL,4200.81,3525.95,2022-07-14,t
+750,Mi PowerBank Turbo 20000mAh TM-0750,Accessories,Power Banks,Xiaomi,2076.27,1764.27,2023-02-28,t
+751,Logitech ErgoView Laptop Stand TM-0751,Accessories,Stands & Mounts,Logitech,3794.61,2905.13,2022-10-04,t
+752,Realme LinkFit Smart Strap TM-0752,Accessories,Wearable Accessories,Realme,1730.83,1418.61,2023-10-03,t
+753,Sony SoundFlow Pro Wireless Earbuds TM-0753,Accessories,Audio,Sony,6160.03,5280.89,2022-05-26,t
+754,Boat WaveRunner Bluetooth Speaker TM-0754,Accessories,Speakers,Boat,2011.26,1695.86,2023-08-12,t
+755,Samsung FlexCharge Fast Wireless Pad TM-0755,Accessories,Chargers,Samsung,3093.00,2765.46,2022-12-01,t
+756,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0756,Accessories,Screen Protectors,OnePlus,1458.20,1060.79,2023-03-22,t
+757,JBL BassBuds Neckband Headphones TM-0757,Accessories,Headphones,JBL,5208.63,4229.11,2025-11-20,t
+758,Mi PowerBank Turbo 20000mAh TM-0758,Accessories,Power Banks,Xiaomi,3234.42,2715.98,2022-11-20,t
+759,Logitech ErgoView Laptop Stand TM-0759,Accessories,Stands & Mounts,Logitech,3403.81,2609.54,2023-08-20,t
+760,Realme LinkFit Smart Strap TM-0760,Accessories,Wearable Accessories,Realme,1946.05,1578.73,2023-09-25,t
+761,Sony SoundFlow Pro Wireless Earbuds TM-0761,Accessories,Audio,Sony,7253.36,6236.17,2022-08-31,t
+762,Boat WaveRunner Bluetooth Speaker TM-0762,Accessories,Speakers,Boat,2187.34,1814.02,2021-12-16,t
+763,Samsung FlexCharge Fast Wireless Pad TM-0763,Accessories,Chargers,Samsung,3408.22,3004.43,2022-03-14,t
+764,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0764,Accessories,Screen Protectors,OnePlus,1434.43,1101.24,2022-12-16,t
+765,JBL BassBuds Neckband Headphones TM-0765,Accessories,Headphones,JBL,5751.26,4993.83,2022-03-06,t
+766,Mi PowerBank Turbo 20000mAh TM-0766,Accessories,Power Banks,Xiaomi,2697.18,2346.74,2022-06-15,t
+767,Logitech ErgoView Laptop Stand TM-0767,Accessories,Stands & Mounts,Logitech,3659.87,2895.18,2023-09-10,t
+768,Realme LinkFit Smart Strap TM-0768,Accessories,Wearable Accessories,Realme,1560.70,1277.65,2022-05-28,t
+769,Sony SoundFlow Pro Wireless Earbuds TM-0769,Accessories,Audio,Sony,6885.58,5782.76,2024-07-08,t
+770,Boat WaveRunner Bluetooth Speaker TM-0770,Accessories,Speakers,Boat,1987.57,1667.61,2022-10-02,t
+771,Samsung FlexCharge Fast Wireless Pad TM-0771,Accessories,Chargers,Samsung,2594.69,2243.30,2022-11-29,t
+772,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0772,Accessories,Screen Protectors,OnePlus,1498.85,1198.63,2023-10-05,t
+773,JBL BassBuds Neckband Headphones TM-0773,Accessories,Headphones,JBL,5471.85,4706.05,2023-08-29,t
+774,Mi PowerBank Turbo 20000mAh TM-0774,Accessories,Power Banks,Xiaomi,2572.63,2165.62,2022-04-09,t
+775,Logitech ErgoView Laptop Stand TM-0775,Accessories,Stands & Mounts,Logitech,3356.33,2621.91,2024-06-01,t
+776,Realme LinkFit Smart Strap TM-0776,Accessories,Wearable Accessories,Realme,1562.57,1298.33,2024-01-28,t
+777,Sony SoundFlow Pro Wireless Earbuds TM-0777,Accessories,Audio,Sony,7617.22,6546.87,2023-11-23,t
+778,Boat WaveRunner Bluetooth Speaker TM-0778,Accessories,Speakers,Boat,1874.34,1527.03,2022-07-01,t
+779,Samsung FlexCharge Fast Wireless Pad TM-0779,Accessories,Chargers,Samsung,2594.59,2299.87,2022-05-08,t
+780,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0780,Accessories,Screen Protectors,OnePlus,1218.64,966.00,2023-02-12,t
+781,JBL BassBuds Neckband Headphones TM-0781,Accessories,Headphones,JBL,4672.96,3868.64,2022-02-10,t
+782,Mi PowerBank Turbo 20000mAh TM-0782,Accessories,Power Banks,Xiaomi,2799.33,2451.25,2022-12-22,t
+783,Logitech ErgoView Laptop Stand TM-0783,Accessories,Stands & Mounts,Logitech,3774.65,2876.37,2022-09-14,t
+784,Realme LinkFit Smart Strap TM-0784,Accessories,Wearable Accessories,Realme,1958.00,1621.84,2022-10-14,t
+785,Sony SoundFlow Pro Wireless Earbuds TM-0785,Accessories,Audio,Sony,6517.89,5550.51,2022-11-29,t
+786,Boat WaveRunner Bluetooth Speaker TM-0786,Accessories,Speakers,Boat,2047.72,1603.28,2022-01-22,t
+787,Samsung FlexCharge Fast Wireless Pad TM-0787,Accessories,Chargers,Samsung,2761.89,2371.17,2026-08-14,t
+788,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0788,Accessories,Screen Protectors,OnePlus,1400.78,1049.88,2022-01-19,t
+789,JBL BassBuds Neckband Headphones TM-0789,Accessories,Headphones,JBL,4854.32,4022.07,2023-10-09,t
+790,Mi PowerBank Turbo 20000mAh TM-0790,Accessories,Power Banks,Xiaomi,2445.45,2142.70,2023-06-01,t
+791,Logitech ErgoView Laptop Stand TM-0791,Accessories,Stands & Mounts,Logitech,3767.74,2909.11,2022-01-14,t
+792,Realme LinkFit Smart Strap TM-0792,Accessories,Wearable Accessories,Realme,1799.77,1539.61,2022-11-07,t
+793,Sony SoundFlow Pro Wireless Earbuds TM-0793,Accessories,Audio,Sony,5961.96,5176.08,2023-11-06,t
+794,Boat WaveRunner Bluetooth Speaker TM-0794,Accessories,Speakers,Boat,1655.35,1338.25,2022-07-13,t
+795,Samsung FlexCharge Fast Wireless Pad TM-0795,Accessories,Chargers,Samsung,2837.48,2404.73,2023-07-07,t
+796,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0796,Accessories,Screen Protectors,OnePlus,999.58,730.07,2024-09-05,t
+797,JBL BassBuds Neckband Headphones TM-0797,Accessories,Headphones,JBL,4825.92,4004.90,2023-01-01,t
+798,Mi PowerBank Turbo 20000mAh TM-0798,Accessories,Power Banks,Xiaomi,2666.10,2218.69,2022-07-24,t
+799,Logitech ErgoView Laptop Stand TM-0799,Accessories,Stands & Mounts,Logitech,4435.97,3605.25,2022-10-30,t
+800,Realme LinkFit Smart Strap TM-0800,Accessories,Wearable Accessories,Realme,1750.95,1461.32,2024-08-02,t
+801,Sony SoundFlow Pro Wireless Earbuds TM-0801,Accessories,Audio,Sony,7849.65,6450.28,2022-01-02,t
+802,Boat WaveRunner Bluetooth Speaker TM-0802,Accessories,Speakers,Boat,2148.23,1773.23,2022-07-11,t
+803,Samsung FlexCharge Fast Wireless Pad TM-0803,Accessories,Chargers,Samsung,3391.75,2991.20,2022-10-16,t
+804,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0804,Accessories,Screen Protectors,OnePlus,1212.29,950.87,2023-11-23,t
+805,JBL BassBuds Neckband Headphones TM-0805,Accessories,Headphones,JBL,5831.18,4903.36,2022-12-18,t
+806,Mi PowerBank Turbo 20000mAh TM-0806,Accessories,Power Banks,Xiaomi,2943.36,2542.55,2023-01-02,t
+807,Logitech ErgoView Laptop Stand TM-0807,Accessories,Stands & Mounts,Logitech,4487.19,3450.56,2024-06-11,t
+808,Realme LinkFit Smart Strap TM-0808,Accessories,Wearable Accessories,Realme,1759.94,1490.56,2022-09-07,t
+809,Sony SoundFlow Pro Wireless Earbuds TM-0809,Accessories,Audio,Sony,5827.36,5022.90,2022-04-02,t
+810,Boat WaveRunner Bluetooth Speaker TM-0810,Accessories,Speakers,Boat,1613.05,1327.44,2022-04-12,t
+811,Samsung FlexCharge Fast Wireless Pad TM-0811,Accessories,Chargers,Samsung,3072.64,2631.99,2022-10-17,t
+812,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0812,Accessories,Screen Protectors,OnePlus,1321.04,1042.07,2022-02-11,t
+813,JBL BassBuds Neckband Headphones TM-0813,Accessories,Headphones,JBL,4495.54,3800.58,2023-06-09,t
+814,Mi PowerBank Turbo 20000mAh TM-0814,Accessories,Power Banks,Xiaomi,3229.52,2780.68,2022-12-15,t
+815,Logitech ErgoView Laptop Stand TM-0815,Accessories,Stands & Mounts,Logitech,3702.71,2901.37,2025-11-22,t
+816,Realme LinkFit Smart Strap TM-0816,Accessories,Wearable Accessories,Realme,1608.84,1308.72,2022-01-20,t
+817,Sony SoundFlow Pro Wireless Earbuds TM-0817,Accessories,Audio,Sony,6254.38,5299.59,2022-03-21,t
+818,Boat WaveRunner Bluetooth Speaker TM-0818,Accessories,Speakers,Boat,2261.09,1902.99,2026-07-31,t
+819,Samsung FlexCharge Fast Wireless Pad TM-0819,Accessories,Chargers,Samsung,2763.96,2445.56,2023-07-28,t
+820,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0820,Accessories,Screen Protectors,OnePlus,1096.42,795.06,2024-04-23,t
+821,JBL BassBuds Neckband Headphones TM-0821,Accessories,Headphones,JBL,5769.60,4758.75,2023-08-20,t
+822,Mi PowerBank Turbo 20000mAh TM-0822,Accessories,Power Banks,Xiaomi,2734.43,2418.47,2022-02-10,t
+823,Logitech ErgoView Laptop Stand TM-0823,Accessories,Stands & Mounts,Logitech,3049.80,2446.91,2023-11-22,t
+824,Realme LinkFit Smart Strap TM-0824,Accessories,Wearable Accessories,Realme,1807.61,1468.24,2023-03-19,t
+825,Sony SoundFlow Pro Wireless Earbuds TM-0825,Accessories,Audio,Sony,6821.59,5782.22,2022-12-15,t
+826,Boat WaveRunner Bluetooth Speaker TM-0826,Accessories,Speakers,Boat,1791.20,1411.23,2025-04-30,t
+827,Samsung FlexCharge Fast Wireless Pad TM-0827,Accessories,Chargers,Samsung,2169.40,1948.90,2024-05-20,t
+828,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0828,Accessories,Screen Protectors,OnePlus,1475.18,1121.72,2023-01-19,t
+829,JBL BassBuds Neckband Headphones TM-0829,Accessories,Headphones,JBL,4870.42,4146.99,2022-10-17,t
+830,Mi PowerBank Turbo 20000mAh TM-0830,Accessories,Power Banks,Xiaomi,3008.40,2652.45,2022-03-10,t
+831,Logitech ErgoView Laptop Stand TM-0831,Accessories,Stands & Mounts,Logitech,4288.25,3288.44,2023-08-29,t
+832,Realme LinkFit Smart Strap TM-0832,Accessories,Wearable Accessories,Realme,1650.91,1413.96,2023-07-03,t
+833,Sony SoundFlow Pro Wireless Earbuds TM-0833,Accessories,Audio,Sony,5468.76,4555.06,2022-09-12,t
+834,Boat WaveRunner Bluetooth Speaker TM-0834,Accessories,Speakers,Boat,2344.36,1855.22,2023-06-10,t
+835,Samsung FlexCharge Fast Wireless Pad TM-0835,Accessories,Chargers,Samsung,2763.10,2337.28,2023-07-31,t
+836,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0836,Accessories,Screen Protectors,OnePlus,1123.07,828.13,2023-06-06,t
+837,JBL BassBuds Neckband Headphones TM-0837,Accessories,Headphones,JBL,4744.06,3893.32,2023-12-17,t
+838,Mi PowerBank Turbo 20000mAh TM-0838,Accessories,Power Banks,Xiaomi,2754.20,2347.96,2026-10-24,t
+839,Logitech ErgoView Laptop Stand TM-0839,Accessories,Stands & Mounts,Logitech,4129.19,3144.29,2023-02-10,t
+840,Realme LinkFit Smart Strap TM-0840,Accessories,Wearable Accessories,Realme,1526.67,1274.53,2023-10-27,t
+841,Sony SoundFlow Pro Wireless Earbuds TM-0841,Accessories,Audio,Sony,7512.93,6220.61,2022-05-09,t
+842,Boat WaveRunner Bluetooth Speaker TM-0842,Accessories,Speakers,Boat,1677.37,1359.80,2023-04-15,t
+843,Samsung FlexCharge Fast Wireless Pad TM-0843,Accessories,Chargers,Samsung,3006.04,2575.94,2023-08-07,t
+844,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0844,Accessories,Screen Protectors,OnePlus,1407.77,1088.78,2025-05-03,t
+845,JBL BassBuds Neckband Headphones TM-0845,Accessories,Headphones,JBL,5793.88,4900.21,2024-02-21,t
+846,Mi PowerBank Turbo 20000mAh TM-0846,Accessories,Power Banks,Xiaomi,3105.82,2722.10,2022-06-06,t
+847,Logitech ErgoView Laptop Stand TM-0847,Accessories,Stands & Mounts,Logitech,4356.43,3458.18,2023-06-22,t
+848,Realme LinkFit Smart Strap TM-0848,Accessories,Wearable Accessories,Realme,1611.90,1366.37,2023-11-04,t
+849,Sony SoundFlow Pro Wireless Earbuds TM-0849,Accessories,Audio,Sony,6716.38,5824.76,2026-05-12,t
+850,Boat WaveRunner Bluetooth Speaker TM-0850,Accessories,Speakers,Boat,2391.07,1964.18,2023-03-23,t
+851,Samsung FlexCharge Fast Wireless Pad TM-0851,Accessories,Chargers,Samsung,2073.36,1819.45,2023-04-23,t
+852,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0852,Accessories,Screen Protectors,OnePlus,1423.01,1069.52,2022-03-09,t
+853,JBL BassBuds Neckband Headphones TM-0853,Accessories,Headphones,JBL,4081.60,3452.05,2022-10-03,t
+854,Mi PowerBank Turbo 20000mAh TM-0854,Accessories,Power Banks,Xiaomi,2284.30,1960.51,2023-11-08,t
+855,Logitech ErgoView Laptop Stand TM-0855,Accessories,Stands & Mounts,Logitech,4259.39,3391.38,2022-06-20,t
+856,Realme LinkFit Smart Strap TM-0856,Accessories,Wearable Accessories,Realme,1528.54,1228.73,2026-10-13,t
+857,Sony SoundFlow Pro Wireless Earbuds TM-0857,Accessories,Audio,Sony,5516.17,4634.23,2022-10-30,t
+858,Boat WaveRunner Bluetooth Speaker TM-0858,Accessories,Speakers,Boat,2363.13,2006.95,2023-02-06,t
+859,Samsung FlexCharge Fast Wireless Pad TM-0859,Accessories,Chargers,Samsung,3023.94,2610.72,2022-10-26,t
+860,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0860,Accessories,Screen Protectors,OnePlus,1401.55,1054.99,2022-07-01,t
+861,JBL BassBuds Neckband Headphones TM-0861,Accessories,Headphones,JBL,4676.11,3963.20,2024-07-17,t
+862,Mi PowerBank Turbo 20000mAh TM-0862,Accessories,Power Banks,Xiaomi,2252.93,1910.56,2022-01-07,t
+863,Logitech ErgoView Laptop Stand TM-0863,Accessories,Stands & Mounts,Logitech,3059.58,2405.43,2025-11-02,t
+864,Realme LinkFit Smart Strap TM-0864,Accessories,Wearable Accessories,Realme,1654.17,1397.06,2023-08-01,t
+865,Sony SoundFlow Pro Wireless Earbuds TM-0865,Accessories,Audio,Sony,7688.47,6478.60,2023-10-30,t
+866,Boat WaveRunner Bluetooth Speaker TM-0866,Accessories,Speakers,Boat,2333.85,1860.08,2022-01-13,t
+867,Samsung FlexCharge Fast Wireless Pad TM-0867,Accessories,Chargers,Samsung,2534.09,2211.75,2025-03-01,t
+868,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0868,Accessories,Screen Protectors,OnePlus,1284.22,957.60,2025-10-07,t
+869,JBL BassBuds Neckband Headphones TM-0869,Accessories,Headphones,JBL,4332.50,3592.18,2022-12-23,t
+870,Mi PowerBank Turbo 20000mAh TM-0870,Accessories,Power Banks,Xiaomi,3188.30,2743.36,2022-04-10,t
+871,Logitech ErgoView Laptop Stand TM-0871,Accessories,Stands & Mounts,Logitech,3519.15,2738.19,2025-11-30,t
+872,Realme LinkFit Smart Strap TM-0872,Accessories,Wearable Accessories,Realme,1845.52,1492.06,2023-06-28,t
+873,Sony SoundFlow Pro Wireless Earbuds TM-0873,Accessories,Audio,Sony,7973.71,6733.65,2023-04-09,t
+874,Boat WaveRunner Bluetooth Speaker TM-0874,Accessories,Speakers,Boat,2462.50,1946.59,2024-01-31,t
+875,Samsung FlexCharge Fast Wireless Pad TM-0875,Accessories,Chargers,Samsung,2619.75,2323.61,2022-05-28,t
+876,OnePlus ShieldGuard Tempered Glass Screen Protector TM-0876,Accessories,Screen Protectors,OnePlus,1194.65,932.50,2025-03-24,t
+877,JBL BassBuds Neckband Headphones TM-0877,Accessories,Headphones,JBL,4428.06,3766.84,2022-01-23,t
+878,Mi PowerBank Turbo 20000mAh TM-0878,Accessories,Power Banks,Xiaomi,2622.37,2320.46,2022-01-02,t
+879,Logitech ErgoView Laptop Stand TM-0879,Accessories,Stands & Mounts,Logitech,3902.20,3025.98,2022-01-03,t
+880,Realme LinkFit Smart Strap TM-0880,Accessories,Wearable Accessories,Realme,1683.61,1350.72,2023-01-26,t
+881,Echo Dot (5th Gen) Smart Speaker TM-0881,Smart Home,Smart Speakers,Amazon,4281.34,3691.72,2022-10-10,t
+882,Philips Hue White Ambiance Starter Kit TM-0882,Smart Home,Smart Lighting,Philips,6818.53,5179.56,2022-03-26,t
+883,TP-Link Tapo C200 Indoor Camera TM-0883,Smart Home,Security Cameras,TP-Link,2173.19,1777.52,2023-04-29,t
+884,Google Nest Learning Thermostat V4 TM-0884,Smart Home,Smart Thermostats,Google,12188.11,9411.90,2021-12-28,t
+885,Wipro Wi-Fi Smart Plug Mini TM-0885,Smart Home,Smart Plugs,Wipro,1023.46,739.75,2023-05-08,t
+886,Yale Linus Smart Lock Touch TM-0886,Smart Home,Smart Locks,Yale,19020.62,14169.41,2026-05-08,t
+887,Samsung SmartThings Motion Sensor TM-0887,Smart Home,Sensors & Detectors,Samsung,2226.74,1700.85,2022-01-10,t
+888,Honeywell Home T9 Smart Thermostat Display TM-0888,Smart Home,Smart Displays & Hubs,Honeywell,12499.59,9715.13,2023-08-10,t
+889,Echo Dot (5th Gen) Smart Speaker TM-0889,Smart Home,Smart Speakers,Amazon,4138.48,3632.00,2023-04-07,t
+890,Philips Hue White Ambiance Starter Kit TM-0890,Smart Home,Smart Lighting,Philips,7061.45,5446.03,2023-03-21,t
+891,TP-Link Tapo C200 Indoor Camera TM-0891,Smart Home,Security Cameras,TP-Link,1528.21,1269.84,2023-10-21,t
+892,Google Nest Learning Thermostat V4 TM-0892,Smart Home,Smart Thermostats,Google,14448.92,10914.53,2023-03-02,t
+893,Wipro Wi-Fi Smart Plug Mini TM-0893,Smart Home,Smart Plugs,Wipro,1047.62,788.34,2023-08-12,t
+894,Yale Linus Smart Lock Touch TM-0894,Smart Home,Smart Locks,Yale,15908.79,11444.31,2022-12-19,t
+895,Samsung SmartThings Motion Sensor TM-0895,Smart Home,Sensors & Detectors,Samsung,2986.35,2320.01,2023-08-08,t
+896,Honeywell Home T9 Smart Thermostat Display TM-0896,Smart Home,Smart Displays & Hubs,Honeywell,10542.65,7784.68,2023-09-15,t
+897,Echo Dot (5th Gen) Smart Speaker TM-0897,Smart Home,Smart Speakers,Amazon,3542.81,3054.74,2022-06-11,t
+898,Philips Hue White Ambiance Starter Kit TM-0898,Smart Home,Smart Lighting,Philips,7983.45,6261.59,2022-06-20,t
+899,TP-Link Tapo C200 Indoor Camera TM-0899,Smart Home,Security Cameras,TP-Link,1821.22,1441.88,2023-01-05,t
+900,Google Nest Learning Thermostat V4 TM-0900,Smart Home,Smart Thermostats,Google,12122.75,9108.42,2023-01-12,t
+901,Wipro Wi-Fi Smart Plug Mini TM-0901,Smart Home,Smart Plugs,Wipro,1233.90,911.43,2022-04-19,t
+902,Yale Linus Smart Lock Touch TM-0902,Smart Home,Smart Locks,Yale,16663.65,11468.09,2022-06-12,t
+903,Samsung SmartThings Motion Sensor TM-0903,Smart Home,Sensors & Detectors,Samsung,2462.57,1959.90,2022-11-13,t
+904,Honeywell Home T9 Smart Thermostat Display TM-0904,Smart Home,Smart Displays & Hubs,Honeywell,11544.24,8403.42,2022-09-12,t
+905,Echo Dot (5th Gen) Smart Speaker TM-0905,Smart Home,Smart Speakers,Amazon,4350.10,3669.06,2024-03-25,t
+906,Philips Hue White Ambiance Starter Kit TM-0906,Smart Home,Smart Lighting,Philips,7075.40,5634.72,2025-07-02,t
+907,TP-Link Tapo C200 Indoor Camera TM-0907,Smart Home,Security Cameras,TP-Link,1704.97,1356.51,2023-08-10,t
+908,Google Nest Learning Thermostat V4 TM-0908,Smart Home,Smart Thermostats,Google,12116.18,9454.30,2022-04-06,t
+909,Wipro Wi-Fi Smart Plug Mini TM-0909,Smart Home,Smart Plugs,Wipro,1204.00,917.57,2024-05-09,t
+910,Yale Linus Smart Lock Touch TM-0910,Smart Home,Smart Locks,Yale,15072.61,10654.00,2023-06-11,t
+911,Samsung SmartThings Motion Sensor TM-0911,Smart Home,Sensors & Detectors,Samsung,2578.77,2088.39,2022-08-09,t
+912,Honeywell Home T9 Smart Thermostat Display TM-0912,Smart Home,Smart Displays & Hubs,Honeywell,9970.30,7762.13,2025-01-05,t
+913,Echo Dot (5th Gen) Smart Speaker TM-0913,Smart Home,Smart Speakers,Amazon,3775.82,3213.14,2023-07-08,t
+914,Philips Hue White Ambiance Starter Kit TM-0914,Smart Home,Smart Lighting,Philips,7099.18,5469.84,2023-10-03,t
+915,TP-Link Tapo C200 Indoor Camera TM-0915,Smart Home,Security Cameras,TP-Link,1868.41,1534.39,2026-10-12,t
+916,Google Nest Learning Thermostat V4 TM-0916,Smart Home,Smart Thermostats,Google,15388.77,12383.38,2021-12-23,t
+917,Wipro Wi-Fi Smart Plug Mini TM-0917,Smart Home,Smart Plugs,Wipro,1138.42,836.85,2022-01-30,t
+918,Yale Linus Smart Lock Touch TM-0918,Smart Home,Smart Locks,Yale,19315.40,13962.28,2022-08-24,t
+919,Samsung SmartThings Motion Sensor TM-0919,Smart Home,Sensors & Detectors,Samsung,2697.43,2015.46,2024-06-23,t
+920,Honeywell Home T9 Smart Thermostat Display TM-0920,Smart Home,Smart Displays & Hubs,Honeywell,10916.89,8056.10,2026-02-07,t
+921,Echo Dot (5th Gen) Smart Speaker TM-0921,Smart Home,Smart Speakers,Amazon,3843.85,3201.90,2022-01-14,t
+922,Philips Hue White Ambiance Starter Kit TM-0922,Smart Home,Smart Lighting,Philips,6418.16,4726.48,2023-03-22,t
+923,TP-Link Tapo C200 Indoor Camera TM-0923,Smart Home,Security Cameras,TP-Link,1569.86,1312.27,2025-09-24,t
+924,Google Nest Learning Thermostat V4 TM-0924,Smart Home,Smart Thermostats,Google,14145.16,11201.06,2023-05-27,t
+925,Wipro Wi-Fi Smart Plug Mini TM-0925,Smart Home,Smart Plugs,Wipro,991.10,737.16,2022-01-09,t
+926,Yale Linus Smart Lock Touch TM-0926,Smart Home,Smart Locks,Yale,19445.92,13699.45,2022-04-01,t
+927,Samsung SmartThings Motion Sensor TM-0927,Smart Home,Sensors & Detectors,Samsung,2956.67,2314.97,2024-06-27,t
+928,Honeywell Home T9 Smart Thermostat Display TM-0928,Smart Home,Smart Displays & Hubs,Honeywell,11581.04,8841.66,2022-09-06,t
+929,Echo Dot (5th Gen) Smart Speaker TM-0929,Smart Home,Smart Speakers,Amazon,3576.93,3084.93,2022-12-05,t
+930,Philips Hue White Ambiance Starter Kit TM-0930,Smart Home,Smart Lighting,Philips,6201.40,4688.49,2023-08-12,t
+931,TP-Link Tapo C200 Indoor Camera TM-0931,Smart Home,Security Cameras,TP-Link,2218.55,1838.25,2024-08-03,t
+932,Google Nest Learning Thermostat V4 TM-0932,Smart Home,Smart Thermostats,Google,13565.98,10269.81,2023-01-28,t
+933,Wipro Wi-Fi Smart Plug Mini TM-0933,Smart Home,Smart Plugs,Wipro,1200.70,875.83,2023-10-07,t
+934,Yale Linus Smart Lock Touch TM-0934,Smart Home,Smart Locks,Yale,15863.39,11135.36,2022-02-07,t
+935,Samsung SmartThings Motion Sensor TM-0935,Smart Home,Sensors & Detectors,Samsung,2905.17,2204.55,2025-09-07,t
+936,Honeywell Home T9 Smart Thermostat Display TM-0936,Smart Home,Smart Displays & Hubs,Honeywell,10083.25,7697.63,2022-10-02,t
+937,Echo Dot (5th Gen) Smart Speaker TM-0937,Smart Home,Smart Speakers,Amazon,4301.27,3612.17,2022-09-23,t
+938,Philips Hue White Ambiance Starter Kit TM-0938,Smart Home,Smart Lighting,Philips,6200.51,4648.24,2022-09-24,t
+939,TP-Link Tapo C200 Indoor Camera TM-0939,Smart Home,Security Cameras,TP-Link,1834.73,1527.79,2023-09-04,t
+940,Google Nest Learning Thermostat V4 TM-0940,Smart Home,Smart Thermostats,Google,13028.43,10466.01,2023-01-03,t
+941,Wipro Wi-Fi Smart Plug Mini TM-0941,Smart Home,Smart Plugs,Wipro,1227.50,918.38,2022-12-06,t
+942,Yale Linus Smart Lock Touch TM-0942,Smart Home,Smart Locks,Yale,16773.51,12180.14,2026-10-18,t
+943,Samsung SmartThings Motion Sensor TM-0943,Smart Home,Sensors & Detectors,Samsung,2874.29,2347.56,2025-07-29,t
+944,Honeywell Home T9 Smart Thermostat Display TM-0944,Smart Home,Smart Displays & Hubs,Honeywell,9438.60,7416.01,2023-02-04,t
+945,Echo Dot (5th Gen) Smart Speaker TM-0945,Smart Home,Smart Speakers,Amazon,3768.85,3282.13,2026-07-01,t
+946,Philips Hue White Ambiance Starter Kit TM-0946,Smart Home,Smart Lighting,Philips,6588.78,4894.25,2026-06-04,t
+947,TP-Link Tapo C200 Indoor Camera TM-0947,Smart Home,Security Cameras,TP-Link,1919.89,1624.43,2024-04-21,t
+948,Google Nest Learning Thermostat V4 TM-0948,Smart Home,Smart Thermostats,Google,12989.18,10324.45,2023-02-25,t
+949,Wipro Wi-Fi Smart Plug Mini TM-0949,Smart Home,Smart Plugs,Wipro,1227.82,861.01,2022-01-10,t
+950,Yale Linus Smart Lock Touch TM-0950,Smart Home,Smart Locks,Yale,18766.18,12838.81,2022-03-31,t
+951,TP-Link Archer AX6000 Dual-Band Wi-Fi 6 Router TM-0951,Networking,Routers,TP-Link,4759.06,3792.53,2022-03-26,t
+952,D-Link DGS-1008P 8-Port Gigabit PoE Switch TM-0952,Networking,Switches,D-Link,4090.99,3267.47,2022-09-17,t
+953,Netgear Nighthawk Pro Gaming XR500 Router TM-0953,Networking,Routers,Netgear,12088.03,10160.49,2022-11-08,t
+954,Ubiquiti UniFi 6 Pro Access Point TM-0954,Networking,Access Points,Ubiquiti,7310.93,5410.80,2022-12-02,t
+955,Asus RT-AX82U Dual-Band Gaming Router TM-0955,Networking,Routers,Asus,10574.90,8784.40,2022-03-01,t
+956,Cisco RV260x VPN Router TM-0956,Networking,Routers,Cisco,16177.19,14124.21,2023-09-02,t
+957,MikroTik CCR1036-8G-2S+ Ethernet Router TM-0957,Networking,Routers,MikroTik,31819.07,27314.46,2021-12-14,t
+958,Zyxel NWA110AX Wi-Fi 6 Access Point TM-0958,Networking,Access Points,Zyxel,3757.99,3012.63,2023-09-14,t
+959,TP-Link Archer AX6000 Dual-Band Wi-Fi 6 Router TM-0959,Networking,Routers,TP-Link,5446.80,4309.97,2025-05-09,t
+960,D-Link DGS-1008P 8-Port Gigabit PoE Switch TM-0960,Networking,Switches,D-Link,4091.31,3117.83,2022-02-09,t
+961,Netgear Nighthawk Pro Gaming XR500 Router TM-0961,Networking,Routers,Netgear,13713.01,11612.12,2026-07-01,t
+962,Ubiquiti UniFi 6 Pro Access Point TM-0962,Networking,Access Points,Ubiquiti,7146.59,5365.56,2022-12-09,t
+963,Asus RT-AX82U Dual-Band Gaming Router TM-0963,Networking,Routers,Asus,9754.22,8159.73,2025-06-18,t
+964,Cisco RV260x VPN Router TM-0964,Networking,Routers,Cisco,16340.18,14100.26,2022-05-18,t
+965,MikroTik CCR1036-8G-2S+ Ethernet Router TM-0965,Networking,Routers,MikroTik,29041.09,24766.96,2025-03-19,t
+966,Zyxel NWA110AX Wi-Fi 6 Access Point TM-0966,Networking,Access Points,Zyxel,3369.26,2672.21,2022-09-16,t
+967,TP-Link Archer AX6000 Dual-Band Wi-Fi 6 Router TM-0967,Networking,Routers,TP-Link,4597.82,3756.87,2022-05-15,t
+968,D-Link DGS-1008P 8-Port Gigabit PoE Switch TM-0968,Networking,Switches,D-Link,4551.47,3474.90,2023-10-17,t
+969,Netgear Nighthawk Pro Gaming XR500 Router TM-0969,Networking,Routers,Netgear,13099.05,11105.98,2022-01-17,t
+970,Ubiquiti UniFi 6 Pro Access Point TM-0970,Networking,Access Points,Ubiquiti,7792.68,5942.41,2023-02-10,t
+971,Asus RT-AX82U Dual-Band Gaming Router TM-0971,Networking,Routers,Asus,10001.41,8166.25,2022-09-15,t
+972,Cisco RV260x VPN Router TM-0972,Networking,Routers,Cisco,17194.02,15058.17,2022-07-22,t
+973,MikroTik CCR1036-8G-2S+ Ethernet Router TM-0973,Networking,Routers,MikroTik,29500.54,24395.34,2023-10-02,t
+974,Zyxel NWA110AX Wi-Fi 6 Access Point TM-0974,Networking,Access Points,Zyxel,3641.54,2923.50,2022-04-13,t
+975,TP-Link Archer AX6000 Dual-Band Wi-Fi 6 Router TM-0975,Networking,Routers,TP-Link,5164.56,4114.84,2022-06-30,t
+976,D-Link DGS-1008P 8-Port Gigabit PoE Switch TM-0976,Networking,Switches,D-Link,4227.00,3209.64,2024-09-26,t
+977,Netgear Nighthawk Pro Gaming XR500 Router TM-0977,Networking,Routers,Netgear,12144.15,10080.55,2023-07-21,t
+978,Ubiquiti UniFi 6 Pro Access Point TM-0978,Networking,Access Points,Ubiquiti,7240.80,5371.45,2022-01-28,t
+979,Asus RT-AX82U Dual-Band Gaming Router TM-0979,Networking,Routers,Asus,10439.10,8421.05,2025-03-09,t
+980,Cisco RV260x VPN Router TM-0980,Networking,Routers,Cisco,16108.18,13763.57,2022-11-28,t
+981,MikroTik CCR1036-8G-2S+ Ethernet Router TM-0981,Networking,Routers,MikroTik,33373.09,27845.68,2026-11-29,t
+982,Zyxel NWA110AX Wi-Fi 6 Access Point TM-0982,Networking,Access Points,Zyxel,3353.68,2665.36,2023-07-06,t
+983,TP-Link Archer AX6000 Dual-Band Wi-Fi 6 Router TM-0983,Networking,Routers,TP-Link,4781.24,3833.50,2023-11-23,t
+984,D-Link DGS-1008P 8-Port Gigabit PoE Switch TM-0984,Networking,Switches,D-Link,4555.04,3518.91,2023-11-15,t
+985,Netgear Nighthawk Pro Gaming XR500 Router TM-0985,Networking,Routers,Netgear,13675.19,11278.43,2022-04-26,t
+986,Ubiquiti UniFi 6 Pro Access Point TM-0986,Networking,Access Points,Ubiquiti,6917.39,5316.88,2026-02-21,t
+987,Asus RT-AX82U Dual-Band Gaming Router TM-0987,Networking,Routers,Asus,9745.94,7973.02,2022-08-21,t
+988,Cisco RV260x VPN Router TM-0988,Networking,Routers,Cisco,16833.56,14467.54,2022-06-04,t
+989,MikroTik CCR1036-8G-2S+ Ethernet Router TM-0989,Networking,Routers,MikroTik,32357.05,26714.20,2022-12-06,t
+990,Zyxel NWA110AX Wi-Fi 6 Access Point TM-0990,Networking,Access Points,Zyxel,4019.88,3194.88,2022-11-22,t
+991,TP-Link Archer AX6000 Dual-Band Wi-Fi 6 Router TM-0991,Networking,Routers,TP-Link,5489.27,4457.50,2022-11-24,t
+992,D-Link DGS-1008P 8-Port Gigabit PoE Switch TM-0992,Networking,Switches,D-Link,3859.83,2966.16,2024-10-24,t
+993,Netgear Nighthawk Pro Gaming XR500 Router TM-0993,Networking,Routers,Netgear,12846.73,10747.34,2025-12-03,t
+994,Ubiquiti UniFi 6 Pro Access Point TM-0994,Networking,Access Points,Ubiquiti,7155.83,5558.55,2023-09-14,t
+995,Asus RT-AX82U Dual-Band Gaming Router TM-0995,Networking,Routers,Asus,10444.46,8754.72,2022-04-18,t
+996,Cisco RV260x VPN Router TM-0996,Networking,Routers,Cisco,16385.82,14201.09,2022-07-18,t
+997,MikroTik CCR1036-8G-2S+ Ethernet Router TM-0997,Networking,Routers,MikroTik,29568.15,25090.61,2023-07-07,t
+998,Zyxel NWA110AX Wi-Fi 6 Access Point TM-0998,Networking,Access Points,Zyxel,3922.37,3083.62,2022-03-14,t
+999,TP-Link Archer AX6000 Dual-Band Wi-Fi 6 Router TM-0999,Networking,Routers,TP-Link,4660.95,3768.42,2023-10-12,t
+1000,D-Link DGS-1008P 8-Port Gigabit PoE Switch TM-1000,Networking,Switches,D-Link,4166.23,3229.06,2022-05-23,t
