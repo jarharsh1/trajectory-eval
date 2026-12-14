@@ -330,7 +330,13 @@ python -m data_generation.config
 
 **Planned dataset:** fictional Saudi electronics retailer, 100,000 customers, 1,000 products, 50 centres and 1,000,000 transaction line items over December 2023–November 2026, in SAR. The generation design includes seasonal and promotional demand, heavy-tailed customer/SKU behaviour, timestamp-based basket reconstruction, delayed negative return rows, discounts, temporal integrity, controlled data-quality defects and five diagnostic scenarios with isolated ground truth. These are design targets, not generated or validated results. Initial bulk ingestion will use PostgreSQL; ADLS is deferred to the incremental-load phase.
 
-`GenerationSettings` is still under development and deliberately excluded from this update. Database connectivity, table definitions, generators, validation and ingestion are next.
+`GenerationSettings` in [config.py](data_generation/config.py) now holds validated dataset sizes, targets, distributions and data-quality rates for an India (INR) dataset, and [database.py](data_generation/database.py) provides `get_connection()`. Where this differs from the earlier Saudi (SAR) design above and in the infographics, the code is current. A live connection has not been verified; table definitions, generators, validation and ingestion are next.
+
+To test the connection once `.env` is filled in:
+
+```bash
+python -m data_generation.database
+```
 
 ### Next engineering tasks
 
