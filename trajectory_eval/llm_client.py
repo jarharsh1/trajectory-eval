@@ -1,6 +1,6 @@
 """Console client for the Microsoft Foundry model endpoint.
 
-invoke_llm() sends one question and returns an LLMResponse (content, tokens,
+invoke_llm() sends a question or a backend-built message list and returns an LLMResponse (content, tokens,
 latency, estimated cost) or, if the API raises APIError, an LLMFailure.
 Run it from the repository root with: python -m trajectory_eval.llm_client
 """
@@ -41,29 +41,34 @@ else:
     
 
 
-def invoke_llm(question:str,max_tokens:int = 1000,temperature:float=0.0) -> LLMResponse|LLMFailure:
-    """Send one question to the model and time the call.
+def invoke_llm(question:list[dict]|str,max_tokens:int = 1000,temperature:float=0.0) -> LLMResponse|LLMFailure:
+    """Send a question or a trusted message list to the model and time the call.
 
     Only openai.APIError is converted to an LLMFailure; any other exception
     propagates to the caller.
     """
     # perf_counter is monotonic, so system clock changes cannot skew the latency.
     start_time = time.perf_counter()
-    
+
+    if isinstance(question, list):
+        messages = question
+    else:
+        messages = [
+            {
+                "role": "system",
+                "content": "You are a helpful business analytics assistant."
+            },
+            {
+                "role": "user",
+                "content": question
+            }
+        ]
+
     try:
         response = client.chat.completions.create(
                 model = temp_model if os.getenv("OPENAI_API_KEY") else settings.azure_ai_model,
                 # model="invalid-model-for-testing",
-                messages=[
-                    {
-                        "role": "system",
-                        "content": "You are a helpful business analytics assistant."
-                    },
-                    {
-                        "role": "user",
-                        "content": question
-                    }
-                ],
+                messages=messages,
                 max_tokens=max_tokens,
                 temperature=temperature
             )
