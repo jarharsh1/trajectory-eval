@@ -2,6 +2,10 @@
 pydantic
 pydantic-settings
 
+# API and Web Server
+fastapi
+uvicorn
+
 # Microsoft Foundry integration
 openai
 azure-identity
@@ -11,6 +15,7 @@ python-dotenv
 
 # Testing
 pytest
+httpx
 
 # PostgreSQL connectivity and ingestion
 psycopg[binary]
@@ -20,3 +25,6 @@ numpy
 pandas
 faker
 pyarrow
+
+# Local analytics database
+duckdb
