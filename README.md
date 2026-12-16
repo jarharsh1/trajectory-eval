@@ -217,7 +217,7 @@ flowchart LR
 
 ## Status
 
-**Current milestone: 10 — TechMart data infrastructure and configuration | Next: data-quality injection, then the Text2SQL agent.**
+**Current milestone: 10 — local Text-to-SQL zero-shot baseline | Next: generation experiments, structured output and runtime SQL validation.**
 
 TraceStep, AgentTrace and the basic in-memory TraceRecorder are implemented. The trace schemas have 25 fields across two models and eight model-level validators. Separate `LLMResponse` (8 fields, 2 validators) and `LLMFailure` (4 fields) models normalize successful and failed model calls. The developer reported **103 passing tests in 0.20 seconds** locally on December 10, 2026. The committed suite contains 57 TraceStep tests, 32 AgentTrace tests and 14 TraceRecorder tests, reconstructed from the learning session with minor formatting changes and the reviewed assertions. A local re-run on December 11, 2026 also passed all 103 tests. After the `LLMResponse` model added 20 more and the `LLMFailure` model added 10 more, the suite passed 133 tests locally on December 12, 2026. CI is not set up. The initial core foundation is complete, subject to the limitations below.
 
@@ -245,7 +245,7 @@ TraceStep, AgentTrace and the basic in-memory TraceRecorder are implemented. The
 | 10.1 | Generate reproducible synthetic TechMart retail data | Baseline loaded and scenarios S01–S05 built in the development database; data-quality injection pending | — |
 | 10.2 | PostgreSQL setup | Azure server deployed (developer reported); connection verified (developer reported); database, schema and baseline data loaded | — |
 | 10.3 | Microsoft Foundry model integration | In progress: `LLMResponse` and `LLMFailure` schemas tested; client written but not covered by tests | 133 |
-| 10.4 | Live Text2SQL agent and trace capture | In progress: `invoke_llm_with_trace` records LLM calls as steps; no tests yet, no SQL agent | 133 |
+| 10.4 | Live Text2SQL agent and trace capture | In progress: schema-grounded SQL generation smoke-tested locally; trace wrapper exists, end-to-end integration pending | 133 |
 | 10.5 | RAG with Azure AI Search | Planned | — |
 | Later | Persistence, adapters, runner and scoring | Planned | — |
 
@@ -378,6 +378,26 @@ All five schemas exist in the development database. S01 there was built by an ea
 ### Sample data
 
 [data_generation/sample_data/](data_generation/sample_data/) holds CSV extracts of the baseline: 5,000 customers with all their transactions, plus every product and centre. [export_sample.py](data_generation/export_sample.py) recreates them from a loaded database with `python -m data_generation.export_sample`. All records are synthetic. Some brand names are real; prices and sales are not market data.
+
+### Local Text-to-SQL baseline (December 16, 2026)
+
+The reference agent now has a minimal generation-only path, separate from the independent trajectory evaluator.
+
+- [DuckDB utilities](trajectory_eval/database/connection.py): load the committed synthetic CSV extracts into a shared in-memory connection, discover table/column types and run trusted internal test queries.
+- [SQL prompt builder](trajectory_eval/prompts/sql_generation.py): zero-shot full-schema grounding, DuckDB dialect, separate system and user messages, read-only guidance and an `UNANSWERABLE` convention.
+- [LLM client](trajectory_eval/llm_client.py): accepts a string or a trusted backend-built message list; preserves token, estimated cost, latency and API failure handling.
+- [FastAPI entrypoint](app/main.py): earlier generic LLM API integration; the SQL pipeline is not yet exposed as an endpoint.
+
+```bash
+python -m trajectory_eval.database.connection
+python -m trajectory_eval.prompts.sql_generation
+```
+
+Developer-reported local table counts: centres 50, customers 5,000, items 1,000, transactions 48,967 (55,017 rows total).
+
+**First generation-only smoke test:** GPT-4o (`gpt-4o-2024-08-06`) produced `SELECT COUNT(*) AS customer_count FROM customers;` inside a Markdown code fence, despite the raw-SQL-only instruction. The reported invocation used 1,037 input tokens, 13 output tokens, no cached tokens, 3,304.97 ms and an estimated USD 0.0027225. This is one observation, not an accuracy benchmark. The generated query was inspected, not executed.
+
+**Safety and evaluation boundaries:** the local execution helper is unrestricted and intended only for trusted internal tests. Do not connect model output to it until runtime validation, authorization and resource controls are implemented. Prompt instructions are not security enforcement. Structured output, semantic and value grounding, SQL validation, PII handling, LangGraph orchestration, golden-case evaluation and trace integration are pending. The ten-case zero-shot experiment has not yet been run. The local smoke-test result is developer-reported; no new automated test suite or CI result is claimed.
 
 ### Next engineering tasks
 
