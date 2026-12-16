@@ -10,6 +10,10 @@ from trajectory_eval.config import Settings
 import time
 from trajectory_eval.schemas.llm_response import LLMResponse, LLMFailure
 import traceback
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
 
 # Loaded at import time: importing this module fails if .env is missing or invalid.
 settings = Settings()
@@ -19,17 +23,25 @@ BASE_URL = str(settings.azure_ai_endpoint)
 
 
 # USD per 1,000,000 tokens. Hard-coded estimates; verify against current pricing.
-INPUT_TOKEN_RATE = 0.19
-OUTPUT_TOKEN_RATE = 0.51
-CACHED_TOKEN_RATE = 0.028
+INPUT_TOKEN_RATE = 2.50 if os.getenv("OPENAI_API_KEY") else 0.19
+OUTPUT_TOKEN_RATE = 10.00 if os.getenv("OPENAI_API_KEY") else 0.51
+CACHED_TOKEN_RATE = 1.25 if os.getenv("OPENAI_API_KEY") else 0.028
 
 # base_url points the OpenAI SDK at the Foundry (OpenAI-compatible) endpoint.
-client = OpenAI(
-    api_key=API_KEY,
-    base_url=BASE_URL,
+if os.getenv("OPENAI_API_KEY"):
+    client = OpenAI(
+        api_key=os.getenv("OPENAI_API_KEY")
     )
+    temp_model = "gpt-4o"
+else:
+    client = OpenAI(
+        api_key=API_KEY,
+        base_url=BASE_URL,
+    )
+    
 
-def invoke_llm(question:str) -> LLMResponse|LLMFailure:
+
+def invoke_llm(question:str,max_tokens:int = 1000,temperature:float=0.0) -> LLMResponse|LLMFailure:
     """Send one question to the model and time the call.
 
     Only openai.APIError is converted to an LLMFailure; any other exception
@@ -40,7 +52,7 @@ def invoke_llm(question:str) -> LLMResponse|LLMFailure:
     
     try:
         response = client.chat.completions.create(
-                model=settings.azure_ai_model,
+                model = temp_model if os.getenv("OPENAI_API_KEY") else settings.azure_ai_model,
                 # model="invalid-model-for-testing",
                 messages=[
                     {
@@ -51,7 +63,9 @@ def invoke_llm(question:str) -> LLMResponse|LLMFailure:
                         "role": "user",
                         "content": question
                     }
-                ]
+                ],
+                max_tokens=max_tokens,
+                temperature=temperature
             )
         
         end_time = time.perf_counter()
@@ -94,7 +108,7 @@ def invoke_llm(question:str) -> LLMResponse|LLMFailure:
     except APIError as e:
 
         # Model Name: no response exists, so use the configured name.
-        model_name = settings.azure_ai_model
+        model_name = temp_model if os.getenv("OPENAI_API_KEY") else settings.azure_ai_model 
 
         # Latency: time elapsed until the error was raised.
         end_time = time.perf_counter()
