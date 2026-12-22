@@ -2,13 +2,20 @@
 
 This folder is a reference archive for the notebook-first learning path. It does not replace the active project code or the notebook in [notebooks/Agent_Fundamentals_Lab.ipynb](../notebooks/Agent_Fundamentals_Lab.ipynb).
 
-## SQLite Text-to-SQL / LangChain checkpoint
+## Notebook-first learning path
 
-[SQLite_Text2SQL_LangChain_Lab.ipynb](../notebooks/SQLite_Text2SQL_LangChain_Lab.ipynb) archives the practical progression from basic LLM invocation through schema and value grounding, business rules, BM25, persisted Chroma semantic retrieval and reciprocal rank fusion. It uses a separate synthetic Indian retail SQLite dataset (local only, not committed). The notebook contains code and summarized observed test findings, not private chat transcripts or live database/vector files.
+The previous combined SQLite checkpoint has been split into two active revision notebooks:
 
-- Local learning runs: 16 manual business-grounding logic assessments; BM25 ranked E4 first, semantic retrieval and RRF ranked E5 first on the selected example question. These are not system-wide execution-accuracy metrics.
-- Archive check: eight example queries executed on a minimal synthetic fixture, four result assertions passed, and RRF ordering verified with mocked ranking inputs. No live OpenAI or Chroma rerun was performed during archival.
-- Next: cross-encoder reranking, injection of the selected few-shot examples into LCEL, structured output, routing, semantic validation, reflection and tool/agent loops.
+| Version | Notebook | Completed scope |
+| --- | --- | --- |
+| V1 | [V1_Basic_LLM.ipynb](../notebooks/V1_Basic_LLM.ipynb) | Native LLM invocation, token usage, baseline QA and grounding failure |
+| V2 | [V2_Text2SQL.ipynb](../notebooks/V2_Text2SQL.ipynb) | Static context, schema and metadata, native SQL execution and answer synthesis, LangChain LCEL generation, business rules, BM25 + Chroma + RRF + cross-encoder dynamic few-shot prompting |
+
+Each notebook uses hierarchical sections: problem, implementation, observed result, concise interview Q&A, next step. Only the synthetic learning exercise is included; the local Indian retail database and vector-store files remain uncommitted. Large execution dumps and redundant images are replaced by compact outcome tables and links to the architecture diagrams.
+
+- Validation during restructuring: Python cells parsed successfully; all 15 reference SQL queries executed on an independent small SQLite fixture, with seven focused assertions passing. No live OpenAI/Chroma rerun or execution on the user's full dataset was performed.
+- Final generation checkpoint: persistent edge cases include NULL customer groups, partial time coverage and inconsistent text response formats. Manual logic reviews are not execution-accuracy metrics.
+- Next in V2: Pydantic structured output, conditional routing and LCEL orchestration. Later versions will have their own notebooks.
 
 ## Architecture
 
