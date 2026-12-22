@@ -9,13 +9,13 @@ The previous combined SQLite checkpoint has been split into two active revision 
 | Version | Notebook | Completed scope |
 | --- | --- | --- |
 | V1 | [V1_Basic_LLM.ipynb](../notebooks/V1_Basic_LLM.ipynb) | Native LLM invocation, token usage, baseline QA and grounding failure |
-| V2 | [V2_Text2SQL.ipynb](../notebooks/V2_Text2SQL.ipynb) | Static context, schema and metadata, native SQL execution and answer synthesis, LangChain LCEL generation, business rules, BM25 + Chroma + RRF + cross-encoder dynamic few-shot prompting |
+| V2 | [V2_Text2SQL.ipynb](../notebooks/V2_Text2SQL.ipynb) | Static context, schema and metadata, native SQL execution and answer synthesis, LangChain LCEL generation, business rules, BM25 + Chroma + RRF + cross-encoder dynamic few-shot prompting, Pydantic structured output, deterministic routing, conditional answer synthesis and execution edge-case tests |
 
-Each notebook uses hierarchical sections: problem, implementation, observed result, concise interview Q&A, next step. Only the synthetic learning exercise is included; the local Indian retail database and vector-store files remain uncommitted. Large execution dumps and redundant images are replaced by compact outcome tables and links to the architecture diagrams.
+Each notebook uses hierarchical sections: problem, implementation, observed result, concise interview Q&A, next step. Only the synthetic learning exercise is included; the local Indian retail database and vector-store files remain uncommitted. Earlier bulk execution dumps are summarized in compact outcome tables. Later V2 experiments preserve their repeated prompt/pipeline cells and saved test outputs so each change remains traceable. The final V2 architecture is embedded.
 
 - Validation during restructuring: Python cells parsed successfully; all 15 reference SQL queries executed on an independent small SQLite fixture, with seven focused assertions passing. No live OpenAI/Chroma rerun or execution on the user's full dataset was performed.
-- Final generation checkpoint: persistent edge cases include NULL customer groups, partial time coverage and inconsistent text response formats. Manual logic reviews are not execution-accuracy metrics.
-- Next in V2: Pydantic structured output, conditional routing and LCEL orchestration. Later versions will have their own notebooks.
+- Final V2 checkpoint: 9/9 targeted response-status tests and 7/7 observed routing tests passed on recorded local runs. Direct edge-case tests handled execution failure, empty results and NULL output. Known defects remain in semantic SQL correctness and synthesis explanations; the updated INR instruction has not been retested on total net revenue. Manual logic reviews are not execution-accuracy metrics.
+- Next: V3 — SQL validation, reflection, bounded error recovery and data-grounded reasoning. Later versions will have their own notebooks.
 
 ## Architecture
 
