@@ -4,21 +4,26 @@ import duckdb
 from pathlib import Path
 from typing import Any
 
+# Resolve relative to this module so CSV loading works from any working directory.
 ROOT_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT_DIR / "data_generation" / "sample_data"
 
 
 def get_connection() -> duckdb.DuckDBPyConnection:
+    # Each connection owns its own temporary database; reuse it for load/query calls.
     return duckdb.connect(database=":memory:")
 
 
 def load_data(conn: duckdb.DuckDBPyConnection) -> None:
+    # Sort inputs for predictable load order and reproducible demo output.
     csv_files = sorted(DATA_DIR.glob("*.csv"))
 
     if not csv_files:
         raise FileNotFoundError(f"No CSV files found in {DATA_DIR}")
 
     for file in csv_files:
+        # SQL identifiers need escaping; the CSV path is passed separately as a parameter.
+        # CREATE OR REPLACE makes reloading a table replace its previous contents.
         table_name = file.stem.replace('"', '""')
         conn.execute(f"""
             CREATE OR REPLACE TABLE "{table_name}" AS
@@ -28,6 +33,7 @@ def load_data(conn: duckdb.DuckDBPyConnection) -> None:
 
 
 def get_schema(conn: duckdb.DuckDBPyConnection) -> dict:
+    # Preserve physical column order within each table for stable schema context.
     rows = conn.execute("""
         SELECT table_name, column_name, data_type
         FROM information_schema.columns
